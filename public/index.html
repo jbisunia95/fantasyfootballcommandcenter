@@ -176,7 +176,7 @@ input:focus,select:focus{border-color:var(--accent)}
       </div>
     </div>
   </header>
-  <div class="mnav"><label for="tabsel">Menu</label><select id="tabsel"><option value="overview">Overview</option><option value="players">Player Stats</option><option value="opportunity">Opportunity</option><option value="trends">Trends</option><option value="startsit">Start / Sit</option><option value="trade">Trade Grader</option><option value="insights">Insights</option><option value="matchups">Matchups</option><option value="betting">Betting</option></select></div>
+  <div class="mnav"><label for="tabsel">Menu</label><select id="tabsel"><option value="overview">Overview</option><option value="players">Player Stats</option><option value="opportunity">Opportunity</option><option value="trends">Trends</option><option value="startsit">Start / Sit</option><option value="trade">Trade Grader</option><option value="insights">Insights</option><option value="boombust">Boom/Bust</option><option value="matchups">Matchups</option><option value="betting">Betting</option></select></div>
   <nav class="tabs" id="tabs">
     <button data-t="overview" class="on">Overview</button>
     <button data-t="players">Player Stats</button>
@@ -185,6 +185,7 @@ input:focus,select:focus{border-color:var(--accent)}
     <button data-t="startsit">Start / Sit</button>
     <button data-t="trade">Trade Grader</button>
     <button data-t="insights">Insights</button>
+    <button data-t="boombust">Boom/Bust</button>
     <button data-t="matchups">Matchups</button>
     <button data-t="betting">Betting</button>
   </nav>
@@ -276,6 +277,7 @@ input:focus,select:focus{border-color:var(--accent)}
       <div class="card">
         <h3>Recommended lineup <small id="lineup-total"></small></h3>
         <div id="lineup"></div>
+        <div class="legend" style="margin-top:8px;font-size:12px;gap:14px;display:flex;flex-wrap:wrap;color:var(--ink2)"><span><svg width="12" height="10" viewBox="0 0 14 10" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M2 7 L7 3 L12 7"/></svg> rising / <svg width="12" height="10" viewBox="0 0 14 10" fill="none" stroke="var(--bad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M2 3 L7 7 L12 3"/></svg> falling: last 3 games vs. season average. 1 to 3 arrows = slight, strong, big. <b style="color:var(--warn)">–</b> = holding steady.</span></div>
         <h3 style="margin-top:16px">Bench</h3>
         <div id="bench"></div>
       </div>
@@ -330,6 +332,28 @@ input:focus,select:focus{border-color:var(--accent)}
     </div>
     <div class="card" style="margin-top:14px"><h3>Touchdown luck <small>actual TDs vs. what this much usage usually produces</small></h3><div class="scroll"><table id="in-td" data-keep="0,3,4"></table></div>
       <div class="note muted" style="margin-top:8px;font-size:12px">Expected TDs = the player's targets and carries × the league-average TD rate per touch at his position this season. Big gaps usually shrink over time.</div></div>
+  </section>
+
+  <!-- BOOM/BUST -->
+  <section class="view" id="v-boombust">
+    <div class="filters">
+      <div class="seg" id="bb-pos"><button data-v="ALL" class="on">All</button><button data-v="QB">QB</button><button data-v="RB">RB</button><button data-v="WR">WR</button><button data-v="TE">TE</button></div>
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="bb-rel" checked> Fantasy-relevant only</label>
+      <span class="muted" style="font-size:12px" id="bb-def"></span>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>Boom machines <small>most weeks over the boom line</small></h3><div class="list" id="bb-boom"></div></div>
+      <div class="card"><h3>Safest floors <small>fewest bust weeks</small></h3><div class="list" id="bb-floor"></div></div>
+      <div class="card"><h3>Most consistent <small>smallest week-to-week swings</small></h3><div class="list" id="bb-steady"></div></div>
+      <div class="card"><h3>Biggest wild cards <small>largest week-to-week swings</small></h3><div class="list" id="bb-wild"></div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Boom/bust profile <small>tap a column header to sort</small></h3>
+      <div class="scroll"><table id="bb-table" data-keep="0,5,6"></table></div>
+      <div class="note muted" style="margin-top:8px;font-size:12px">Floor and ceiling are a player's 20th- and 80th-percentile weeks, so roughly 1 in 5 weeks lands below his floor and 1 in 5 above his ceiling. Consistency is 100 minus his week-to-week variation as a percent of his average, so higher is steadier. Profiles: <b>Boom-or-bust</b> = high boom and high bust rates, <b>High floor</b> = rarely busts, <b>Steady</b> = small swings, <b>Volatile</b> = big swings.</div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>How to use it</h3>
+      <div class="note">• <b>Favored to win this week?</b> Lean on high-floor, consistent players. You just need to avoid a dud.<br>• <b>Big underdog?</b> Swing for the boom-or-bust and wild-card guys. Their ceiling is how you steal a win.<br>• <b>In the trade grader,</b> two players with the same average aren't equal: the high-floor one is worth more to a contender, the boom one to a team that needs upside.</div>
+    </div>
   </section>
 
   <!-- MATCHUPS -->
@@ -670,6 +694,13 @@ let delArm=false;
 $('#team-del').onclick=()=>{if(teams.length<2)return;if(!delArm){delArm=true;$('#team-del').textContent='Click again to delete';setTimeout(()=>{delArm=false;$('#team-del').textContent='Delete team'},3000);return}
   delArm=false;$('#team-del').textContent='Delete team';teams.splice(ti,1);ti=Math.max(0,ti-1);saveTeams();renderStartSit()};
 
+function trendTier(p){const t=p.trend;if(!t||p.gp<4)return 0;const rel=Math.abs(t)/Math.max(p.avg,5),a=Math.abs(t);
+  const n=a>=6&&rel>=.3?3:a>=3.5&&rel>=.18?2:a>=1.5&&rel>=.08?1:0;return t>0?n:-n}
+function trendArrows(p){const n=trendTier(p),k=Math.abs(n),up=n>0;const col=up?'var(--good)':'var(--bad)';
+  const tip=n===0?`<b>${esc(p.name)}</b><br>Holding steady: last 3 games ${f1(p.l3)} vs ${f1(p.avg)} season avg`:`<b>${esc(p.name)}</b><br>${up?'Rising':'Falling'} (${['','slight','strong','big'][k]}): last 3 games ${f1(p.l3)} vs ${f1(p.avg)} season avg (${sgn(p.trend)} pts/g)`;
+  let g='';for(let i=0;i<k;i++){const y=up?(3+i*6):(3+(2-i)*6);g+=up?`<path d="M2 ${y+4} L7 ${y} L12 ${y+4}"/>`:`<path d="M2 ${y} L7 ${y+4} L12 ${y}"/>`}
+  const body=k?`<svg width="17" height="26" viewBox="0 0 14 22" fill="none" stroke="${col}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${g}</svg>`:`<svg width="17" height="26" viewBox="0 0 14 22" aria-hidden="true"><path d="M3 11 H11" stroke="var(--warn)" stroke-width="2.3" stroke-linecap="round"/></svg>`;
+  return `<span class="tarr" data-tip="${esc(tip)}" aria-label="${n===0?'steady':(up?'rising':'falling')+' '+k}" style="flex:none;display:inline-flex">${body}</span>`}
 function renderStartSit(){
   loadTeamUI();
   const rp=rosterPlayers();
@@ -688,7 +719,7 @@ function renderStartSit(){
   if(T().slots.SF)take('SFLX',['QB','RB','WR','TE']);
   const maxS=Math.max(20,...scored.map(s=>s.score));
   const line=s=>s.empty?`<div class="slot"><span class="lab">${s.lab}</span><span class="muted">No eligible player on roster</span><span></span></div>`:
-    `<div class="slot" data-pid="${s.p.id}"><span class="lab">${s.lab}</span><div>${nameHTML(s.p)}<div class="why">${esc(s.why)}</div></div><div><div class="score">${s.st==='bye'?'BYE':f1(s.score)}</div><div class="mbar"><i style="width:${Math.min(100,s.score/maxS*100)}%;background:var(--accent)"></i></div></div></div>`;
+    `<div class="slot" data-pid="${s.p.id}"><span class="lab">${s.lab}</span><div style="display:flex;align-items:center;gap:8px;min-width:0">${trendArrows(s.p)}<div style="min-width:0">${nameHTML(s.p)}<div class="why">${esc(s.why)}</div></div></div><div><div class="score">${s.st==='bye'?'BYE':f1(s.score)}</div><div class="mbar"><i style="width:${Math.min(100,s.score/maxS*100)}%;background:var(--accent)"></i></div></div></div>`;
   $('#lineup').innerHTML=slots.map(line).join('')||'<div class="muted">Add players to your roster.</div>';
   const tot=slots.filter(s=>!s.empty&&s.st!=='played').reduce((a,s)=>a+s.score,0);
   $('#lineup-total').textContent=slots.length?`Week ${sWeek} · ~${f1(tot)} projected (unplayed slots)`:'';
@@ -1114,16 +1145,48 @@ autocomplete($('#op-search'),(p,inp)=>{opPid=p.id;store.set('opPid',p.id);inp.va
 segBind('#op-pos',v=>{opPos=v;renderOpportunity()});
 $('#tabsel').addEventListener('change',e=>go(e.target.value));
 
+
+// ---------- boom/bust ----------
+let bbPos='ALL',bbSort='boom',bbDir=-1;
+const BOOMLN={QB:25,RB:20,WR:20,TE:15},BUSTLN={QB:12,RB:8,WR:8,TE:5},RELAVG={QB:13,RB:8,WR:8,TE:6};
+function pctl(a,q){const s=[...a].sort((x,y)=>x-y);const i=(s.length-1)*q,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)}
+function bbData(){
+  const rel=$('#bb-rel').checked;
+  return PLAYERS.filter(p=>p.gp>=4&&(bbPos==='ALL'||p.pos===bbPos)&&(!rel||p.avg>=RELAVG[p.pos])).map(p=>{
+    const s=p.weeks.filter(Boolean).map(pts);const cv=p.avg>0?p.sd/p.avg:9;
+    const cons=Math.max(0,Math.min(100,Math.round(100-cv*100)));
+    const prof=p.boom>=.3&&p.bust>=.25?'Boom-or-bust':p.bust<=.1&&cons>=55?'High floor':cons>=60?'Steady':cv>=.6?'Volatile':'Balanced';
+    return {p,floor:pctl(s,.2),ceil:pctl(s,.8),best:p.hi,cv,cons,prof}});
+}
+function renderBoomBust(){
+  const scLbl=SC===1?'PPR':SC===.5?'Half PPR':'Standard';
+  $('#bb-def').textContent=`Boom = QB 25+, RB/WR 20+, TE 15+ · Bust = QB under 12, RB/WR under 8, TE under 5 (${scLbl}) · min 4 games`;
+  const d=bbData();const pct=v=>Math.round(v*100)+'%';
+  const li=(arr,right,sub)=>arr.slice(0,8).map(x=>rowHTML(x.p,right(x),`<span class="muted" style="font-size:12px">${sub(x)}</span>`)).join('')||'<div class="muted">No players match.</div>';
+  $('#bb-boom').innerHTML=li([...d].sort((a,b)=>b.p.boom-a.p.boom||b.p.avg-a.p.avg),x=>pct(x.p.boom),x=>`${Math.round(x.p.boom*x.p.gp)} of ${x.p.gp} games · best ${f1(x.best)}`);
+  $('#bb-floor').innerHTML=li([...d].sort((a,b)=>a.p.bust-b.p.bust||b.floor-a.floor),x=>pct(x.p.bust)+' bust',x=>`floor ${f1(x.floor)} · avg ${f1(x.p.avg)}`);
+  $('#bb-steady').innerHTML=li([...d].sort((a,b)=>b.cons-a.cons),x=>x.cons,x=>`${f1(x.floor)}–${f1(x.ceil)} usual range`);
+  $('#bb-wild').innerHTML=li([...d].sort((a,b)=>b.cv-a.cv),x=>`±${f1(x.p.sd)}`,x=>`low ${f1(x.p.lo)} · high ${f1(x.best)}`);
+  const key={avg:x=>x.p.avg,gp:x=>x.p.gp,floor:x=>x.floor,ceil:x=>x.ceil,boom:x=>x.p.boom,bust:x=>x.p.bust,cons:x=>x.cons,name:x=>x.p.name}[bbSort];
+  const rows=[...d].sort((a,b)=>{const A=key(a),B=key(b);return (A>B?1:A<B?-1:0)*bbDir||b.p.avg-a.p.avg}).slice(0,60);
+  const th=(k,l,cls='')=>`<th data-s="${k}" class="${cls} ${bbSort===k?'sorted':''}">${l}${bbSort===k?(bbDir<0?' ↓':' ↑'):''}</th>`;
+  const pc={'Boom-or-bust':'var(--warn)','High floor':'var(--good)','Steady':'var(--accent)','Volatile':'var(--bad)','Balanced':'var(--ink2)'};
+  $('#bb-table').innerHTML=`<thead><tr>${th('name','Player','l')}${th('gp','G')}${th('avg','Avg')}${th('floor','Floor')}${th('ceil','Ceiling')}${th('boom','Boom')}${th('bust','Bust')}${th('cons','Consistency')}<th style="cursor:default">Weekly</th><th class="l" style="cursor:default">Profile</th></tr></thead><tbody>${rows.map(x=>`<tr data-pid="${x.p.id}"><td class="l">${nameHTML(x.p)}</td><td>${x.p.gp}</td><td>${f1(x.p.avg)}</td><td>${f1(x.floor)}</td><td>${f1(x.ceil)}</td><td>${pct(x.p.boom)}</td><td>${pct(x.p.bust)}</td><td>${x.cons}</td><td>${sparkline(x.p,90,22)}</td><td class="l" style="color:${pc[x.prof]};font-weight:600;font-size:12.5px">${x.prof}</td></tr>`).join('')}</tbody>`;
+}
+$('#bb-table').addEventListener('click',e=>{const t=e.target.closest('th[data-s]');if(!t)return;const k=t.dataset.s;if(bbSort===k)bbDir*=-1;else{bbSort=k;bbDir=(k==='bust'||k==='name')?1:-1}renderBoomBust()});
+segBind('#bb-pos',v=>{bbPos=v;renderBoomBust()});
+$('#bb-rel').addEventListener('change',renderBoomBust);
+
 // ---------- wiring ----------
 function segBind(sel,fn){$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(sel+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})}
 function go(t){const ts=document.getElementById('tabsel');if(ts)ts.value=t;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));try{history.replaceState(null,'','#'+t)}catch(e){}}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
 segBind('#scoring',v=>{SC=+v;store.set('sc',SC);renderAll();});
-function renderAll(){compute();renderOverview();renderPlayers();renderTrends();renderStartSit();renderH2H();renderTrade();renderMatchups();renderInsights();renderOpportunity();renderBetting();if(LINES.length){parlay=buildParlay();renderParlay()}}
+function renderAll(){compute();renderOverview();renderPlayers();renderTrends();renderStartSit();renderH2H();renderTrade();renderMatchups();renderInsights();renderBoomBust();renderOpportunity();renderBetting();if(LINES.length){parlay=buildParlay();renderParlay()}}
 SC=store.get('sc',1);$$('#scoring button').forEach(b=>b.classList.toggle('on',+b.dataset.v===SC));
 $('#sub').innerHTML=`2026 season · Weeks 1–${META.completeThrough} complete${META.partialTeams.length?` + Week ${CW} games already played (${META.partialTeams.join(', ')})`:''} · ${PLAYERS.length} players · data pulled ${META.pulled}`;
 $('#foot').innerHTML=`Data: Sleeper public stats & projections API (Sportradar feed), pulled ${META.pulled}. Points computed from box scores in your chosen scoring; projections are Sleeper's PPR projections, adjusted for Half/Std by the player's receptions per game. Start/Sit score = 50% projection + 50% recent form (55% last-3, 45% season) scaled by opponent's points allowed to the position, plus a boost (up to +15%) when the opposing defense has starters out — cornerbacks and safeties help QBs/WRs/TEs, edge rushers help QBs, interior linemen and linebackers help RBs; IR/PUP starters count half since their absence is partly baked into recent numbers — and a discount for the player's own injury. Trade values = rest-of-season points above replacement (12-team defaults: QB12, RB30, WR36, TE12), discounted for injury, with diminishing weight for extra players in a package. Data refreshes automatically several times a day.`;
-const h=(location.hash||'').slice(1);if(['overview','players','opportunity','trends','startsit','trade','insights','matchups','betting'].includes(h))go(h);
+const h=(location.hash||'').slice(1);if(['overview','players','opportunity','trends','startsit','trade','insights','boombust','matchups','betting'].includes(h))go(h);
 $('#dvp-range').textContent=`Weeks 1–${META.completeThrough}`;
 renderAll();mobilizeTables();
 })();
