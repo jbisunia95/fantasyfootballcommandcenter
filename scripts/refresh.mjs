@@ -1,0 +1,187 @@
+// Rebuilds public/data.js (players, stats, projections, injuries) and
+// public/bet_data.js (DraftKings lines, props and futures) from public APIs.
+// Run with Node 18+:  node scripts/refresh.mjs
+// Sources: Sleeper public API (stats/projections/rosters) and ESPN's public
+// odds feed (DraftKings = provider 100). Read-only — nothing is ever bet or posted.
+import { writeFile } from 'node:fs/promises';
+
+const OUT = new URL('../public/', import.meta.url);
+const P = ['QB', 'RB', 'WR', 'TE'];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function J(url, tries = 3) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(url.replace(/^http:/, 'https:'), { headers: { 'user-agent': 'Mozilla/5.0 (fantasy-dashboard refresh)' } });
+      if (!r.ok) throw new Error(`${r.status} ${url}`);
+      return await r.json();
+    } catch (e) {
+      if (i === tries - 1) throw e;
+      await sleep(800 * (i + 1));
+    }
+  }
+}
+async function pool(items, n, fn) {
+  const out = new Array(items.length); let i = 0;
+  await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k], k); } }));
+  return out;
+}
+const pulledNow = () => new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET';
+const clean = s => String(s || '').replace(/[`|;]/g, '').trim();
+
+// ---------------- players (Sleeper) ----------------
+export async function buildPlayerData() {
+  const q = P.map(p => 'position[]=' + p).join('&');
+  const st = await J('https://api.sleeper.app/v1/state/nfl');
+  if (st.season_type !== 'regular') { console.log('Not regular season — skipping player data'); return null; }
+  const S = st.season, CW = Math.min(18, +st.week);
+  const pl = {}, dvp = {}, partial = new Set();
+  const TK = ['pass_yd', 'pass_td', 'pass_int', 'rush_att', 'rush_yd', 'rush_td', 'rec_tgt', 'rec', 'rec_yd', 'rec_td'];
+  const weeks = Array.from({ length: CW }, (_, i) => i + 1);
+  const statWeeks = await pool(weeks, 4, w => J(`https://api.sleeper.com/stats/nfl/${S}/${w}?season_type=regular&${q}`));
+  statWeeks.forEach((d, idx) => {
+    const w = idx + 1;
+    for (const e of d) {
+      const s = e.stats || {}; if (!s.gp && !s.pts_ppr) continue;
+      const id = e.player_id, p = e.player || {};
+      if (!pl[id]) pl[id] = { w: {}, t: {} };
+      const o = pl[id]; const ppr = +(+(s.pts_ppr || 0)).toFixed(1);
+      o.w[w] = [ppr, s.rec || 0, (s.rec_tgt || 0) + (s.rush_att || 0), s.tm_off_snp ? Math.round(100 * (s.off_snp || 0) / s.tm_off_snp) : 0, e.opponent || ''];
+      for (const k of TK) o.t[k] = (o.t[k] || 0) + (s[k] || 0);
+      if (w === CW && e.team) partial.add(e.team);
+      const key = (e.opponent || '') + '_' + p.position; dvp[key] = dvp[key] || {}; dvp[key][w] = (dvp[key][w] || 0) + ppr;
+    }
+  });
+  const proj = {};
+  for (const w of [CW, CW + 1]) {
+    if (w > 18) continue;
+    const d = await J(`https://api.sleeper.com/projections/nfl/${S}/${w}?season_type=regular&${q}`);
+    for (const e of d) { const s = e.stats || {}; (proj[e.player_id] = proj[e.player_id] || {})[w] = [+(+(s.pts_ppr || 0)).toFixed(1), e.opponent || '']; }
+  }
+  const all = await J('https://api.sleeper.app/v1/players/nfl');
+  const cutoff = Date.now() - 300 * 864e5;
+  const out = [];
+  for (const [id, p] of Object.entries(all)) {
+    if (!P.includes(p.position) || !p.team || !p.active) continue;
+    const o = pl[id]; if (!o && !((p.news_updated || 0) > cutoff)) continue;
+    out.push({ id, n: clean((p.first_name || '') + ' ' + (p.last_name || '')), pos: p.position, tm: p.team, inj: p.injury_status || '', w: o ? o.w : {}, t: o ? o.t : {}, tot: o ? Object.values(o.w).reduce((a, b) => a + b[0], 0) : 0 });
+  }
+  out.sort((a, b) => P.indexOf(a.pos) - P.indexOf(b.pos) || b.tot - a.tot);
+  const OUTS = ['Out', 'IR', 'Doubtful', 'PUP', 'Sus', 'Suspended', 'NA'];
+  const DP = ['LCB', 'RCB', 'NB', 'FS', 'SS', 'LDE', 'RDE', 'LOLB', 'ROLB', 'LDT', 'RDT', 'NT', 'MLB', 'LILB', 'RILB'];
+  const dinj = {};
+  for (const p of Object.values(all)) {
+    if (!p.team || p.depth_chart_order !== 1 || !DP.includes(p.depth_chart_position)) continue;
+    const s2 = p.injury_status || (p.status === 'Injured Reserve' ? 'IR' : null);
+    if (!s2 || !OUTS.includes(s2)) continue;
+    (dinj[p.team] = dinj[p.team] || []).push([((p.first_name || '') + ' ' + (p.last_name || '')).trim(), p.depth_chart_position, s2]);
+  }
+  const rows = out.map(o => {
+    const wk = []; for (let w = 1; w <= CW; w++) { const x = o.w[w]; wk.push(x ? x.join(',') : ''); }
+    const t = o.t, pr = proj[o.id] || {}; const a = pr[CW] || ['', ''], b = pr[CW + 1] || ['', ''];
+    return [o.n, o.pos, o.tm, o.inj, a[0], a[1], b[0], b[1], TK.map(k => Math.round(t[k] || 0)).join(','), wk.join(';')].join('|');
+  });
+  const teams = {};
+  for (const [k, v] of Object.entries(dvp)) {
+    const [tm, pos] = k.split('_'); if (!tm || !P.includes(pos)) continue;
+    const vals = Object.values(v); (teams[tm] = teams[tm] || {})[pos] = (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1);
+  }
+  const D = Object.entries(teams).map(([t, o]) => t + ':' + P.map(p => o[p] || '0').join(',')).join(' ');
+  const meta = { pulled: pulledNow(), completeThrough: CW - 1, currentWeek: CW, partialTeams: [...partial].sort() };
+  console.log(`Players: ${rows.length}, week ${CW}, defenses with starters out: ${Object.keys(dinj).length}`);
+  return '// Source: Sleeper public API (stats + projections + rosters + defensive injuries).\n' +
+    'window.FF_META = ' + JSON.stringify(meta) + ';\nwindow.FF_DVP = "' + D + '";\nwindow.FF_DEFINJ = ' + JSON.stringify(dinj) + ';\nwindow.FF_RAW = `' + rows.join('\n') + '`;\n';
+}
+
+// ---------------- betting (DraftKings via ESPN) ----------------
+export async function buildBetData() {
+  const ab = x => x === 'WSH' ? 'WAS' : x;
+  const C = 'https://sports.core.api.espn.com/v2/sports/football/leagues/nfl';
+  const cur = await J('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard');
+  if (!cur.season || cur.season.type !== 2) { console.log('Not regular season — skipping betting data'); return null; }
+  const S = cur.season.year, W = cur.week.number;
+  // team ids + every rostered athlete's name in 32 calls
+  const tl = await J(`${C}/seasons/${S}/teams?limit=40`);
+  const teamIds = tl.items.map(i => i.$ref.match(/teams\/(\d+)/)[1]);
+  const tm = {}, names = {};
+  await pool(teamIds, 8, async id => {
+    const r = await J(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/${id}/roster`);
+    const abbr = ab(r.team.abbreviation); tm[id] = abbr;
+    for (const g of r.athletes || []) for (const a of g.items || []) names[a.id] = [a.displayName, (a.position && a.position.abbreviation) || '', abbr];
+  });
+  const athleteFromRef = async ref => {
+    const id = (ref.match(/athletes\/(\d+)/) || [])[1]; if (!id) return null;
+    if (!names[id]) {
+      try { const a = await J(ref); names[id] = [a.displayName, (a.position && a.position.abbreviation) || '', a.team && a.team.$ref ? (tm[a.team.$ref.match(/teams\/(\d+)/)[1]] || '') : '']; }
+      catch { names[id] = null; }
+    }
+    return names[id];
+  };
+  // season scoring + this week's unplayed games
+  const tr = {}, wk = [];
+  const boards = await pool(Array.from({ length: W }, (_, i) => i + 1), 4, w => w === W ? cur : J(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${w}&dates=${S}`));
+  boards.forEach((sb, idx) => {
+    const w = idx + 1;
+    for (const e of sb.events) {
+      const c = e.competitions[0]; const h = c.competitors.find(x => x.homeAway === 'home'), a = c.competitors.find(x => x.homeAway === 'away');
+      if (c.status.type.completed) {
+        for (const [t, f, ag] of [[ab(h.team.abbreviation), +h.score, +a.score], [ab(a.team.abbreviation), +a.score, +h.score]]) { tr[t] = tr[t] || [0, 0, 0]; tr[t][0] += f; tr[t][1] += ag; tr[t][2]++; }
+      } else if (w === W && c.status.type.state === 'pre') wk.push({ id: e.id, a: ab(a.team.abbreviation), h: ab(h.team.abbreviation), date: e.date });
+    }
+  });
+  // DraftKings game lines + prop lines
+  const MAP = { 'Total Passing Yards (incl. overtime)': 'PY', 'Total Rushing Yards (incl. overtime)': 'RY', 'Total Receiving Yards (incl. overtime)': 'CY', 'Total Receptions (incl. overtime)': 'RC', 'Total Passing Touchdowns (incl. overtime)': 'PT', 'Passing Yards Milestones': 'PYm', 'Rushing Yards Milestones': 'RYm', 'Receiving Yards Milestones': 'CYm', 'Team Total Points': 'TT' };
+  const lines = [], pg = [], praw = [];
+  await pool(wk, 4, async g => {
+    try {
+      const o = await J(`${C}/events/${g.id}/competitions/${g.id}/odds`);
+      const d = (o.items || []).find(i => i.provider && i.provider.id === '100');
+      if (!d || d.awayTeamOdds.moneyLine == null) return;
+      lines.push([g.a, g.h, g.date, d.spread, d.overUnder, d.awayTeamOdds.moneyLine, d.homeTeamOdds.moneyLine, d.details]);
+      const gi = pg.length; pg.push([g.a, g.h, d.spread, d.awayTeamOdds.spreadOdds, d.homeTeamOdds.spreadOdds, d.overUnder, d.overOdds, d.underOdds]);
+      for (let p = 1; p <= 3; p++) {
+        const pb = await J(`${C}/events/${g.id}/competitions/${g.id}/odds/100/propBets?limit=1000&page=${p}`);
+        for (const it of pb.items || []) { const c = MAP[it.type.name]; if (!c || !it.current || !it.current.target) continue; praw.push({ gi, c, ref: it.athlete && it.athlete.$ref, team: it.team && it.team.$ref, v: it.current.target.value }); }
+        if (p >= (pb.pageCount || 1)) break;
+      }
+    } catch (e) { console.warn('Game skipped:', g.a, '@', g.h, e.message); }
+  });
+  const grp = {};
+  for (const r of praw) {
+    let who = null;
+    if (r.ref) { const a = await athleteFromRef(r.ref); who = a && a[0]; }
+    else if (r.team) who = tm[r.team.match(/teams\/(\d+)/)[1]];
+    if (!who) continue;
+    const k = r.gi + '|' + who.replace(/[`|]/g, '') + '|' + r.c; (grp[k] = grp[k] || new Set()).add(r.v);
+  }
+  const props = Object.entries(grp).map(([k, s]) => { const v = [...s].sort((a, b) => a - b); return k + '|' + (/m$|TT$/.test(k) ? v[0] + '-' + v[v.length - 1] : v.join(',')); });
+  // DraftKings futures
+  const ren = s => s.replace('Pro Football (A)', 'AFC').replace('Pro Football (N)', 'NFC').replace(/\s+/g, ' ').replace(' - Winner', ' Winner').replace(/Division$/, 'Division Winner').replace('NFL - ', '');
+  const f = await J(`${C}/seasons/${S}/futures?limit=100`);
+  const fut = [];
+  for (const it of f.items) {
+    const fx = it.$ref ? await J(it.$ref) : it;
+    const dk = (fx.futures || []).find(x => x.provider && x.provider.id === '100'); if (!dk) continue;
+    const rows = [];
+    for (const b of dk.books) {
+      if (b.athlete) { const a = await athleteFromRef(b.athlete.$ref); if (a) rows.push([a[0], a[1], a[2], b.value]); }
+      else if (b.team) rows.push([tm[b.team.$ref.match(/teams\/(\d+)/)[1]], b.value]);
+    }
+    fut.push([ren(fx.name), rows]);
+  }
+  console.log(`Betting: week ${W}, ${lines.length} DK game lines, ${props.length} prop lines, ${fut.length} futures markets`);
+  return 'window.FF_BETMETA = ' + JSON.stringify({ pulled: pulledNow(), week: W, source: 'DraftKings odds via ESPN odds feed' }) +
+    ';\nwindow.FF_LINES = ' + JSON.stringify(lines) + ';\nwindow.FF_TEAMPTS = ' + JSON.stringify(tr) +
+    ';\nwindow.FF_FUTURES = ' + JSON.stringify(fut) + ';\nwindow.FF_PROPGAMES = ' + JSON.stringify(pg) +
+    ';\nwindow.FF_PROPS = `' + props.join('\n') + '`;\n';
+}
+
+// ---------------- run ----------------
+const results = await Promise.allSettled([buildPlayerData(), buildBetData()]);
+const files = ['data.js', 'bet_data.js'];
+let wrote = 0;
+for (const [i, r] of results.entries()) {
+  if (r.status === 'fulfilled' && r.value) { await writeFile(new URL(files[i], OUT), r.value); wrote++; console.log('Wrote public/' + files[i]); }
+  else if (r.status === 'rejected') console.error(`Failed to build ${files[i]} — keeping the previous file:`, r.reason && r.reason.message);
+}
+if (!wrote) console.log('Nothing updated.');

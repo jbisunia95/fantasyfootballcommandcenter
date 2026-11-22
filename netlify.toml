@@ -1,0 +1,9 @@
+[build]
+  publish = "public"
+  command = ""
+
+# Data files change every few hours — never let browsers hold a stale copy for long.
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"

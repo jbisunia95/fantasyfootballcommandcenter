@@ -1,0 +1,12 @@
+{
+  "name": "fantasy-football-command-center",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fantasy football dashboard: stats, trends, start/sit, trade grader, matchups and DraftKings betting tools.",
+  "scripts": {
+    "refresh": "node scripts/refresh.mjs",
+    "serve": "npx --yes serve public"
+  },
+  "engines": { "node": ">=18" }
+}
