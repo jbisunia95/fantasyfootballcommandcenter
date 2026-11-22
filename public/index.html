@@ -132,6 +132,18 @@ input:focus,select:focus{border-color:var(--accent)}
 .opp-hero .st .v{font-size:26px;font-weight:800}
 .opp-hero .st .k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2)}
 .opp-hero .st .r{font-size:12px;color:var(--ink2);margin-top:2px}
+
+.btn.risky{background:linear-gradient(135deg,#e8b649,#d9604f);color:#111;border:0;font-weight:800;padding:8px 14px;border-radius:999px;cursor:pointer;box-shadow:0 2px 10px rgba(217,96,79,.25)}
+.btn.risky[aria-expanded="true"]{box-shadow:0 0 0 2px var(--warn) inset,0 2px 10px rgba(217,96,79,.25)}
+.risky-panel{border:1px solid #5a4422;background:linear-gradient(180deg,rgba(232,182,73,.07),transparent);border-radius:12px;padding:12px 14px;margin:8px 0 14px}
+.rk{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid #2a2a22}
+.rk:last-child{border-bottom:0}
+.rk .n{font-weight:800;color:var(--warn);font-size:18px;line-height:1.2}
+.rk .pc{font-size:22px;font-weight:800;color:var(--warn);text-align:right;line-height:1.1}
+.rk .pc small{display:block;font-size:11px;color:var(--ink2);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chips span{font-size:11.5px;padding:3px 8px;border-radius:7px;line-height:1.35;background:#1d2631;color:var(--ink2);border:1px solid var(--line)}
+.chips span.g{color:var(--good);border-color:rgba(47,158,134,.4)} .chips span.b{color:var(--bad);border-color:rgba(217,96,79,.4)}
 @media (max-width:700px){
   .mnav{display:block} nav.tabs{display:none}
   .opp-hero .st .v{font-size:21px} .opp-hero{gap:6px} .opp-hero .st{padding:10px 8px}
@@ -275,7 +287,11 @@ input:focus,select:focus{border-color:var(--accent)}
         </div>
       </div>
       <div class="card">
-        <h3>Recommended lineup <small id="lineup-total"></small></h3>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+          <h3 style="margin:0">Recommended lineup <small id="lineup-total"></small></h3>
+          <button class="btn risky" id="risky-btn" aria-expanded="false">🎲 I'm Feeling Risky</button>
+        </div>
+        <div id="risky" class="risky-panel" hidden></div>
         <div id="lineup"></div>
         <div class="legend" style="margin-top:8px;font-size:12px;gap:14px;display:flex;flex-wrap:wrap;color:var(--ink2)"><span><svg width="12" height="10" viewBox="0 0 14 10" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M2 7 L7 3 L12 7"/></svg> rising / <svg width="12" height="10" viewBox="0 0 14 10" fill="none" stroke="var(--bad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M2 3 L7 7 L12 3"/></svg> falling: last 3 games vs. season average. 1 to 3 arrows = slight, strong, big. <b style="color:var(--warn)">–</b> = holding steady.</span></div>
         <h3 style="margin-top:16px">Bench</h3>
@@ -727,6 +743,7 @@ function renderStartSit(){
   $('#bench').innerHTML=bench.map(s=>{
     const tag=s.st==='bye'?'<span class="badge">BYE</span>':(s.p.inj==='IR'||s.p.inj==='Out')?'<span class="badge sit">OUT</span>':'<span class="badge sit">SIT</span>';
     return `<div class="slot" data-pid="${s.p.id}"><span class="lab">BN</span><div>${nameHTML(s.p)}${tag}<div class="why">${esc(s.why)}</div></div><div class="score" style="color:var(--ink2)">${s.st==='bye'?'—':f1(s.score)}</div></div>`}).join('')||'<div class="muted">—</div>';
+  if(typeof renderRisky==='function'&&$('#risky')&&!$('#risky').hidden)renderRisky();
 }
 
 // head-to-head
@@ -1176,6 +1193,62 @@ function renderBoomBust(){
 $('#bb-table').addEventListener('click',e=>{const t=e.target.closest('th[data-s]');if(!t)return;const k=t.dataset.s;if(bbSort===k)bbDir*=-1;else{bbSort=k;bbDir=(k==='bust'||k==='name')?1:-1}renderBoomBust()});
 segBind('#bb-pos',v=>{bbPos=v;renderBoomBust()});
 $('#bb-rel').addEventListener('change',renderBoomBust);
+
+
+// ---------- I'm Feeling Risky ----------
+const TRATE={};(window.FF_TEAMRATE||'').split(' ').forEach(s=>{const [t,v]=s.split(':');if(!v)return;TRATE[t]=v.split(';').map(x=>{if(!x)return null;const [d,r]=x.split(',').map(Number);return {db:d,ra:r}})});
+function playcall(team){
+  const w=(TRATE[team]||[]).slice(0,META.completeThrough).filter(Boolean);if(w.length<5)return null;
+  const rate=a=>{const d=a.reduce((s,x)=>s+x.db,0),r=a.reduce((s,x)=>s+x.ra,0);return d/(d+r||1)};
+  const l3=w.slice(-3),early=w.slice(0,-3);const R3=rate(l3),R0=rate(early);return {l3:R3,before:R0,shift:R3-R0};
+}
+const ncdf=z=>{const t=1/(1+.2316419*Math.abs(z));const d=.3989423*Math.exp(-z*z/2);const p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
+const RISKY_OUT=['IR','Out','Doubtful','PUP','Sus','Suspended','NA'];
+let riskyQ=false;
+function boomOdds(p,w){
+  const ss=startScore(p,w);if(ss.st!=='ok')return null;
+  const chips=[];let mean=ss.score;
+  const r=ranksDVP[p.pos][ss.opp];
+  if(r<=8)chips.push(['g',`Soft matchup: ${ss.opp} #${r} most pts to ${p.pos}`]);else if(r>=25)chips.push(['b',`Tough matchup: ${ss.opp} #${r} most pts to ${p.pos}`]);else chips.push(['',`vs ${ss.opp}: #${r} vs ${p.pos}`]);
+  if(ss.db&&ss.db.pct>0.004)chips.push(['g',`${ss.opp} D missing ${ss.db.names.map(n=>n.replace(/ \(.*\)/,'')).join(', ')}`]);
+  const pc=playcall(p.team);
+  if(pc&&Math.abs(pc.shift)>=.035){
+    const runHeavier=pc.shift<0;const favors=p.pos==='RB'?runHeavier:!runHeavier;
+    const k=p.pos==='RB'?-1.2:1.0;const m=Math.max(-.12,Math.min(.12,pc.shift*k));mean*=1+m;
+    chips.push([favors?'g':'b',`${p.team} play-calling ${runHeavier?'run':'pass'}-heavier lately: ${Math.round(pc.l3*100)}% pass last 3 vs ${Math.round(pc.before*100)}% before (${m>=0?'+':''}${Math.round(m*100)}%)`]);
+  }
+  const tt=trendTier(p);if(tt>=2)chips.push(['g',`Hot: last 3 avg ${f1(p.l3)} vs ${f1(p.avg)} season`]);else if(tt<=-2)chips.push(['b',`Cooling: last 3 avg ${f1(p.l3)} vs ${f1(p.avg)}`]);
+  if(p.inj==='Questionable')chips.push(['b','Questionable']);
+  const line=BOOMLN[p.pos];const sd=Math.max(p.sd||0,.35*mean,4);
+  const model=1-ncdf((line-mean)/sd);
+  const n=p.gp||0,hits=Math.round((p.boom||0)*n);const emp=(hits+model*4)/(n+4);
+  const prob=.65*model+.35*emp;
+  if(n>=4&&p.boom>=.25)chips.push(['g',`Boomed in ${hits} of ${n} games`]);
+  return {p,prob,mean,ceil:mean+1.04*sd,line,chips,hits,n,st:ss};
+}
+function renderRisky(){
+  const box=$('#risky');if(box.hidden)return;
+  const rp=rosterPlayers();const scored=rp.map(p=>({p,...startScore(p,sWeek)})).sort((a,b)=>b.score-a.score);
+  const starters=new Set([...$$('#lineup .slot[data-pid]')].map(e=>+e.dataset.pid));
+  const out=RISKY_OUT.concat(riskyQ?[]:['Questionable']);
+  const pool=rp.filter(p=>!starters.has(p.id)&&!out.includes(p.inj)).map(p=>boomOdds(p,sWeek)).filter(Boolean).sort((a,b)=>b.prob-a.prob);
+  const skipped=rp.filter(p=>!starters.has(p.id)).length-pool.length;
+  const st=[...starters].map(id=>BYID[id]).filter(p=>p).map(p=>boomOdds(p,sWeek)).filter(Boolean);
+  const pct=v=>Math.round(v*100)+'%';
+  let swap='';
+  if(pool.length){const top=pool[0];const flexOK=['RB','WR','TE'];
+    const cands=st.filter(s=>s.p.pos===top.p.pos||(flexOK.includes(top.p.pos)&&flexOK.includes(s.p.pos)&&s.p.pos!=='QB')).sort((a,b)=>a.prob-b.prob);
+    const low=cands[0];
+    if(low&&top.prob>low.prob)swap=`<div class="note" style="margin-top:10px">🎯 <b>Risky swap:</b> start <b>${esc(top.p.name)}</b> over <b>${esc(low.p.name)}</b>. Boom chance ${pct(top.prob)} vs ${pct(low.prob)}${top.mean<low.mean?`, but you give up about ${f1(low.mean-top.mean)} expected points (${f1(top.mean)} vs ${f1(low.mean)}) for the upside`:`, and he projects about the same or better (${f1(top.mean)} vs ${f1(low.mean)}) once play-calling is factored in`}. ${top.p.pos!==low.p.pos?'(Uses your FLEX spot.)':''}</div>`;
+    else if(low)swap=`<div class="note" style="margin-top:10px">Your starters already have more boom upside than anyone on your bench. No risky swap is worth it this week.</div>`}
+  box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>🎲 Highest boom chance on your bench · Week ${sWeek}</b>
+    <label style="font-size:12px;display:flex;gap:5px;align-items:center;color:var(--ink2)"><input type="checkbox" id="risky-q" ${riskyQ?'checked':''}> Include questionable</label></div>
+    <div class="muted" style="font-size:12px;margin:4px 0 6px">Chance of a boom week (QB 25+, RB/WR 20+, TE 15+). It weighs this week's matchup, injured starters on that defense, recent play-calling shifts, current form, and how often he's boomed this season.${skipped>0?` ${skipped} bench player${skipped>1?'s':''} left out (injured, on bye, or already played).`:''}</div>
+    ${pool.slice(0,5).map((x,i)=>`<div class="rk" data-pid="${x.p.id}"><div class="n">${i+1}</div><div style="min-width:0">${nameHTML(x.p)}<div class="why">Expected ${f1(x.mean)} · ceiling ~${f1(x.ceil)} · boom line ${x.line}</div><div class="chips">${x.chips.map(([c,t])=>`<span class="${c}">${esc(t)}</span>`).join('')}</div></div><div class="pc">${pct(x.prob)}<small>boom chance</small></div></div>`).join('')||'<div class="muted" style="padding:10px 0">No healthy bench players with a game this week. Add more players to your roster.</div>'}
+    ${swap}`;
+  const q=$('#risky-q');if(q)q.onchange=e=>{riskyQ=e.target.checked;renderRisky()};
+}
+$('#risky-btn').addEventListener('click',()=>{const b=$('#risky');b.hidden=!b.hidden;$('#risky-btn').setAttribute('aria-expanded',String(!b.hidden));renderRisky();if(!b.hidden)b.scrollIntoView({behavior:'smooth',block:'nearest'})});
 
 // ---------- wiring ----------
 function segBind(sel,fn){$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(sel+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})}

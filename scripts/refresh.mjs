@@ -59,6 +59,11 @@ export async function buildPlayerData() {
   statWeeks.forEach((d, idx) => { for (const e of d) { const s = e.stats || {}, p = e.player || {}; if (!s.off_snp || !RF[p.position]) continue;
     const t = tw[e.team + '_' + (idx + 1)]; if (!t || !t.snp) continue; const k = clean((p.first_name || '') + ' ' + (p.last_name || '')) + '|' + p.position;
     const o = rts[k] = rts[k] || [0, 0]; o[0] += s.off_snp; o[1] += s.off_snp * Math.min(0.85, t.db / t.snp) * RF[p.position]; } });
+  // weekly team pass/run mix (dropbacks, rush attempts) for play-calling shift detection
+  const TRm = {};
+  statWeeks.forEach((d, idx) => { for (const e of d) { const s = e.stats || {}; if (!e.team || !(s.gp || s.off_snp)) continue; const t = TRm[e.team] = TRm[e.team] || []; const x = t[idx] = t[idx] || [0, 0];
+    if ((e.player || {}).position === 'QB') x[0] += (s.pass_att || 0) + (s.pass_sack || 0); x[1] += s.rush_att || 0; } });
+  const TEAMRATE = Object.entries(TRm).sort().map(([k, v]) => k + ':' + weeks.map((w, i) => v[i] && (v[i][0] + v[i][1]) > 0 ? v[i].join(',') : '').join(';')).join(' ');
   const ROUTES = Object.entries(rts).filter(([, v]) => v[1] >= 20).map(([k, v]) => k + ':' + v[0] + ',' + Math.round(v[1])).join(';');
   const proj = {};
   for (const w of [CW, CW + 1]) {
@@ -98,7 +103,7 @@ export async function buildPlayerData() {
   const meta = { pulled: pulledNow(), completeThrough: CW - 1, currentWeek: CW, partialTeams: [...partial].sort() };
   console.log(`Players: ${rows.length}, week ${CW}, defenses with starters out: ${Object.keys(dinj).length}`);
   return '// Source: Sleeper public API (stats + projections + rosters + defensive injuries).\n' +
-    'window.FF_META = ' + JSON.stringify(meta) + ';\nwindow.FF_DVP = "' + D + '";\nwindow.FF_DEFINJ = ' + JSON.stringify(dinj) + ';\nwindow.FF_RAW = `' + rows.join('\n') + '`;\nwindow.FF_ROUTES = ' + JSON.stringify(ROUTES) + ';\n';
+    'window.FF_META = ' + JSON.stringify(meta) + ';\nwindow.FF_DVP = "' + D + '";\nwindow.FF_DEFINJ = ' + JSON.stringify(dinj) + ';\nwindow.FF_RAW = `' + rows.join('\n') + '`;\nwindow.FF_ROUTES = ' + JSON.stringify(ROUTES) + ';\nwindow.FF_TEAMRATE = ' + JSON.stringify(TEAMRATE) + ';\n';
 }
 
 // ---------------- betting (DraftKings via ESPN) ----------------
