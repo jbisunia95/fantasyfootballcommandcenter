@@ -742,7 +742,7 @@ function renderStartSit(){
   const bench=scored.filter(s=>!used.has(s.p.id));
   $('#bench').innerHTML=bench.map(s=>{
     const tag=s.st==='bye'?'<span class="badge">BYE</span>':(s.p.inj==='IR'||s.p.inj==='Out')?'<span class="badge sit">OUT</span>':'<span class="badge sit">SIT</span>';
-    return `<div class="slot" data-pid="${s.p.id}"><span class="lab">BN</span><div>${nameHTML(s.p)}${tag}<div class="why">${esc(s.why)}</div></div><div class="score" style="color:var(--ink2)">${s.st==='bye'?'—':f1(s.score)}</div></div>`}).join('')||'<div class="muted">—</div>';
+    return `<div class="slot" data-pid="${s.p.id}"><span class="lab">BN</span><div style="display:flex;align-items:center;gap:8px;min-width:0">${trendArrows(s.p)}<div style="min-width:0">${nameHTML(s.p)}${tag}<div class="why">${esc(s.why)}</div></div></div><div class="score" style="color:var(--ink2)">${s.st==='bye'?'—':f1(s.score)}</div></div>`}).join('')||'<div class="muted">—</div>';
   if(typeof renderRisky==='function'&&$('#risky')&&!$('#risky').hidden)renderRisky();
 }
 
