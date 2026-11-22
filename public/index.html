@@ -145,6 +145,7 @@ input:focus,select:focus{border-color:var(--accent)}
 .chips span{font-size:11.5px;padding:3px 8px;border-radius:7px;line-height:1.35;background:#1d2631;color:var(--ink2);border:1px solid var(--line)}
 .chips span.g{color:var(--good);border-color:rgba(47,158,134,.4)} .chips span.b{color:var(--bad);border-color:rgba(217,96,79,.4)}
 @media (max-width:700px){
+  .hide-sm{display:none} .btn.risky{font-size:12.5px;padding:7px 11px}
   .mnav{display:block} nav.tabs{display:none}
   .opp-hero .st .v{font-size:21px} .opp-hero{gap:6px} .opp-hero .st{padding:10px 8px}
   html,body{overflow-x:hidden}
@@ -287,9 +288,9 @@ input:focus,select:focus{border-color:var(--accent)}
         </div>
       </div>
       <div class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px">
-          <h3 style="margin:0">Recommended lineup <small id="lineup-total"></small></h3>
-          <button class="btn risky" id="risky-btn" aria-expanded="false">🎲 I'm Feeling Risky</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;margin-bottom:6px">
+          <div style="min-width:0;flex:1;display:flex;align-items:baseline;gap:8px"><h3 style="margin:0;flex:none"><span class="hide-sm">Recommended </span>lineup</h3><span id="lineup-total" style="font-size:11.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0"></span></div>
+          <button class="btn risky" id="risky-btn" aria-expanded="false" style="flex:none;white-space:nowrap">🎲 I'm Feeling Risky</button>
         </div>
         <div id="risky" class="risky-panel" hidden></div>
         <div id="lineup"></div>
@@ -738,7 +739,7 @@ function renderStartSit(){
     `<div class="slot" data-pid="${s.p.id}"><span class="lab">${s.lab}</span><div style="display:flex;align-items:center;gap:8px;min-width:0">${trendArrows(s.p)}<div style="min-width:0">${nameHTML(s.p)}<div class="why">${esc(s.why)}</div></div></div><div><div class="score">${s.st==='bye'?'BYE':f1(s.score)}</div><div class="mbar"><i style="width:${Math.min(100,s.score/maxS*100)}%;background:var(--accent)"></i></div></div></div>`;
   $('#lineup').innerHTML=slots.map(line).join('')||'<div class="muted">Add players to your roster.</div>';
   const tot=slots.filter(s=>!s.empty&&s.st!=='played').reduce((a,s)=>a+s.score,0);
-  $('#lineup-total').textContent=slots.length?`Week ${sWeek} · ~${f1(tot)} projected (unplayed slots)`:'';
+  $('#lineup-total').textContent=slots.length?`Wk ${sWeek} · ~${f1(tot)} proj`:'';$('#lineup-total').title=`Week ${sWeek}: about ${f1(tot)} projected points from starters who haven't played yet`;
   const bench=scored.filter(s=>!used.has(s.p.id));
   $('#bench').innerHTML=bench.map(s=>{
     const tag=s.st==='bye'?'<span class="badge">BYE</span>':(s.p.inj==='IR'||s.p.inj==='Out')?'<span class="badge sit">OUT</span>':'<span class="badge sit">SIT</span>';
