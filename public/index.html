@@ -122,7 +122,18 @@ input:focus,select:focus{border-color:var(--accent)}
 .sheet .kv .k{color:var(--ink3);font-size:12px;text-transform:uppercase;letter-spacing:.05em;flex:0 0 auto;padding-top:2px}
 .sheet .kv .v{text-align:right;font-weight:600;word-break:break-word}
 @media (min-width:701px){.sheet{align-items:center}.sheet .box{border-radius:16px}}
+
+.mnav{display:none;margin-bottom:16px;position:relative}
+.mnav label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);margin-bottom:5px}
+.mnav select{width:100%;appearance:none;-webkit-appearance:none;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238aa0b8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line2);border-radius:10px;color:var(--ink);font-size:16px;font-weight:700;padding:12px 40px 12px 14px}
+.opp-hero{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.opp-hero .st{background:var(--bg,#0b1016);border:1px solid var(--line);border-radius:10px;padding:12px}
+.opp-hero .st .v{font-size:26px;font-weight:800}
+.opp-hero .st .k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2)}
+.opp-hero .st .r{font-size:12px;color:var(--ink2);margin-top:2px}
 @media (max-width:700px){
+  .mnav{display:block} nav.tabs{display:none}
+  .opp-hero .st .v{font-size:21px} .opp-hero{gap:6px} .opp-hero .st{padding:10px 8px}
   html,body{overflow-x:hidden}
   .wrap{padding:14px 12px 40px}
   h1{font-size:25px}
@@ -164,9 +175,11 @@ input:focus,select:focus{border-color:var(--accent)}
       </div>
     </div>
   </header>
+  <div class="mnav"><label for="tabsel">Menu</label><select id="tabsel"><option value="overview">Overview</option><option value="players">Player Stats</option><option value="opportunity">Opportunity</option><option value="trends">Trends</option><option value="startsit">Start / Sit</option><option value="trade">Trade Grader</option><option value="insights">Insights</option><option value="matchups">Matchups</option><option value="betting">Betting</option></select></div>
   <nav class="tabs" id="tabs">
     <button data-t="overview" class="on">Overview</button>
     <button data-t="players">Player Stats</button>
+    <button data-t="opportunity">Opportunity</button>
     <button data-t="trends">Trends</button>
     <button data-t="startsit">Start / Sit</button>
     <button data-t="trade">Trade Grader</button>
@@ -193,6 +206,24 @@ input:focus,select:focus{border-color:var(--accent)}
       <span class="muted" style="font-size:12px">Click any player for full game log & charts</span>
     </div>
     <div class="card scroll" style="padding:6px 8px"><table id="p-table" data-keep="0,3,4,6"></table></div>
+  </section>
+
+  <!-- OPPORTUNITY -->
+  <section class="view" id="v-opportunity">
+    <div class="card">
+      <h3>Look up any player</h3>
+      <div class="ac"><input type="text" id="op-search" placeholder="Search all players…" style="width:100%" autocomplete="off"><div class="acl"></div></div>
+      <div id="op-player"><div class="muted" style="margin-top:10px;font-size:13px">Pick a player to see his touches, targets, and targets per route run, plus where he ranks at his position.</div></div>
+    </div>
+    <div class="filters" style="margin-top:14px">
+      <div class="seg" id="op-pos"><button data-v="ALL" class="on">All</button><button data-v="RB">RB</button><button data-v="WR">WR</button><button data-v="TE">TE</button></div>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Touches per game <small>carries + catches</small></h3><div class="list" id="op-touch"></div></div>
+      <div class="card"><h3>Targets per game</h3><div class="list" id="op-tgt"></div></div>
+      <div class="card"><h3>Targets per route run <small>estimated</small></h3><div class="list" id="op-tprr"></div></div>
+    </div>
+    <div class="note muted" style="margin-top:10px;font-size:12px">Minimum 3 games played. Routes run aren't published in free data, so they're estimated: each week's offensive snaps × the team's share of plays that were dropbacks × a position factor, calibrated so league averages land near typical real-world levels (about 20% for WRs, 19% for TEs, 22% for RBs). Targets per route run needs at least 100 estimated routes. Around 20%+ is very good for a WR, and 25%+ is elite.</div>
   </section>
 
   <!-- TRENDS -->
@@ -1054,16 +1085,44 @@ function renderInsights(){
 }
 segBind('#in-pos',v=>{inPos=v;renderInsights()});
 
+
+// ---------- opportunity ----------
+const ROUTES={};(window.FF_ROUTES||'').split(';').forEach(s=>{const i=s.lastIndexOf(':');if(i<0)return;const [sn,rt]=s.slice(i+1).split(',').map(Number);ROUTES[s.slice(0,i)]={snaps:sn,routes:rt}});
+let opPos='ALL',opPid=store.get('opPid',null);
+function oppStats(p){const r=ROUTES[p.name+'|'+p.pos];const touches=p.tot.rushAtt+p.tot.rec;
+  return {tpg:p.gp?touches/p.gp:0,tgpg:p.gp?p.tot.tgt/p.gp:0,routes:r?r.routes:0,tprr:r&&r.routes?p.tot.tgt/r.routes:null}}
+function oppPool(){return PLAYERS.filter(p=>p.pos!=='QB'&&p.gp>=3).map(p=>({p,...oppStats(p)}))}
+function rankIn(pool,p,key){const l=pool.filter(x=>x.p.pos===p.pos&&x[key]!==null).sort((a,b)=>b[key]-a[key]);const i=l.findIndex(x=>x.p.id===p.id);return i<0?null:{r:i+1,n:l.length}}
+function renderOpportunity(){
+  const pool=oppPool();const f=pool.filter(x=>opPos==='ALL'||x.p.pos===opPos);
+  const list=(arr,key,fmt,sub)=>arr.sort((a,b)=>b[key]-a[key]).slice(0,10).map((x,i)=>rowHTML(x.p,fmt(x[key]),`<span class="muted" style="font-size:12px">${sub(x)}</span>`)).join('')||'<div class="muted">—</div>';
+  $('#op-touch').innerHTML=list(f.slice(),'tpg',v=>f1(v),x=>`${x.p.tot.rushAtt} car · ${x.p.tot.rec} rec · ${x.p.gp} g`);
+  $('#op-tgt').innerHTML=list(f.slice(),'tgpg',v=>f1(v),x=>`${x.p.tot.tgt} tgts · ${x.p.gp} g`);
+  $('#op-tprr').innerHTML=Object.keys(ROUTES).length?list(f.filter(x=>x.tprr!==null&&x.routes>=100),'tprr',v=>Math.round(v*100)+'%',x=>`${x.p.tot.tgt} tgts / ~${x.routes} routes`):'<div class="muted">Route data will appear after the next data refresh.</div>';
+  const p=opPid&&BYID[opPid];
+  if(p){const s=oppStats(p);const inPool=p.pos!=='QB';const ord=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
+    const rk=k=>{if(!inPool||p.gp<3)return '';const r=rankIn(pool,p,k);return r?`<div class="r">${ord(r.r)} of ${r.n} ${p.pos}s</div>`:''};
+    $('#op-player').innerHTML=`<div class="row" data-pid="${p.id}" style="margin-top:12px"><span class="nm">${nameHTML(p)}</span><span class="num muted" style="font-size:12px;margin-left:10px;white-space:nowrap">${p.gp} games</span></div>
+    <div class="opp-hero">
+      <div class="st"><div class="k">Touches / game</div><div class="v">${f1(s.tpg)}</div>${rk('tpg')}</div>
+      <div class="st"><div class="k">Targets / game</div><div class="v">${f1(s.tgpg)}</div>${rk('tgpg')}</div>
+      <div class="st"><div class="k">Tgts / route</div><div class="v">${s.tprr===null?'—':Math.round(s.tprr*100)+'%'}</div>${s.tprr===null?'<div class="r">not enough routes</div>':`<div class="r">~${s.routes} routes</div>`}${s.routes>=100?rk('tprr'):''}</div>
+    </div>${p.gp<3?'<div class="note muted" style="margin-top:8px;font-size:12px">Fewer than 3 games played, so no position rank yet.</div>':''}`}
+}
+autocomplete($('#op-search'),(p,inp)=>{opPid=p.id;store.set('opPid',p.id);inp.value='';inp.blur();renderOpportunity()});
+segBind('#op-pos',v=>{opPos=v;renderOpportunity()});
+$('#tabsel').addEventListener('change',e=>go(e.target.value));
+
 // ---------- wiring ----------
 function segBind(sel,fn){$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(sel+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})}
-function go(t){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));try{history.replaceState(null,'','#'+t)}catch(e){}}
+function go(t){const ts=document.getElementById('tabsel');if(ts)ts.value=t;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));try{history.replaceState(null,'','#'+t)}catch(e){}}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
 segBind('#scoring',v=>{SC=+v;store.set('sc',SC);renderAll();});
-function renderAll(){compute();renderOverview();renderPlayers();renderTrends();renderStartSit();renderH2H();renderTrade();renderMatchups();renderInsights();renderBetting();if(LINES.length){parlay=buildParlay();renderParlay()}}
+function renderAll(){compute();renderOverview();renderPlayers();renderTrends();renderStartSit();renderH2H();renderTrade();renderMatchups();renderInsights();renderOpportunity();renderBetting();if(LINES.length){parlay=buildParlay();renderParlay()}}
 SC=store.get('sc',1);$$('#scoring button').forEach(b=>b.classList.toggle('on',+b.dataset.v===SC));
 $('#sub').innerHTML=`2026 season · Weeks 1–${META.completeThrough} complete${META.partialTeams.length?` + Week ${CW} games already played (${META.partialTeams.join(', ')})`:''} · ${PLAYERS.length} players · data pulled ${META.pulled}`;
 $('#foot').innerHTML=`Data: Sleeper public stats & projections API (Sportradar feed), pulled ${META.pulled}. Points computed from box scores in your chosen scoring; projections are Sleeper's PPR projections, adjusted for Half/Std by the player's receptions per game. Start/Sit score = 50% projection + 50% recent form (55% last-3, 45% season) scaled by opponent's points allowed to the position, plus a boost (up to +15%) when the opposing defense has starters out — cornerbacks and safeties help QBs/WRs/TEs, edge rushers help QBs, interior linemen and linebackers help RBs; IR/PUP starters count half since their absence is partly baked into recent numbers — and a discount for the player's own injury. Trade values = rest-of-season points above replacement (12-team defaults: QB12, RB30, WR36, TE12), discounted for injury, with diminishing weight for extra players in a package. Data refreshes automatically several times a day.`;
-const h=(location.hash||'').slice(1);if(['overview','players','trends','startsit','trade','insights','matchups','betting'].includes(h))go(h);
+const h=(location.hash||'').slice(1);if(['overview','players','opportunity','trends','startsit','trade','insights','matchups','betting'].includes(h))go(h);
 $('#dvp-range').textContent=`Weeks 1–${META.completeThrough}`;
 renderAll();mobilizeTables();
 })();
