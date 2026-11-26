@@ -1,11 +1,11 @@
-window.FF_BETMETA = {"pulled":"Nov 25, 2026, 8:27 PM ET","week":12,"source":"DraftKings odds via ESPN odds feed"};
-window.FF_LINES = [["CHI","DET","2026-11-26T18:00Z",1.5,55.5,-119,101,"CHI -1.5"],["NO","CIN","2026-11-29T18:00Z",-10,49.5,405,-533,"CIN -10"],["KC","BUF","2026-11-27T01:20Z",-3,46.5,125,-149,"BUF -3"],["PHI","DAL","2026-11-26T21:30Z",-8.5,47.5,370,-480,"DAL -8.5"],["NYG","IND","2026-11-29T18:00Z",6.5,41.5,-322,261,"NYG -6.5"],["DEN","PIT","2026-11-27T20:00Z",3.5,36.5,-202,169,"DEN -3.5"],["NYJ","MIA","2026-11-29T18:00Z",4.5,40.5,-213,178,"NYJ -4.5"],["ATL","MIN","2026-11-29T18:00Z",-7,41.5,251,-309,"MIN -7"],["TEN","JAX","2026-11-29T18:00Z",-14.5,48.5,740,-1180,"JAX -14.5"],["BAL","HOU","2026-11-29T18:00Z",-6.5,47.5,267,-333,"HOU -6.5"],["WAS","ARI","2026-11-29T21:25Z",7,41.5,-325,262,"WSH -7"],["NE","LAC","2026-11-29T21:05Z",1.5,35.5,-115,-102,"NE -1.5"],["SEA","SF","2026-11-29T21:25Z",-2.5,44.5,124,-147,"SF -2.5"],["LV","CLE","2026-11-30T01:20Z",-4.5,39.5,202,-244,"CLE -4.5"],["CAR","TB","2026-12-01T01:15Z",-3,43.5,133,-158,"TB -3"]];
+window.FF_BETMETA = {"pulled":"Nov 25, 2026, 11:12 PM ET","week":12,"source":"DraftKings odds via ESPN odds feed"};
+window.FF_LINES = [["CHI","DET","2026-11-26T18:00Z",1.5,55.5,-120,102,"CHI -1.5"],["DEN","PIT","2026-11-27T20:00Z",3.5,36.5,-202,169,"DEN -3.5"],["NO","CIN","2026-11-29T18:00Z",-10,49.5,405,-534,"CIN -10"],["KC","BUF","2026-11-27T01:20Z",-3,46.5,125,-148,"BUF -3"],["PHI","DAL","2026-11-26T21:30Z",-8.5,48.5,363,-469,"DAL -8.5"],["NYG","IND","2026-11-29T18:00Z",6,41.5,-286,235,"NYG -6"],["NYJ","MIA","2026-11-29T18:00Z",4.5,40.5,-216,180,"NYJ -4.5"],["ATL","MIN","2026-11-29T18:00Z",-7,41.5,251,-309,"MIN -7"],["TEN","JAX","2026-11-29T18:00Z",-14.5,49.5,730,-1160,"JAX -14.5"],["BAL","HOU","2026-11-29T18:00Z",-6.5,47.5,267,-333,"HOU -6.5"],["NE","LAC","2026-11-29T21:05Z",1.5,35.5,-116,-102,"NE -1.5"],["WAS","ARI","2026-11-29T21:25Z",7,41.5,-325,262,"WSH -7"],["SEA","SF","2026-11-29T21:25Z",-2.5,44.5,124,-147,"SF -2.5"],["LV","CLE","2026-11-30T01:20Z",-4.5,39.5,201,-244,"CLE -4.5"],["CAR","TB","2026-12-01T01:15Z",-3,43.5,132,-157,"TB -3"]];
 window.FF_TEAMPTS = {"SEA":[223,175,10],"NE":[221,242,10],"LAR":[248,187,10],"SF":[316,206,10],"CIN":[298,215,10],"TB":[223,209,10],"DET":[288,220,10],"NO":[215,257,10],"TEN":[197,290,10],"NYJ":[221,278,11],"IND":[211,297,11],"BAL":[242,294,11],"PIT":[214,201,10],"ATL":[201,258,10],"CAR":[254,269,10],"CHI":[262,197,10],"JAX":[287,167,10],"CLE":[188,220,10],"HOU":[259,222,10],"BUF":[313,208,10],"LV":[275,327,11],"MIA":[157,250,10],"MIN":[186,161,10],"GB":[226,221,10],"PHI":[167,237,10],"WAS":[218,243,10],"LAC":[168,266,10],"ARI":[191,323,11],"NYG":[226,214,10],"DAL":[337,312,11],"KC":[271,163,10],"DEN":[236,210,10]};
-window.FF_FUTURES = [["Regular Season MVP",[["Joe Burrow","QB","CIN","-110"],["Brock Purdy","QB","SF","+120"],["Josh Allen","QB","BUF","+850"],["Patrick Mahomes","QB","KC","+1600"],["Trevor Lawrence","QB","JAX","+4000"],["Jahmyr Gibbs","RB","DET","+4000"],["Caleb Williams","QB","CHI","+5000"],["Jordan Love","QB","GB","+5500"],["Jared Goff","QB","DET","+6000"],["Dak Prescott","QB","DAL","+7000"],["Jaxon Smith-Njigba","WR","SEA","+10000"],["Jayden Daniels","QB","WAS","+10000"],["C.J. Stroud","QB","HOU","+12000"],["Kirk Cousins","QB","MIN","+15000"],["Bryce Young","QB","CAR","+25000"],["Bo Nix","QB","DEN","+25000"],["Matthew Stafford","QB","LAR","+30000"],["Deshaun Watson","QB","CLE","+30000"],["Christian McCaffrey","RB","SF","+50000"],["Tyler Shough","QB","NO","+50000"],["Bijan Robinson","RB","ATL","+50000"]]],["Offensive Player of the Year",[["Jahmyr Gibbs","RB","DET","-200"],["Jaxon Smith-Njigba","WR","SEA","+180"],["CeeDee Lamb","WR","DAL","+2500"],["Ja'Marr Chase","WR","CIN","+3000"],["James Cook III","RB","BUF","+3000"],["Christian McCaffrey","RB","SF","+5000"],["Josh Allen","QB","BUF","+5000"],["Bijan Robinson","RB","ATL","+5000"],["Kenneth Walker III","RB","KC","+5000"],["Amon-Ra St. Brown","WR","DET","+5500"],["Joe Burrow","QB","CIN","+6000"],["Tee Higgins","WR","CIN","+7000"],["Christian Watson","WR","GB","+7000"],["Chuba Hubbard","RB","CAR","+7500"],["Parker Washington","WR","JAX","+7500"],["Patrick Mahomes","QB","KC","+10000"],["Nico Collins","WR","HOU","+10000"],["Brock Purdy","QB","SF","+10000"],["George Pickens","WR","DAL","+10000"],["Caleb Williams","QB","CHI","+10000"],["Tetairoa McMillan","WR","CAR","+10000"],["D'Andre Swift","RB","CHI","+15000"],["Justin Jefferson","WR","MIN","+15000"],["Bucky Irving","RB","TB","+15000"],["Matthew Golden","WR","GB","+15000"],["Derrick Henry","RB","BAL","+15000"],["Kyren Williams","RB","LAR","+15000"],["Brock Bowers","TE","LV","+15000"],["Jaylen Warren","RB","PIT","+15000"],["Malik Nabers","WR","NYG","+15000"],["Trevor Lawrence","QB","JAX","+20000"],["Chris Olave","WR","NO","+20000"],["Javonte Williams","RB","DAL","+20000"],["Jordan Love","QB","GB","+20000"],["Jayden Daniels","QB","WAS","+20000"],["Luther Burden III","WR","CHI","+20000"],["Bryce Young","QB","CAR","+25000"],["Bhayshul Tuten","RB","JAX","+25000"],["Dak Prescott","QB","DAL","+30000"],["C.J. Stroud","QB","HOU","+30000"],["Bo Nix","QB","DEN","+35000"],["Drake London","WR","ATL","+40000"],["Trey McBride","TE","ARI","+50000"],["Jonathan Taylor","RB","IND","+50000"],["Garrett Wilson","WR","NYJ","+50000"],["Jared Goff","QB","DET","+50000"],["Chase Brown","RB","CIN","+50000"],["Rashee Rice","WR","KC","+50000"],["Zay Flowers","WR","BAL","+50000"]]],["Defensive Player of the Year",[["Will Anderson Jr.","DE","HOU","-120"],["Jeffery Simmons","DT","CHI","+300"],["Fred Warner","LB","SF","+700"],["Dallas Turner","LB","MIN","+1000"],["Greg Rousseau","LB","BUF","+2800"],["Abdul Carter","LB","NYG","+3500"],["Dexter Lawrence II","DT","CIN","+3500"],["T.J. Watt","LB","PIT","+4000"],["Andrew Van Ginkel","LB","MIN","+5000"],["Chase Young","DE","NO","+5000"],["Devon Witherspoon","CB","SEA","+7000"],["Kyle Hamilton","S","BAL","+7000"],["Maxx Crosby","DE","LV","+7500"],["Nik Bonitto","LB","DEN","+7500"],["Travis Hunter","WR","JAX","+7500"],["Xavier McKinney","S","GB","+8000"],["Jalen Carter","DT","PHI","+8000"],["Danielle Hunter","DE","HOU","+10000"],["Myles Garrett","DE","LAR","+10000"],["Montez Sweat","DE","CHI","+10000"],["Josh Hines-Allen","DE","JAX","+10000"],["Alex Highsmith","LB","PIT","+10000"],["Quinnen Williams","DT","DAL","+10000"],["Pat Surtain II","CB","DEN","+10000"],["Byron Murphy II","DT","SEA","+10000"],["David Bailey","LB","NYJ","+10000"],["Carson Schwesinger","LB","CLE","+10000"],["Devin Lloyd","LB","CAR","+15000"],["Derek Stingley Jr.","CB","HOU","+15000"],["Nick Emmanwori","S","SEA","+15000"],["DeMarcus Lawrence","LB","SEA","+15000"],["Chris Jones","DT","KC","+15000"],["Antoine Winfield Jr.","S","TB","+15000"],["Talanoa Hufanga","S","DEN","+15000"],["Jevon Holland","S","NYG","+15000"],["Laiatu Latu","DE","IND","+15000"],["George Karlaftis","DE","KC","+15000"],["Quinyon Mitchell","CB","PHI","+15000"],["Christian Gonzalez","CB","NE","+15000"],["Josh Sweat","LB","ARI","+20000"],["Denzel Ward","CB","CLE","+20000"],["Amani Hooker","S","BUF","+20000"],["Ed Oliver","DT","BUF","+20000"],["Nick Bosa","DE","SF","+20000"],["Alex Singleton","LB","DEN","+25000"],["Blake Cashman","LB","MIN","+25000"],["Jonathan Greenard","LB","PHI","+30000"],["Trey Hendrickson","LB","BAL","+30000"],["Roquan Smith","LB","BAL","+30000"],["Will McDonald IV","DE","NYJ","+30000"]]],["Offensive Rookie of the Year",[["Jonah Coleman","RB","DEN","+160"],["Fernando Mendoza","QB","LV","+270"],["Emmett Johnson","RB","KC","+750"],["KC Concepcion","WR","CLE","+950"],["Antonio Williams","WR","WAS","+2500"],["Caleb Douglas","WR","MIA","+4500"],["Kaelon Black","RB","SF","+5000"],["Kenyon Sadiq","TE","NYJ","+6000"],["Omar Cooper Jr.","WR","NYJ","+7000"],["Malachi Fields","WR","NYG","+7500"],["Jadarian Price","RB","SEA","+7500"],["Zavion Thomas","WR","CHI","+7500"],["Mike Washington Jr.","RB","LV","+10000"],["Ja'Kobi Lane","WR","BAL","+10000"],["Ted Hurst III","WR","TB","+10000"],["Germie Bernard","WR","PIT","+10000"],["Nate Boerkircher","TE","JAX","+10000"],["Eli Raridon","TE","NE","+10000"],["Josh Cameron","WR","JAX","+10000"],["Cyrus Allen","WR","KC","+10000"],["Seth McGowan","RB","IND","+15000"],["Sam Roush","TE","CHI","+15000"],["Cade Klubnik","QB","NYJ","+20000"]]],["Defensive Rookie of the Year",[["David Bailey","LB","NYJ","-140"],["Sonny Styles","LB","WAS","+1500"],["Jacob Rodriguez","LB","MIA","+2500"],["Dillon Thieneman","S","CHI","+3000"],["Gabe Jacas","LB","NE","+3500"],["Josiah Trotter","LB","TB","+3500"],["Mansoor Delane","CB","KC","+3500"],["Derrick Moore","DE","DET","+5000"],["Chris Johnson","CB","MIA","+5000"],["Caleb Downs","S","DAL","+5000"],["Anthony Hill Jr.","LB","TEN","+5500"],["Rueben Bain Jr.","LB","TB","+6000"],["Brandon Cisse","CB","GB","+6500"],["Hezekiah Masses","CB","LV","+7500"],["Akheem Mesidor","LB","LAC","+8000"],["Treydan Stukes","S","LV","+8000"],["Keldric Faulk","DE","TEN","+8000"],["TJ Parker","LB","BUF","+8000"],["Harold Perkins Jr.","LB","ATL","+10000"],["Zakee Wheatley","S","CAR","+10000"],["Dani Dennis-Sutton","DE","GB","+10000"],["CJ Allen","LB","IND","+10000"],["Bryce Boettcher","LB","IND","+10000"],["Keionte Scott","CB","TB","+10000"],["Davison Igbinosun","CB","BUF","+12000"],["Peter Woods","DT","KC","+15000"],["Caleb Banks","DT","MIN","+15000"],["Caden Curry","LB","IND","+15000"],["Lee Hunter","DT","CAR","+20000"]]],["Coach of the Year",[["Kevin O'Connell","-","","+3000"],["Dan Campbell","TE","DET","+3500"],["Sean Payton","-","","+3500"],["Dave Canales","-","","+5000"],["Zac Taylor","-","","+7500"],["Klint Kubiak","-","","+7500"],["Kellen Moore","QB","DAL","+10000"],["Todd Bowles","DB","WAS","+15000"],["Mike Vrabel","LB","KC","+20000"],["DeMeco Ryans","LB","PHI","+20000"],["Aaron Glenn","CB","NO","+50000"]]],["Comeback Player of the Year",[["Patrick Mahomes","QB","KC","-270"],["Tank Dell","WR","HOU","+650"],["Fred Warner","LB","SF","+850"],["Jayden Daniels","QB","WAS","+1300"],["J.J. McCarthy","QB","NYG","+1800"],["George Kittle","TE","SF","+2000"],["Malik Nabers","WR","NYG","+2800"],["Deshaun Watson","QB","CLE","+2800"],["Travis Hunter","WR","JAX","+3000"],["Micah Parsons","DE","GB","+5000"],["Zach Charbonnet","RB","SEA","+10000"],["Cam Skattebo","RB","NYG","+10000"],["Nick Bosa","DE","SF","+10000"],["Brock Bowers","TE","LV","+10000"],["Quinshon Judkins","RB","CLE","+10000"],["Geno Smith","QB","NYJ","+15000"],["Michael Penix Jr.","QB","ATL","+15000"],["Garrett Wilson","WR","NYJ","+15000"],["Jonathon Brooks","RB","CAR","+15000"]]],["Most Regular Season Rushing Yards",[["Jahmyr Gibbs","RB","DET","-150"],["James Cook III","RB","BUF","+150"],["Bijan Robinson","RB","ATL","+750"],["Kenneth Walker III","RB","KC","+2000"],["Bucky Irving","RB","TB","+3000"],["Chuba Hubbard","RB","CAR","+10000"],["Jaylen Warren","RB","PIT","+15000"],["Derrick Henry","RB","BAL","+20000"],["Javonte Williams","RB","DAL","+20000"]]],["To Make the Playoffs",[["JAX","-15000"],["CIN","-8000"],["DET","-1200"],["MIN","-750"],["CHI","-525"],["NYG","-245"],["CLE","-160"],["CAR","-140"],["SEA","-132"],["PIT","-110"],["LAR","-110"],["HOU","+110"],["GB","+192"],["TB","+210"],["NE","+230"],["WAS","+350"],["DAL","+355"],["ATL","+580"],["BAL","+740"],["NO","+1075"],["LV","+1125"],["NYJ","+5000"],["PHI","+6200"],["IND","+8800"],["TEN","+15000"],["MIA","+15000"],["ARI","+15000"],["LAC","+15000"]]],["Super Bowl Winner",[["SF","+425"],["BUF","+500"],["CHI","+850"],["KC","+900"],["JAX","+900"],["CIN","+950"],["LAR","+1400"],["DEN","+1500"],["SEA","+1600"],["DET","+1600"],["MIN","+1800"],["GB","+4000"],["HOU","+4500"],["NYG","+5500"],["TB","+6500"],["CAR","+7400"],["DAL","+8000"],["NE","+10000"],["CLE","+12000"],["WAS","+12500"],["PIT","+15000"],["ATL","+15000"],["BAL","+40000"],["NO","+70000"],["LV","+80000"],["PHI","+100000"],["LAC","+100000"],["IND","+100000"],["TEN","+100000"],["NYJ","+100000"],["MIA","+100000"],["ARI","+100000"]]],["AFC South Division Winner",[["JAX","-2000"],["HOU","+950"],["IND","+20000"],["TEN","+20000"]]],["AFC North Division Winner",[["CIN","-650"],["CLE","+650"],["PIT","+1400"],["BAL","+14000"]]],["AFC West Division Winner",[["DEN","-120"],["KC","+100"],["LV","+20000"],["LAC","+20000"]]],["AFC East Division Winner",[["BUF","-20000"],["NE","+2800"],["NYJ","+20000"]]],["AFC Conference Winner",[["BUF","+200"],["KC","+380"],["JAX","+385"],["CIN","+460"],["DEN","+680"],["HOU","+2500"],["PIT","+4600"],["NE","+7000"],["CLE","+8400"],["BAL","+21000"],["LAC","+50000"],["IND","+50000"],["TEN","+50000"],["NYJ","+50000"],["LV","+50000"],["MIA","+50000"]]],["NFC Conference Winner",[["SF","+134"],["CHI","+550"],["DET","+660"],["LAR","+800"],["SEA","+870"],["MIN","+990"],["GB","+2600"],["NYG","+2600"],["CAR","+2800"],["TB","+3600"],["DAL","+4700"],["WAS","+7400"],["ATL","+9600"],["NO","+43000"],["PHI","+50000"],["ARI","+50000"]]],["NFC North Division Winner",[["DET","+105"],["CHI","+225"],["MIN","+245"],["GB","+4500"]]],["NFC East Division Winner",[["NYG","-230"],["DAL","+410"],["WAS","+430"],["PHI","+12500"]]],["NFC West Division Winner",[["SF","-2000"],["SEA","+1300"],["LAR","+1600"],["ARI","+20000"]]],["NFC South Division Winner",[["CAR","-125"],["TB","+200"],["ATL","+700"],["NO","+1200"]]]];
-window.FF_PROPGAMES = [["CHI","DET",1.5,-106,-113,55.5,-110,-109],["NO","CIN",-10,-112,-107,49.5,-111,-108],["KC","BUF",-3,-120,100,46.5,-105,-115],["PHI","DAL",-8.5,-108,-111,47.5,-116,-103],["NYG","IND",6.5,-114,-106,41.5,-111,-108],["DEN","PIT",3.5,-113,-106,36.5,-114,-105],["NYJ","MIA",4.5,-104,-115,40.5,-104,-115],["ATL","MIN",-7,-120,100,41.5,-113,-107],["TEN","JAX",-14.5,-116,-104,48.5,-109,-110],["BAL","HOU",-6.5,-107,-112,47.5,-106,-113],["WAS","ARI",7,-103,-116,41.5,-111,-108],["NE","LAC",1.5,-101,-118,35.5,-109,-110],["SEA","SF",-2.5,100,-121,44.5,-109,-110],["LV","CLE",-4.5,-114,-105,39.5,-116,-103],["CAR","TB",-3,-112,-107,43.5,-110,-109]];
+window.FF_FUTURES = [["Regular Season MVP",[["Joe Burrow","QB","CIN","-110"],["Brock Purdy","QB","SF","+120"],["Josh Allen","QB","BUF","+850"],["Patrick Mahomes","QB","KC","+1600"],["Trevor Lawrence","QB","JAX","+4000"],["Jahmyr Gibbs","RB","DET","+4000"],["Caleb Williams","QB","CHI","+5000"],["Jared Goff","QB","DET","+6000"],["Dak Prescott","QB","DAL","+7000"],["Jordan Love","QB","GB","+8000"],["Jaxon Smith-Njigba","WR","SEA","+10000"],["Jayden Daniels","QB","WAS","+10000"],["C.J. Stroud","QB","HOU","+12000"],["Kirk Cousins","QB","MIN","+15000"],["Bryce Young","QB","CAR","+25000"],["Bo Nix","QB","DEN","+25000"],["Matthew Stafford","QB","LAR","+30000"],["Deshaun Watson","QB","CLE","+30000"],["Christian McCaffrey","RB","SF","+50000"],["Tyler Shough","QB","NO","+50000"],["Bijan Robinson","RB","ATL","+50000"]]],["Offensive Player of the Year",[["Jahmyr Gibbs","RB","DET","-200"],["Jaxon Smith-Njigba","WR","SEA","+180"],["CeeDee Lamb","WR","DAL","+2500"],["Ja'Marr Chase","WR","CIN","+3000"],["James Cook III","RB","BUF","+3000"],["Christian McCaffrey","RB","SF","+5000"],["Josh Allen","QB","BUF","+5000"],["Bijan Robinson","RB","ATL","+5000"],["Kenneth Walker III","RB","KC","+5000"],["Amon-Ra St. Brown","WR","DET","+5500"],["Joe Burrow","QB","CIN","+6000"],["Tee Higgins","WR","CIN","+7000"],["Christian Watson","WR","GB","+7000"],["Chuba Hubbard","RB","CAR","+7500"],["Parker Washington","WR","JAX","+7500"],["Patrick Mahomes","QB","KC","+10000"],["Nico Collins","WR","HOU","+10000"],["Brock Purdy","QB","SF","+10000"],["George Pickens","WR","DAL","+10000"],["Caleb Williams","QB","CHI","+10000"],["Tetairoa McMillan","WR","CAR","+10000"],["D'Andre Swift","RB","CHI","+15000"],["Justin Jefferson","WR","MIN","+15000"],["Bucky Irving","RB","TB","+15000"],["Matthew Golden","WR","GB","+15000"],["Derrick Henry","RB","BAL","+15000"],["Kyren Williams","RB","LAR","+15000"],["Brock Bowers","TE","LV","+15000"],["Jaylen Warren","RB","PIT","+15000"],["Malik Nabers","WR","NYG","+15000"],["Trevor Lawrence","QB","JAX","+20000"],["Chris Olave","WR","NO","+20000"],["Javonte Williams","RB","DAL","+20000"],["Jordan Love","QB","GB","+20000"],["Jayden Daniels","QB","WAS","+20000"],["Luther Burden III","WR","CHI","+20000"],["Bryce Young","QB","CAR","+25000"],["Bhayshul Tuten","RB","JAX","+25000"],["Dak Prescott","QB","DAL","+30000"],["C.J. Stroud","QB","HOU","+30000"],["Bo Nix","QB","DEN","+35000"],["Drake London","WR","ATL","+40000"],["Trey McBride","TE","ARI","+50000"],["Jonathan Taylor","RB","IND","+50000"],["Garrett Wilson","WR","NYJ","+50000"],["Jared Goff","QB","DET","+50000"],["Chase Brown","RB","CIN","+50000"],["Rashee Rice","WR","KC","+50000"],["Zay Flowers","WR","BAL","+50000"]]],["Defensive Player of the Year",[["Will Anderson Jr.","DE","HOU","-120"],["Jeffery Simmons","DT","CHI","+300"],["Fred Warner","LB","SF","+700"],["Dallas Turner","LB","MIN","+1000"],["Greg Rousseau","LB","BUF","+2800"],["Abdul Carter","LB","NYG","+3500"],["Dexter Lawrence II","DT","CIN","+3500"],["T.J. Watt","LB","PIT","+4000"],["Andrew Van Ginkel","LB","MIN","+5000"],["Chase Young","DE","NO","+5000"],["Devon Witherspoon","CB","SEA","+7000"],["Kyle Hamilton","S","BAL","+7000"],["Maxx Crosby","DE","LV","+7500"],["Nik Bonitto","LB","DEN","+7500"],["Travis Hunter","WR","JAX","+7500"],["Xavier McKinney","S","GB","+8000"],["Jalen Carter","DT","PHI","+8000"],["Danielle Hunter","DE","HOU","+10000"],["Myles Garrett","DE","LAR","+10000"],["Montez Sweat","DE","CHI","+10000"],["Josh Hines-Allen","DE","JAX","+10000"],["Alex Highsmith","LB","PIT","+10000"],["Quinnen Williams","DT","DAL","+10000"],["Pat Surtain II","CB","DEN","+10000"],["Byron Murphy II","DT","SEA","+10000"],["David Bailey","LB","NYJ","+10000"],["Carson Schwesinger","LB","CLE","+10000"],["Devin Lloyd","LB","CAR","+15000"],["Derek Stingley Jr.","CB","HOU","+15000"],["Nick Emmanwori","S","SEA","+15000"],["DeMarcus Lawrence","LB","SEA","+15000"],["Chris Jones","DT","KC","+15000"],["Antoine Winfield Jr.","S","TB","+15000"],["Talanoa Hufanga","S","DEN","+15000"],["Jevon Holland","S","NYG","+15000"],["Laiatu Latu","DE","IND","+15000"],["George Karlaftis","DE","KC","+15000"],["Quinyon Mitchell","CB","PHI","+15000"],["Christian Gonzalez","CB","NE","+15000"],["Josh Sweat","LB","ARI","+20000"],["Denzel Ward","CB","CLE","+20000"],["Amani Hooker","S","BUF","+20000"],["Ed Oliver","DT","BUF","+20000"],["Nick Bosa","DE","SF","+20000"],["Alex Singleton","LB","DEN","+25000"],["Blake Cashman","LB","MIN","+25000"],["Jonathan Greenard","LB","PHI","+30000"],["Trey Hendrickson","LB","BAL","+30000"],["Roquan Smith","LB","BAL","+30000"],["Will McDonald IV","DE","NYJ","+30000"]]],["Offensive Rookie of the Year",[["Jonah Coleman","RB","DEN","+160"],["Fernando Mendoza","QB","LV","+270"],["Emmett Johnson","RB","KC","+750"],["KC Concepcion","WR","CLE","+950"],["Antonio Williams","WR","WAS","+2500"],["Caleb Douglas","WR","MIA","+4500"],["Kaelon Black","RB","SF","+5000"],["Kenyon Sadiq","TE","NYJ","+6000"],["Omar Cooper Jr.","WR","NYJ","+7000"],["Malachi Fields","WR","NYG","+7500"],["Jadarian Price","RB","SEA","+7500"],["Zavion Thomas","WR","CHI","+7500"],["Mike Washington Jr.","RB","LV","+10000"],["Ja'Kobi Lane","WR","BAL","+10000"],["Ted Hurst III","WR","TB","+10000"],["Germie Bernard","WR","PIT","+10000"],["Nate Boerkircher","TE","JAX","+10000"],["Eli Raridon","TE","NE","+10000"],["Josh Cameron","WR","JAX","+10000"],["Cyrus Allen","WR","KC","+10000"],["Seth McGowan","RB","IND","+15000"],["Sam Roush","TE","CHI","+15000"],["Cade Klubnik","QB","NYJ","+20000"]]],["Defensive Rookie of the Year",[["David Bailey","LB","NYJ","-140"],["Sonny Styles","LB","WAS","+1500"],["Jacob Rodriguez","LB","MIA","+2500"],["Dillon Thieneman","S","CHI","+3000"],["Gabe Jacas","LB","NE","+3500"],["Josiah Trotter","LB","TB","+3500"],["Mansoor Delane","CB","KC","+3500"],["Derrick Moore","DE","DET","+5000"],["Chris Johnson","CB","MIA","+5000"],["Caleb Downs","S","DAL","+5000"],["Anthony Hill Jr.","LB","TEN","+5500"],["Rueben Bain Jr.","LB","TB","+6000"],["Brandon Cisse","CB","GB","+6500"],["Hezekiah Masses","CB","LV","+7500"],["Akheem Mesidor","LB","LAC","+8000"],["Treydan Stukes","S","LV","+8000"],["Keldric Faulk","DE","TEN","+8000"],["TJ Parker","LB","BUF","+8000"],["Harold Perkins Jr.","LB","ATL","+10000"],["Zakee Wheatley","S","CAR","+10000"],["Dani Dennis-Sutton","DE","GB","+10000"],["CJ Allen","LB","IND","+10000"],["Bryce Boettcher","LB","IND","+10000"],["Keionte Scott","CB","TB","+10000"],["Davison Igbinosun","CB","BUF","+12000"],["Peter Woods","DT","KC","+15000"],["Caleb Banks","DT","MIN","+15000"],["Caden Curry","LB","IND","+15000"],["Lee Hunter","DT","CAR","+20000"]]],["Coach of the Year",[["Kevin O'Connell","-","","+3000"],["Dan Campbell","TE","DET","+3500"],["Sean Payton","-","","+3500"],["Dave Canales","-","","+5000"],["Zac Taylor","-","","+7500"],["Klint Kubiak","-","","+7500"],["Kellen Moore","QB","DAL","+10000"],["Todd Bowles","DB","WAS","+15000"],["Mike Vrabel","LB","KC","+20000"],["DeMeco Ryans","LB","PHI","+20000"],["Aaron Glenn","CB","NO","+50000"]]],["Comeback Player of the Year",[["Patrick Mahomes","QB","KC","-270"],["Tank Dell","WR","HOU","+650"],["Fred Warner","LB","SF","+850"],["Jayden Daniels","QB","WAS","+1300"],["J.J. McCarthy","QB","NYG","+1800"],["George Kittle","TE","SF","+2000"],["Malik Nabers","WR","NYG","+2800"],["Deshaun Watson","QB","CLE","+2800"],["Travis Hunter","WR","JAX","+3000"],["Micah Parsons","DE","GB","+5000"],["Zach Charbonnet","RB","SEA","+10000"],["Cam Skattebo","RB","NYG","+10000"],["Nick Bosa","DE","SF","+10000"],["Brock Bowers","TE","LV","+10000"],["Quinshon Judkins","RB","CLE","+10000"],["Geno Smith","QB","NYJ","+15000"],["Michael Penix Jr.","QB","ATL","+15000"],["Garrett Wilson","WR","NYJ","+15000"],["Jonathon Brooks","RB","CAR","+15000"]]],["Most Regular Season Rushing Yards",[["Jahmyr Gibbs","RB","DET","-150"],["James Cook III","RB","BUF","+150"],["Bijan Robinson","RB","ATL","+750"],["Kenneth Walker III","RB","KC","+2000"],["Bucky Irving","RB","TB","+3000"],["Chuba Hubbard","RB","CAR","+10000"],["Jaylen Warren","RB","PIT","+15000"],["Derrick Henry","RB","BAL","+20000"],["Javonte Williams","RB","DAL","+20000"]]],["To Make the Playoffs",[["JAX","-15000"],["CIN","-8000"],["DET","-1300"],["MIN","-750"],["CHI","-525"],["NYG","-245"],["CLE","-160"],["LAR","-152"],["CAR","-144"],["SEA","-130"],["PIT","-110"],["HOU","+110"],["TB","+205"],["NE","+230"],["GB","+285"],["DAL","+350"],["WAS","+350"],["ATL","+610"],["BAL","+740"],["NO","+1125"],["LV","+1125"],["NYJ","+5000"],["PHI","+6300"],["IND","+8800"],["TEN","+15000"],["MIA","+15000"],["ARI","+15000"],["LAC","+15000"]]],["Super Bowl Winner",[["SF","+425"],["BUF","+500"],["CHI","+850"],["KC","+900"],["JAX","+900"],["CIN","+950"],["LAR","+1300"],["DEN","+1500"],["SEA","+1600"],["DET","+1600"],["MIN","+1800"],["HOU","+4500"],["GB","+5000"],["NYG","+5500"],["TB","+6500"],["CAR","+7400"],["DAL","+8000"],["NE","+10000"],["CLE","+12000"],["WAS","+12500"],["PIT","+15000"],["ATL","+15000"],["BAL","+40000"],["NO","+70000"],["LV","+80000"],["PHI","+100000"],["LAC","+100000"],["IND","+100000"],["TEN","+100000"],["NYJ","+100000"],["MIA","+100000"],["ARI","+100000"]]],["AFC South Division Winner",[["JAX","-2000"],["HOU","+950"],["IND","+20000"],["TEN","+20000"]]],["AFC North Division Winner",[["CIN","-650"],["CLE","+650"],["PIT","+1400"],["BAL","+14000"]]],["AFC West Division Winner",[["DEN","-120"],["KC","+100"],["LV","+20000"],["LAC","+20000"]]],["AFC East Division Winner",[["BUF","-20000"],["NE","+2800"],["NYJ","+20000"]]],["AFC Conference Winner",[["BUF","+200"],["KC","+380"],["JAX","+385"],["CIN","+460"],["DEN","+680"],["HOU","+2500"],["PIT","+4600"],["NE","+7000"],["CLE","+8400"],["BAL","+21000"],["LAC","+50000"],["IND","+50000"],["TEN","+50000"],["NYJ","+50000"],["LV","+50000"],["MIA","+50000"]]],["NFC Conference Winner",[["SF","+140"],["CHI","+550"],["DET","+650"],["LAR","+660"],["SEA","+880"],["MIN","+1025"],["GB","+2600"],["NYG","+2600"],["CAR","+2900"],["TB","+3700"],["DAL","+4800"],["WAS","+7000"],["ATL","+9600"],["NO","+42000"],["PHI","+50000"],["ARI","+50000"]]],["NFC North Division Winner",[["DET","+105"],["CHI","+220"],["MIN","+235"],["GB","+12000"]]],["NFC East Division Winner",[["NYG","-230"],["DAL","+410"],["WAS","+430"],["PHI","+12500"]]],["NFC West Division Winner",[["SF","-1800"],["LAR","+1375"],["SEA","+1400"],["ARI","+20000"]]],["NFC South Division Winner",[["CAR","-125"],["TB","+200"],["ATL","+700"],["NO","+1200"]]]];
+window.FF_PROPGAMES = [["CHI","DET",1.5,-106,-113,55.5,-110,-109],["DEN","PIT",3.5,-113,-106,36.5,-114,-105],["NO","CIN",-10,-112,-107,49.5,-111,-108],["KC","BUF",-3,-120,100,46.5,-105,-115],["PHI","DAL",-8.5,-108,-111,48.5,-106,-113],["NYG","IND",6,-109,-110,41.5,-111,-108],["NYJ","MIA",4.5,-105,-114,40.5,-104,-115],["ATL","MIN",-7,-120,100,41.5,-113,-107],["TEN","JAX",-14.5,-116,-104,49.5,-106,-113],["BAL","HOU",-6.5,-107,-112,47.5,-106,-113],["NE","LAC",1.5,-101,-118,35.5,-109,-110],["WAS","ARI",7,-104,-116,41.5,-111,-108],["SEA","SF",-2.5,100,-121,44.5,-109,-110],["LV","CLE",-4.5,-114,-105,39.5,-116,-103],["CAR","TB",-3,-112,-107,43.5,-110,-109]];
 window.FF_PROPS = `0|Jared Goff|PY|279.5
 0|Caleb Williams|PY|260.5
-0|Jared Goff|PT|2.5
+0|Jared Goff|PT|1.5
 0|Caleb Williams|PT|1.5
 0|Jared Goff|RY|1.5
 0|D'Andre Swift|RY|47.5
@@ -20,11 +20,11 @@ window.FF_PROPS = `0|Jared Goff|PY|279.5
 0|Jameson Williams|CY|57.5
 0|Jahmyr Gibbs|CY|37.5
 0|Sam LaPorta|CY|44.5
-0|Rome Odunze|CY|46.5
+0|Rome Odunze|CY|47.5
 0|Kyle Monangai|CY|4.5
 0|Luther Burden III|CY|60.5
 0|Sam Roush|CY|7.5
-0|Colston Loveland|CY|52.5
+0|Colston Loveland|CY|53.5
 0|Zavion Thomas|CY|11.5
 0|Sione Vaki|CY|3.5
 0|Isaac TeSlaa|CY|19.5
@@ -51,7 +51,7 @@ window.FF_PROPS = `0|Jared Goff|PY|279.5
 0|Brock Wright|CYm|4-50
 0|D'Andre Swift|CYm|10-80
 0|Amon-Ra St. Brown|CYm|30-190
-0|Jameson Williams|CYm|10-160
+0|Jameson Williams|CYm|10-170
 0|Jahmyr Gibbs|CYm|10-120
 0|Sam LaPorta|CYm|10-130
 0|Rome Odunze|CYm|10-150
@@ -69,303 +69,313 @@ window.FF_PROPS = `0|Jared Goff|PY|279.5
 0|Kyle Monangai|RYm|10-120
 0|Luther Burden III|RYm|2-40
 0|Sione Vaki|RYm|9-70
-1|Joe Burrow|PY|294.5
-1|Tyler Shough|PY|243.5
-1|Joe Burrow|PT|2.5
-1|Tyler Shough|PT|1.5
-1|Samaje Perine|RY|27.5
-1|Joe Burrow|RY|6.5
-1|Travis Etienne Jr.|RY|46.5
-1|Tyler Shough|RY|20.5
-1|Chase Brown|RY|42.5
-1|Mike Gesicki|CY|23.5
-1|Tee Higgins|CY|66.5
-1|Travis Etienne Jr.|CY|13.5
-1|Chris Olave|CY|68.5
-1|Chase Brown|CY|25.5
-1|Ja'Marr Chase|CY|90.5
-1|Devaughn Vele|CY|30.5
-1|Jordyn Tyson|CY|42.5
-1|Mike Gesicki|RC|2.5
-1|Tee Higgins|RC|4.5
-1|Travis Etienne Jr.|RC|2.5
-1|Chris Olave|RC|5.5
-1|Chase Brown|RC|4.5
-1|Ja'Marr Chase|RC|7.5
-1|Devaughn Vele|RC|3.5
-1|Jordyn Tyson|RC|4.5
-1|Joe Burrow|PYm|210-450
-1|Tyler Shough|PYm|160-420
-1|Mike Gesicki|CYm|10-100
-1|Tee Higgins|CYm|20-170
-1|Travis Etienne Jr.|CYm|10-70
-1|Chris Olave|CYm|20-170
-1|Chase Brown|CYm|10-90
-1|Ja'Marr Chase|CYm|40-200
-1|Devaughn Vele|CYm|10-110
-1|Jordyn Tyson|CYm|10-130
-1|Samaje Perine|RYm|10-100
-1|Joe Burrow|RYm|7-60
-1|Travis Etienne Jr.|RYm|20-130
-1|Tyler Shough|RYm|10-80
-1|Chase Brown|RYm|15-120
-2|Patrick Mahomes|PY|236.5
-2|Josh Allen|PY|218.5
-2|Patrick Mahomes|PT|1.5
-2|Josh Allen|PT|1.5
-2|Patrick Mahomes|RY|13.5
-2|Ty Johnson|RY|1.5
-2|Josh Allen|RY|39.5
-2|James Cook III|RY|80.5
-2|Ray Davis|RY|4.5
-2|Jaydn Ott|RY|5.5
-2|Emmett Johnson|RY|81.5
-2|Travis Kelce|CY|43.5
-2|Ty Johnson|CY|17.5
-2|DJ Moore|CY|47.5
-2|Dawson Knox|CY|9.5
-2|Noah Gray|CY|12.5
-2|Khalil Shakir|CY|39.5
-2|James Cook III|CY|7.5
-2|Dalton Kincaid|CY|39.5
-2|Rashee Rice|CY|46.5
-2|Keon Coleman|CY|23.5
-2|Xavier Worthy|CY|19.5
-2|Josh Downs|CY|34.5
-2|Emmett Johnson|CY|31.5
-2|Cyrus Allen|CY|11.5
-2|Travis Kelce|RC|4.5
-2|Ty Johnson|RC|2.5
-2|DJ Moore|RC|3.5
-2|Dawson Knox|RC|1.5
-2|Noah Gray|RC|1.5
-2|Khalil Shakir|RC|3.5
-2|James Cook III|RC|1.5
-2|Dalton Kincaid|RC|3.5
-2|Rashee Rice|RC|4.5
-2|Keon Coleman|RC|2.5
-2|Xavier Worthy|RC|2.5
-2|Josh Downs|RC|3.5
-2|Emmett Johnson|RC|3.5
-2|Cyrus Allen|RC|1.5
-2|BUF|TT|14.5-34.5
-2|KC|TT|11.5-31.5
-2|Patrick Mahomes|PYm|150-410
-2|Josh Allen|PYm|150-380
-2|Travis Kelce|CYm|10-130
-2|Ty Johnson|CYm|10-100
-2|DJ Moore|CYm|10-150
-2|Dawson Knox|CYm|10-70
-2|Noah Gray|CYm|10-60
-2|Khalil Shakir|CYm|10-130
-2|James Cook III|CYm|8-60
-2|Dalton Kincaid|CYm|10-120
-2|Rashee Rice|CYm|10-140
-2|Keon Coleman|CYm|10-100
-2|Xavier Worthy|CYm|10-90
-2|Josh Downs|CYm|10-120
-2|Emmett Johnson|CYm|10-110
-2|Cyrus Allen|CYm|10-70
-2|Patrick Mahomes|RYm|10-70
-2|Ty Johnson|RYm|2-30
-2|Josh Allen|RYm|10-120
-2|James Cook III|RYm|40-180
-2|Ray Davis|RYm|5-40
-2|Jaydn Ott|RYm|6-50
-2|Emmett Johnson|RYm|40-190
-3|Dak Prescott|PY|263.5
-3|Joe Milton|PY|196.5
-3|Dak Prescott|PT|2.5
-3|Joe Milton|PT|1.5
-3|Dak Prescott|RY|9.5
-3|KaVontae Turpin|RY|2.5
-3|Saquon Barkley|RY|66.5
-3|Joe Milton|RY|32.5
-3|Javonte Williams|RY|73.5
-3|Will Shipley|RY|13.5
-3|Zach Ertz|CY|0.5
-3|Dallas Goedert|CY|31.5
-3|KaVontae Turpin|CY|4.5
-3|Saquon Barkley|CY|7.5
-3|CeeDee Lamb|CY|91.5
-3|DeVonta Smith|CY|64.5
-3|Brevyn Spann-Ford|CY|14.5
-3|Javonte Williams|CY|7.5
-3|Luke Schoonmaker|CY|2.5
-3|Will Shipley|CY|6.5
-3|Darius Cooper|CY|31.5
-3|Makai Lemon|CY|30.5
-3|Ryan Flournoy|CY|30.5
-3|Zach Ertz|RC|0.5
-3|Dallas Goedert|RC|3.5
-3|KaVontae Turpin|RC|0.5
-3|Saquon Barkley|RC|1.5
-3|CeeDee Lamb|RC|7.5
-3|DeVonta Smith|RC|5.5
-3|Brevyn Spann-Ford|RC|1.5
-3|Javonte Williams|RC|1.5
-3|Luke Schoonmaker|RC|0.5
-3|George Pickens|RC|5.5
-3|Will Shipley|RC|1.5
-3|Darius Cooper|RC|2.5
-3|Makai Lemon|RC|3.5
-3|Ryan Flournoy|RC|2.5
-3|DAL|TT|18.5-38.5
-3|PHI|TT|9.5-29.5
-3|Dak Prescott|PYm|180-430
-3|Joe Milton|PYm|150-360
-3|Zach Ertz|CYm|1-70
-3|Dallas Goedert|CYm|10-110
-3|KaVontae Turpin|CYm|5-70
-3|Saquon Barkley|CYm|8-60
-3|CeeDee Lamb|CYm|40-200
-3|DeVonta Smith|CYm|20-170
-3|Brevyn Spann-Ford|CYm|10-80
-3|Javonte Williams|CYm|8-70
-3|Luke Schoonmaker|CYm|3-50
-3|George Pickens|CYm|20-180
-3|Will Shipley|CYm|7-50
-3|Darius Cooper|CYm|10-130
-3|Makai Lemon|CYm|10-110
-3|Ryan Flournoy|CYm|10-110
-3|Dak Prescott|RYm|10-60
-3|KaVontae Turpin|RYm|3-50
-3|Saquon Barkley|RYm|30-160
-3|Joe Milton|RYm|10-100
-3|Javonte Williams|RYm|30-170
-3|Will Shipley|RYm|10-60
-4|Anthony Richardson Sr.|PY|164.5
-4|J.J. McCarthy|PY|218.5
-4|J.J. McCarthy|PT|1.5
-4|J.J. McCarthy|RY|18.5
-4|Cam Skattebo|RY|71.5
-4|Laquon Treadwell|CY|21.5
-4|Darnell Mooney|CY|17.5
-4|Ashton Dulin|CY|15.5
-4|Jonathan Taylor|CY|14.5
-4|Isaiah Likely|CY|52.5
-4|Theo Johnson|CY|6.5
-4|Anthony Gould|CY|17.5
-4|Tyler Warren|CY|27.5
-4|Malik Nabers|CY|65.5
-4|Malachi Fields|CY|29.5
-4|Deion Burks|CY|17.5
-4|Cam Skattebo|CY|16.5
-4|Laquon Treadwell|RC|1.5
-4|Darnell Mooney|RC|1.5
-4|Ashton Dulin|RC|1.5
-4|Jonathan Taylor|RC|2.5
-4|Isaiah Likely|RC|4.5
-4|Theo Johnson|RC|0.5
-4|Anthony Gould|RC|2.5
-4|Tyler Warren|RC|3.5
-4|Malik Nabers|RC|5.5
-4|Malachi Fields|RC|2.5
-4|Deion Burks|RC|1.5
-4|Cam Skattebo|RC|2.5
-4|IND|TT|7.5-27.5
-4|NYG|TT|13.5-33.5
-4|Anthony Richardson Sr.|PYm|150-310
-4|J.J. McCarthy|PYm|150-380
-4|Laquon Treadwell|CYm|22-22
-4|Darnell Mooney|CYm|10-90
-4|Ashton Dulin|CYm|10-90
-4|Jonathan Taylor|CYm|15-70
-4|Isaiah Likely|CYm|15-150
-4|Theo Johnson|CYm|7-70
-4|Anthony Gould|CYm|10-90
-4|Tyler Warren|CYm|10-100
-4|Malik Nabers|CYm|20-170
-4|Malachi Fields|CYm|10-120
-4|Deion Burks|CYm|15-80
-4|Cam Skattebo|CYm|10-80
-4|J.J. McCarthy|RYm|10-80
-4|Cam Skattebo|RYm|30-170
-5|Mason Rudolph|PY|173.5
-5|Bo Nix|PY|202.5
-5|Mason Rudolph|PT|0.5
-5|Bo Nix|PT|1.5
-5|Mason Rudolph|RY|6.5
-5|Rico Dowdle|RY|31.5
-5|Bo Nix|RY|12.5
-5|Jaylen Warren|RY|65.5
-5|Marvin Mims Jr.|RY|1.5
-5|Jonah Coleman|RY|75.5
-5|Evan Engram|CY|20.5
-5|Courtland Sutton|CY|26.5
-5|Adam Trautman|CY|4.5
-5|Michael Pittman Jr.|CY|10.5
-5|Rico Dowdle|CY|8.5
-5|DK Metcalf|CY|27.5
-5|Pat Freiermuth|CY|21.5
-5|Jaylen Waddle|CY|44.5
-5|Darnell Washington|CY|17.5
-5|Troy Franklin|CY|3.5
-5|Roman Wilson|CY|12.5
-5|Jaylen Warren|CY|19.5
-5|Pat Bryant|CY|27.5
-5|Germie Bernard|CY|22.5
-5|Marvin Mims Jr.|CY|9.5
-5|Jonah Coleman|CY|20.5
-5|Evan Engram|RC|2.5
-5|Courtland Sutton|RC|2.5
-5|Adam Trautman|RC|0.5
-5|Michael Pittman Jr.|RC|1.5
-5|Rico Dowdle|RC|1.5
-5|DK Metcalf|RC|2.5
-5|Pat Freiermuth|RC|2.5
-5|Jaylen Waddle|RC|3.5
-5|Darnell Washington|RC|1.5
-5|Troy Franklin|RC|0.5
-5|Roman Wilson|RC|1.5
-5|Jaylen Warren|RC|2.5
-5|Pat Bryant|RC|2.5
-5|Germie Bernard|RC|2.5
-5|Marvin Mims Jr.|RC|1.5
-5|Jonah Coleman|RC|3.5
-5|DEN|TT|10.5-30.5
-5|PIT|TT|7.5-26.5
-5|Mason Rudolph|PYm|150-330
-5|Bo Nix|PYm|150-360
-5|Evan Engram|CYm|10-90
-5|Courtland Sutton|CYm|10-100
-5|Adam Trautman|CYm|5-50
-5|Michael Pittman Jr.|CYm|10-70
-5|Rico Dowdle|CYm|9-60
-5|DK Metcalf|CYm|10-110
-5|Pat Freiermuth|CYm|10-90
-5|Jaylen Waddle|CYm|10-140
-5|Darnell Washington|CYm|10-80
-5|Troy Franklin|CYm|4-60
-5|Roman Wilson|CYm|10-80
-5|Jaylen Warren|CYm|10-80
-5|Pat Bryant|CYm|10-110
-5|Germie Bernard|CYm|10-90
-5|Marvin Mims Jr.|CYm|10-80
-5|Jonah Coleman|CYm|10-90
-5|Mason Rudolph|RYm|7-40
-5|Rico Dowdle|RYm|10-100
-5|Bo Nix|RYm|10-60
-5|Jaylen Warren|RYm|30-160
-5|Marvin Mims Jr.|RYm|2-60
-5|Jonah Coleman|RYm|40-170
-6|Geno Smith|PY|203.5
-6|Kyle McCord|PY|177.5
+2|Joe Burrow|PY|294.5
+2|Tyler Shough|PY|243.5
+2|Joe Burrow|PT|2.5
+2|Tyler Shough|PT|1.5
+2|Samaje Perine|RY|27.5
+2|Joe Burrow|RY|6.5
+2|Travis Etienne Jr.|RY|46.5
+2|Tyler Shough|RY|20.5
+2|Chase Brown|RY|42.5
+2|Mike Gesicki|CY|23.5
+2|Tee Higgins|CY|66.5
+2|Travis Etienne Jr.|CY|13.5
+2|Chris Olave|CY|68.5
+2|Chase Brown|CY|25.5
+2|Ja'Marr Chase|CY|90.5
+2|Devaughn Vele|CY|30.5
+2|Jordyn Tyson|CY|42.5
+2|Mike Gesicki|RC|2.5
+2|Tee Higgins|RC|4.5
+2|Travis Etienne Jr.|RC|2.5
+2|Chris Olave|RC|5.5
+2|Chase Brown|RC|4.5
+2|Ja'Marr Chase|RC|7.5
+2|Devaughn Vele|RC|3.5
+2|Jordyn Tyson|RC|4.5
+2|Joe Burrow|PYm|210-450
+2|Tyler Shough|PYm|160-420
+2|Mike Gesicki|CYm|10-100
+2|Tee Higgins|CYm|20-170
+2|Travis Etienne Jr.|CYm|10-70
+2|Chris Olave|CYm|20-170
+2|Chase Brown|CYm|10-90
+2|Ja'Marr Chase|CYm|40-200
+2|Devaughn Vele|CYm|10-110
+2|Jordyn Tyson|CYm|10-130
+2|Samaje Perine|RYm|10-100
+2|Joe Burrow|RYm|7-60
+2|Travis Etienne Jr.|RYm|20-130
+2|Tyler Shough|RYm|10-80
+2|Chase Brown|RYm|15-120
+1|Mason Rudolph|PY|173.5
+1|Bo Nix|PY|202.5
+1|Mason Rudolph|PT|0.5
+1|Bo Nix|PT|1.5
+1|Mason Rudolph|RY|6.5
+1|Rico Dowdle|RY|31.5
+1|Bo Nix|RY|12.5
+1|Jaylen Warren|RY|65.5
+1|Marvin Mims Jr.|RY|1.5
+1|Jonah Coleman|RY|75.5
+1|Evan Engram|CY|20.5
+1|Courtland Sutton|CY|26.5
+1|Adam Trautman|CY|4.5
+1|Michael Pittman Jr.|CY|10.5
+1|Rico Dowdle|CY|8.5
+1|DK Metcalf|CY|27.5
+1|Pat Freiermuth|CY|21.5
+1|Jaylen Waddle|CY|44.5
+1|Darnell Washington|CY|17.5
+1|Troy Franklin|CY|3.5
+1|Roman Wilson|CY|12.5
+1|Jaylen Warren|CY|19.5
+1|Pat Bryant|CY|27.5
+1|Germie Bernard|CY|22.5
+1|Marvin Mims Jr.|CY|9.5
+1|Jonah Coleman|CY|20.5
+1|Evan Engram|RC|2.5
+1|Courtland Sutton|RC|2.5
+1|Adam Trautman|RC|0.5
+1|Michael Pittman Jr.|RC|1.5
+1|Rico Dowdle|RC|1.5
+1|DK Metcalf|RC|2.5
+1|Pat Freiermuth|RC|2.5
+1|Jaylen Waddle|RC|3.5
+1|Darnell Washington|RC|1.5
+1|Troy Franklin|RC|0.5
+1|Roman Wilson|RC|1.5
+1|Jaylen Warren|RC|2.5
+1|Pat Bryant|RC|2.5
+1|Germie Bernard|RC|2.5
+1|Marvin Mims Jr.|RC|1.5
+1|Jonah Coleman|RC|3.5
+1|DEN|TT|10.5-30.5
+1|PIT|TT|7.5-26.5
+1|Mason Rudolph|PYm|150-330
+1|Bo Nix|PYm|150-360
+1|Evan Engram|CYm|10-90
+1|Courtland Sutton|CYm|10-100
+1|Adam Trautman|CYm|5-50
+1|Michael Pittman Jr.|CYm|10-70
+1|Rico Dowdle|CYm|9-60
+1|DK Metcalf|CYm|10-110
+1|Pat Freiermuth|CYm|10-90
+1|Jaylen Waddle|CYm|10-140
+1|Darnell Washington|CYm|10-80
+1|Troy Franklin|CYm|4-60
+1|Roman Wilson|CYm|10-80
+1|Jaylen Warren|CYm|10-80
+1|Pat Bryant|CYm|10-110
+1|Germie Bernard|CYm|10-90
+1|Marvin Mims Jr.|CYm|10-80
+1|Jonah Coleman|CYm|10-90
+1|Mason Rudolph|RYm|7-40
+1|Rico Dowdle|RYm|10-100
+1|Bo Nix|RYm|10-60
+1|Jaylen Warren|RYm|30-160
+1|Marvin Mims Jr.|RYm|2-60
+1|Jonah Coleman|RYm|40-170
+3|Patrick Mahomes|PY|236.5
+3|Josh Allen|PY|218.5
+3|Patrick Mahomes|PT|1.5
+3|Josh Allen|PT|1.5
+3|Patrick Mahomes|RY|13.5
+3|Ty Johnson|RY|1.5
+3|Josh Allen|RY|39.5
+3|James Cook III|RY|80.5
+3|Ray Davis|RY|4.5
+3|Jaydn Ott|RY|5.5
+3|Emmett Johnson|RY|81.5
+3|Travis Kelce|CY|43.5
+3|Ty Johnson|CY|17.5
+3|DJ Moore|CY|47.5
+3|Dawson Knox|CY|9.5
+3|Noah Gray|CY|12.5
+3|Khalil Shakir|CY|39.5
+3|James Cook III|CY|7.5
+3|Dalton Kincaid|CY|39.5
+3|Rashee Rice|CY|45.5
+3|Keon Coleman|CY|23.5
+3|Xavier Worthy|CY|20.5
+3|Josh Downs|CY|34.5
+3|Emmett Johnson|CY|31.5
+3|Cyrus Allen|CY|11.5
+3|Travis Kelce|RC|4.5
+3|Ty Johnson|RC|2.5
+3|DJ Moore|RC|3.5
+3|Dawson Knox|RC|1.5
+3|Noah Gray|RC|1.5
+3|Khalil Shakir|RC|3.5
+3|James Cook III|RC|1.5
+3|Dalton Kincaid|RC|3.5
+3|Rashee Rice|RC|4.5
+3|Keon Coleman|RC|2.5
+3|Xavier Worthy|RC|2.5
+3|Josh Downs|RC|3.5
+3|Emmett Johnson|RC|3.5
+3|Cyrus Allen|RC|1.5
+3|BUF|TT|14.5-34.5
+3|KC|TT|11.5-31.5
+3|Patrick Mahomes|PYm|150-410
+3|Josh Allen|PYm|150-380
+3|Travis Kelce|CYm|10-130
+3|Ty Johnson|CYm|10-100
+3|DJ Moore|CYm|10-150
+3|Dawson Knox|CYm|10-70
+3|Noah Gray|CYm|10-60
+3|Khalil Shakir|CYm|10-130
+3|James Cook III|CYm|8-60
+3|Dalton Kincaid|CYm|10-120
+3|Rashee Rice|CYm|10-130
+3|Keon Coleman|CYm|10-100
+3|Xavier Worthy|CYm|10-90
+3|Josh Downs|CYm|10-120
+3|Emmett Johnson|CYm|10-110
+3|Cyrus Allen|CYm|10-70
+3|Patrick Mahomes|RYm|10-70
+3|Ty Johnson|RYm|2-30
+3|Josh Allen|RYm|10-120
+3|James Cook III|RYm|40-180
+3|Ray Davis|RYm|5-40
+3|Jaydn Ott|RYm|6-50
+3|Emmett Johnson|RYm|40-190
+4|Dak Prescott|PY|263.5
+4|Joe Milton|PY|200.5
+4|Dak Prescott|PT|2.5
+4|Joe Milton|PT|1.5
+4|Dak Prescott|RY|8.5
+4|KaVontae Turpin|RY|3.5
+4|Saquon Barkley|RY|66.5
+4|Joe Milton|RY|32.5
+4|Javonte Williams|RY|73.5
+4|Will Shipley|RY|13.5
+4|Zach Ertz|CY|0.5
+4|Dallas Goedert|CY|31.5
+4|KaVontae Turpin|CY|4.5
+4|Saquon Barkley|CY|7.5
+4|CeeDee Lamb|CY|89.5
+4|DeVonta Smith|CY|64.5
+4|Brevyn Spann-Ford|CY|14.5
+4|Javonte Williams|CY|7.5
+4|Luke Schoonmaker|CY|2.5
+4|George Pickens|CY|70.5
+4|Will Shipley|CY|6.5
+4|Darius Cooper|CY|32.5
+4|Makai Lemon|CY|32.5
+4|Ryan Flournoy|CY|30.5
+4|Zach Ertz|RC|0.5
+4|Dallas Goedert|RC|3.5
+4|KaVontae Turpin|RC|0.5
+4|Saquon Barkley|RC|1.5
+4|CeeDee Lamb|RC|7.5
+4|DeVonta Smith|RC|5.5
+4|Brevyn Spann-Ford|RC|1.5
+4|Javonte Williams|RC|1.5
+4|Luke Schoonmaker|RC|0.5
+4|George Pickens|RC|5.5
+4|Will Shipley|RC|1.5
+4|Darius Cooper|RC|2.5
+4|Makai Lemon|RC|3.5
+4|Ryan Flournoy|RC|2.5
+4|DAL|TT|19.5-39.5
+4|PHI|TT|9.5-29.5
+4|Dak Prescott|PYm|180-430
+4|Joe Milton|PYm|150-370
+4|Zach Ertz|CYm|1-70
+4|Dallas Goedert|CYm|10-110
+4|KaVontae Turpin|CYm|5-70
+4|Saquon Barkley|CYm|8-60
+4|CeeDee Lamb|CYm|40-200
+4|DeVonta Smith|CYm|20-170
+4|Brevyn Spann-Ford|CYm|10-80
+4|Javonte Williams|CYm|8-70
+4|Luke Schoonmaker|CYm|3-60
+4|George Pickens|CYm|20-180
+4|Will Shipley|CYm|7-50
+4|Darius Cooper|CYm|10-130
+4|Makai Lemon|CYm|10-110
+4|Ryan Flournoy|CYm|10-110
+4|Dak Prescott|RYm|9-60
+4|KaVontae Turpin|RYm|4-50
+4|Saquon Barkley|RYm|30-160
+4|Joe Milton|RYm|10-100
+4|Javonte Williams|RYm|30-170
+4|Will Shipley|RYm|10-60
+5|Anthony Richardson Sr.|PY|162.5
+5|J.J. McCarthy|PY|216.5
+5|Anthony Richardson Sr.|PT|0.5
+5|J.J. McCarthy|PT|1.5
+5|Devin Singletary|RY|12.5
+5|Jonathan Taylor|RY|70.5
+5|Anthony Richardson Sr.|RY|37.5
+5|J.J. McCarthy|RY|17.5
+5|Cam Skattebo|RY|67.5
+5|Laquon Treadwell|CY|20.5
+5|Darnell Mooney|CY|17.5
+5|Ashton Dulin|CY|15.5
+5|Jonathan Taylor|CY|14.5
+5|Isaiah Likely|CY|51.5
+5|Theo Johnson|CY|6.5
+5|Anthony Gould|CY|16.5
+5|Tyler Warren|CY|26.5
+5|Malik Nabers|CY|64.5
+5|Malachi Fields|CY|29.5
+5|Deion Burks|CY|16.5
+5|Cam Skattebo|CY|16.5
+5|Laquon Treadwell|RC|1.5
+5|Darnell Mooney|RC|1.5
+5|Ashton Dulin|RC|1.5
+5|Jonathan Taylor|RC|2.5
+5|Isaiah Likely|RC|4.5
+5|Theo Johnson|RC|0.5
+5|Anthony Gould|RC|1.5
+5|Tyler Warren|RC|3.5
+5|Malik Nabers|RC|5.5
+5|Malachi Fields|RC|2.5
+5|Deion Burks|RC|1.5
+5|Cam Skattebo|RC|2.5
+5|IND|TT|7.5-27.5
+5|NYG|TT|13.5-33.5
+5|Anthony Richardson Sr.|PYm|150-320
+5|J.J. McCarthy|PYm|150-380
+5|Laquon Treadwell|CYm|10-100
+5|Darnell Mooney|CYm|10-90
+5|Ashton Dulin|CYm|10-90
+5|Jonathan Taylor|CYm|10-70
+5|Isaiah Likely|CYm|15-150
+5|Theo Johnson|CYm|7-70
+5|Anthony Gould|CYm|10-80
+5|Tyler Warren|CYm|10-100
+5|Malik Nabers|CYm|20-170
+5|Malachi Fields|CYm|10-120
+5|Deion Burks|CYm|10-90
+5|Cam Skattebo|CYm|10-80
+5|Devin Singletary|RYm|15-25
+5|Jonathan Taylor|RYm|30-170
+5|Anthony Richardson Sr.|RYm|10-110
+5|J.J. McCarthy|RYm|10-80
+5|Cam Skattebo|RYm|30-160
+6|Geno Smith|PY|201.5
+6|Kyle McCord|PY|175.5
 6|Geno Smith|PT|1.5
 6|Kyle McCord|PT|0.5
 6|Geno Smith|RY|3.5
-6|Breece Hall|RY|58.5
-6|Kyle McCord|RY|7.5
-6|Braelon Allen|RY|42.5
-6|Ollie Gordon II|RY|71.5
+6|Breece Hall|RY|60.5
+6|Kyle McCord|RY|8.5
+6|Jaylen Wright|RY|10.5
+6|Braelon Allen|RY|43.5
+6|Ollie Gordon II|RY|64.5
 6|Greg Dulcich|CY|25.5
 6|Breece Hall|CY|19.5
-6|Malik Washington|CY|32.5
-6|Garrett Wilson|CY|52.5
+6|Malik Washington|CY|30.5
+6|Garrett Wilson|CY|53.5
 6|Adonai Mitchell|CY|37.5
-6|Ollie Gordon II|CY|9.5
-6|Mason Taylor|CY|16.5
-6|Caleb Douglas|CY|46.5
+6|Ollie Gordon II|CY|10.5
+6|Mason Taylor|CY|15.5
+6|Caleb Douglas|CY|45.5
+6|Chris Bell|CY|14.5
 6|Kenyon Sadiq|CY|17.5
 6|Greg Dulcich|RC|2.5
 6|Breece Hall|RC|2.5
@@ -375,7 +385,8 @@ window.FF_PROPS = `0|Jared Goff|PY|279.5
 6|Ollie Gordon II|RC|2.5
 6|Mason Taylor|RC|2.5
 6|Caleb Douglas|RC|3.5
-6|Kenyon Sadiq|RC|2.5
+6|Chris Bell|RC|1.5
+6|Kenyon Sadiq|RC|1.5
 6|MIA|TT|7.5-27.5
 6|NYJ|TT|12.5-32.5
 6|Geno Smith|PYm|150-360
@@ -384,16 +395,18 @@ window.FF_PROPS = `0|Jared Goff|PY|279.5
 6|Breece Hall|CYm|10-80
 6|Malik Washington|CYm|10-110
 6|Garrett Wilson|CYm|15-150
-6|Adonai Mitchell|CYm|10-120
-6|Ollie Gordon II|CYm|10-70
+6|Adonai Mitchell|CYm|10-130
+6|Ollie Gordon II|CYm|10-80
 6|Mason Taylor|CYm|10-80
 6|Caleb Douglas|CYm|10-140
+6|Chris Bell|CYm|10-80
 6|Kenyon Sadiq|CYm|10-80
 6|Geno Smith|RYm|4-40
 6|Breece Hall|RYm|25-150
-6|Kyle McCord|RYm|8-60
+6|Kyle McCord|RYm|9-60
+6|Jaylen Wright|RYm|10-60
 6|Braelon Allen|RYm|15-130
-6|Ollie Gordon II|RYm|30-180
+6|Ollie Gordon II|RYm|25-160
 7|Kirk Cousins|PY|244.5
 7|Michael Penix Jr.|PY|198.5
 7|Kirk Cousins|PT|1.5
@@ -441,44 +454,48 @@ window.FF_PROPS = `0|Jared Goff|PY|279.5
 7|Michael Penix Jr.|RYm|8-40
 7|Jordan Mason|RYm|25-140
 7|Bijan Robinson|RYm|40-180
-8|Trevor Lawrence|PY|263.5
-8|Cam Ward|PY|207.5
+8|Trevor Lawrence|PY|269.5
+8|Cam Ward|PY|210.5
 8|Trevor Lawrence|PT|2.5
 8|Cam Ward|PT|1.5
 8|Tony Pollard|RY|54.5
+8|Trevor Lawrence|RY|8.5
+8|Cam Ward|RY|9.5
 8|Tony Pollard|CY|14.5
-8|Jakobi Meyers|CY|48.5
+8|Jakobi Meyers|CY|49.5
 8|Brenton Strange|CY|29.5
-8|Chimere Dike|CY|26.5
-8|Parker Washington|CY|71.5
-8|Brian Thomas Jr.|CY|19.5
+8|Chimere Dike|CY|27.5
+8|Parker Washington|CY|73.5
+8|Brian Thomas Jr.|CY|20.5
 8|Gunnar Helm|CY|23.5
 8|Carnell Tate|CY|50.5
-8|Josh Cameron|CY|24.5
-8|Elic Ayomanor|CY|25.5
+8|Josh Cameron|CY|25.5
+8|Elic Ayomanor|CY|26.5
 8|Tony Pollard|RC|2.5
 8|Jakobi Meyers|RC|3.5
 8|Brenton Strange|RC|3.5
-8|Chimere Dike|RC|2.5
+8|Chimere Dike|RC|3.5
 8|Parker Washington|RC|4.5
 8|Brian Thomas Jr.|RC|1.5
-8|Gunnar Helm|RC|2.5
+8|Gunnar Helm|RC|3.5
 8|Carnell Tate|RC|4.5
 8|Josh Cameron|RC|2.5
 8|Elic Ayomanor|RC|2.5
 8|TEN|TT|7.5-26.5
 8|JAX|TT|21.5-41.5
-8|Tony Pollard|CYm|10-60
-8|Jakobi Meyers|CYm|15-160
+8|Tony Pollard|CYm|10-70
+8|Jakobi Meyers|CYm|10-160
 8|Brenton Strange|CYm|10-120
 8|Chimere Dike|CYm|10-110
 8|Parker Washington|CYm|20-190
-8|Brian Thomas Jr.|CYm|10-60
-8|Gunnar Helm|CYm|10-25
-8|Carnell Tate|CYm|15-140
-8|Josh Cameron|CYm|10-110
+8|Brian Thomas Jr.|CYm|10-100
+8|Gunnar Helm|CYm|10-80
+8|Carnell Tate|CYm|15-150
+8|Josh Cameron|CYm|10-120
 8|Elic Ayomanor|CYm|10-110
-8|Tony Pollard|RYm|20-70
+8|Tony Pollard|RYm|20-150
+8|Trevor Lawrence|RYm|10-20
+8|Cam Ward|RYm|10-40
 9|Jacoby Brissett|PY|235.5
 9|C.J. Stroud|PY|257.5
 9|Jacoby Brissett|PT|1.5
@@ -542,25 +559,104 @@ window.FF_PROPS = `0|Jared Goff|PY|279.5
 9|David Montgomery|RYm|15-130
 9|Woody Marks|RYm|10-100
 9|C.J. Stroud|RYm|10-50
-10|Jayden Daniels|PY|220.5
-10|Jayden Daniels|PT|1.5
-10|Jacory Croskey-Merritt|RY|51.5
-10|Stefon Diggs|CY|41.5
-10|Chig Okonkwo|CY|37.5
-10|Treylon Burks|CY|22.5
-10|Antonio Williams|CY|42.5
-10|Stefon Diggs|RC|4.5
-10|Chig Okonkwo|RC|3.5
-10|Treylon Burks|RC|1.5
-10|Antonio Williams|RC|4.5
-10|Jayden Daniels|PYm|150-380
-10|Stefon Diggs|CYm|10-120
-10|Chig Okonkwo|CYm|10-120
-10|Treylon Burks|CYm|10-100
-10|Antonio Williams|CYm|10-130
-10|Jacory Croskey-Merritt|RYm|20-140
-11|NE|TT|7.5-27.5
-11|LAC|TT|7.5-27.5
+10|NE|TT|7.5-27.5
+10|LAC|TT|7.5-27.5
+11|Jayden Daniels|PY|220.5
+11|Josh Johnson|PT|0.5
+11|Jayden Daniels|PT|1.5
+11|Austin Ekeler|RY|24.5
+11|Tyler Allgeier|RY|32.5
+11|Jayden Daniels|RY|31.5
+11|Jacory Croskey-Merritt|RY|52.5
+11|Stefon Diggs|CY|41.5
+11|Zay Jones|CY|13.5
+11|Chig Okonkwo|CY|38.5
+11|Simi Fehoko|CY|19.5
+11|Trey McBride|CY|59.5
+11|Bam Knight|CY|7.5
+11|Treylon Burks|CY|22.5
+11|Harrison Wallace III|CY|22.5
+11|Antonio Williams|CY|42.5
+11|Stefon Diggs|RC|4.5
+11|Zay Jones|RC|1.5
+11|Chig Okonkwo|RC|3.5
+11|Simi Fehoko|RC|1.5
+11|Trey McBride|RC|6.5
+11|Bam Knight|RC|1.5
+11|Treylon Burks|RC|1.5
+11|Harrison Wallace III|RC|2.5
+11|Antonio Williams|RC|4.5
+11|Jayden Daniels|PYm|150-380
+11|Stefon Diggs|CYm|10-120
+11|Zay Jones|CYm|10-80
+11|Chig Okonkwo|CYm|10-120
+11|Simi Fehoko|CYm|10-90
+11|Trey McBride|CYm|20-150
+11|Bam Knight|CYm|8-60
+11|Treylon Burks|CYm|10-100
+11|Harrison Wallace III|CYm|10-90
+11|Antonio Williams|CYm|10-130
+11|Austin Ekeler|RYm|25-90
+11|Tyler Allgeier|RYm|10-33
+11|Jayden Daniels|RYm|10-100
+11|Jacory Croskey-Merritt|RYm|20-140
+13|Deshaun Watson|PY|229.5
+13|Fernando Mendoza|PY|198.5
+13|Deshaun Watson|PT|1.5
+13|Fernando Mendoza|PT|0.5
+13|Deshaun Watson|RY|26.5
+13|Quinshon Judkins|RY|56.5
+13|Mike Washington Jr.|RY|33.5
+13|Fernando Mendoza|RY|14.5
+13|KC Concepcion|RY|3.5
+13|Ashton Jeanty|RY|43.5
+13|Dylan Sampson|RY|18.5
+13|Jerry Jeudy|CY|16.5
+13|Jalen Nailor|CY|9.5
+13|Tre Tucker|CY|31.5
+13|Michael Mayer|CY|24.5
+13|Brock Bowers|CY|66.5
+13|Jack Bech|CY|10.5
+13|Quinshon Judkins|CY|7.5
+13|Denzel Boston|CY|45.5
+13|KC Concepcion|CY|49.5
+13|Ashton Jeanty|CY|28.5
+13|Dylan Sampson|CY|20.5
+13|Harold Fannin Jr.|CY|41.5
+13|Jerry Jeudy|RC|1.5
+13|Jalen Nailor|RC|1.5
+13|Tre Tucker|RC|2.5
+13|Michael Mayer|RC|2.5
+13|Brock Bowers|RC|4.5
+13|Jack Bech|RC|1.5
+13|Quinshon Judkins|RC|1.5
+13|Denzel Boston|RC|2.5
+13|KC Concepcion|RC|4.5
+13|Ashton Jeanty|RC|3.5
+13|Dylan Sampson|RC|2.5
+13|Harold Fannin Jr.|RC|3.5
+13|CLE|TT|12.5-32.5
+13|LV|TT|7.5-27.5
+13|Deshaun Watson|PYm|150-400
+13|Fernando Mendoza|PYm|150-360
+13|Jerry Jeudy|CYm|10-80
+13|Jalen Nailor|CYm|10-70
+13|Tre Tucker|CYm|10-120
+13|Michael Mayer|CYm|10-100
+13|Brock Bowers|CYm|10-160
+13|Jack Bech|CYm|10-70
+13|Quinshon Judkins|CYm|8-60
+13|Denzel Boston|CYm|10-160
+13|KC Concepcion|CYm|10-140
+13|Ashton Jeanty|CYm|10-90
+13|Dylan Sampson|CYm|10-90
+13|Harold Fannin Jr.|CYm|10-130
+13|Deshaun Watson|RYm|10-90
+13|Quinshon Judkins|RYm|25-140
+13|Mike Washington Jr.|RYm|10-40
+13|Fernando Mendoza|RYm|10-60
+13|Ashton Jeanty|RYm|15-120
+13|Dylan Sampson|RYm|10-70
 12|Sam Darnold|PY|227.5
 12|Brock Purdy|PY|235.5
 12|Sam Darnold|PT|1.5
@@ -625,76 +721,19 @@ window.FF_PROPS = `0|Jared Goff|PY|279.5
 12|Zach Charbonnet|RYm|25-150
 12|Jadarian Price|RYm|10-90
 12|Kaelon Black|RYm|10-80
-13|Deshaun Watson|PY|229.5
-13|Fernando Mendoza|PY|198.5
-13|Deshaun Watson|PT|1.5
-13|Fernando Mendoza|PT|0.5
-13|Deshaun Watson|RY|25.5
-13|Quinshon Judkins|RY|56.5
-13|Mike Washington Jr.|RY|33.5
-13|Fernando Mendoza|RY|14.5
-13|KC Concepcion|RY|3.5
-13|Ashton Jeanty|RY|43.5
-13|Dylan Sampson|RY|18.5
-13|Jerry Jeudy|CY|15.5
-13|Jalen Nailor|CY|9.5
-13|Tre Tucker|CY|30.5
-13|Michael Mayer|CY|24.5
-13|Brock Bowers|CY|66.5
-13|Jack Bech|CY|10.5
-13|Quinshon Judkins|CY|7.5
-13|Denzel Boston|CY|45.5
-13|KC Concepcion|CY|48.5
-13|Ashton Jeanty|CY|28.5
-13|Dylan Sampson|CY|20.5
-13|Harold Fannin Jr.|CY|40.5
-13|Jerry Jeudy|RC|1.5
-13|Jalen Nailor|RC|1.5
-13|Tre Tucker|RC|2.5
-13|Michael Mayer|RC|2.5
-13|Brock Bowers|RC|4.5
-13|Jack Bech|RC|1.5
-13|Quinshon Judkins|RC|1.5
-13|Denzel Boston|RC|2.5
-13|KC Concepcion|RC|4.5
-13|Ashton Jeanty|RC|3.5
-13|Dylan Sampson|RC|2.5
-13|Harold Fannin Jr.|RC|3.5
-13|CLE|TT|12.5-32.5
-13|LV|TT|7.5-27.5
-13|Deshaun Watson|PYm|150-390
-13|Fernando Mendoza|PYm|150-360
-13|Jerry Jeudy|CYm|10-80
-13|Jalen Nailor|CYm|10-70
-13|Tre Tucker|CYm|10-120
-13|Michael Mayer|CYm|10-100
-13|Brock Bowers|CYm|10-170
-13|Jack Bech|CYm|10-70
-13|Quinshon Judkins|CYm|8-50
-13|Denzel Boston|CYm|10-160
-13|KC Concepcion|CYm|10-140
-13|Ashton Jeanty|CYm|10-100
-13|Dylan Sampson|CYm|10-90
-13|Harold Fannin Jr.|CYm|10-130
-13|Deshaun Watson|RYm|10-90
-13|Quinshon Judkins|RYm|25-140
-13|Mike Washington Jr.|RYm|10-40
-13|Fernando Mendoza|RYm|10-60
-13|Ashton Jeanty|RYm|15-120
-13|Dylan Sampson|RYm|10-70
 14|Baker Mayfield|PY|200.5
-14|Bryce Young|PY|234.5
+14|Bryce Young|PY|233.5
 14|Baker Mayfield|PT|1.5
 14|Bryce Young|PT|1.5
 14|Baker Mayfield|RY|15.5
-14|Chuba Hubbard|RY|64.5
+14|Chuba Hubbard|RY|63.5
 14|Kenny Gainwell|RY|22.5
 14|Bucky Irving|RY|81.5
 14|Bryce Young|RY|5.5
 14|Darren Waller|CY|27.5
 14|Chris Godwin Jr.|CY|22.5
-14|Chuba Hubbard|CY|18.5
-14|Cade Otton|CY|27.5
+14|Chuba Hubbard|CY|19.5
+14|Cade Otton|CY|26.5
 14|Kenny Gainwell|CY|15.5
 14|Tommy Tremble|CY|19.5
 14|John Metchie III|CY|9.5
@@ -702,9 +741,9 @@ window.FF_PROPS = `0|Jared Goff|PY|279.5
 14|Bucky Irving|CY|18.5
 14|Tez Johnson|CY|14.5
 14|Mitchell Evans|CY|10.5
-14|Tetairoa McMillan|CY|54.5
+14|Tetairoa McMillan|CY|55.5
 14|Jalen Coker|CY|41.5
-14|Ted Hurst III|CY|25.5
+14|Ted Hurst III|CY|26.5
 14|Darren Waller|RC|2.5
 14|Chris Godwin Jr.|RC|2.5
 14|Chuba Hubbard|RC|2.5
@@ -722,7 +761,7 @@ window.FF_PROPS = `0|Jared Goff|PY|279.5
 14|TB|TT|13.5-33.5
 14|CAR|TT|10.5-30.5
 14|Baker Mayfield|PYm|150-350
-14|Bryce Young|PYm|150-390
+14|Bryce Young|PYm|160-400
 14|Darren Waller|CYm|10-100
 14|Chris Godwin Jr.|CYm|10-90
 14|Chuba Hubbard|CYm|10-80
@@ -738,7 +777,7 @@ window.FF_PROPS = `0|Jared Goff|PY|279.5
 14|Jalen Coker|CYm|10-120
 14|Ted Hurst III|CYm|10-100
 14|Baker Mayfield|RYm|10-70
-14|Chuba Hubbard|RYm|25-170
+14|Chuba Hubbard|RYm|25-160
 14|Kenny Gainwell|RYm|10-90
 14|Bucky Irving|RYm|40-180
-14|Bryce Young|RYm|6-50`;
+14|Bryce Young|RYm|6-40`;
