@@ -184,6 +184,8 @@ input:focus,select:focus{border-color:var(--accent)}
 .flag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:4px}
 .flag.s{background:rgba(47,158,134,.18);color:var(--good)} .flag.b{background:rgba(217,96,79,.18);color:var(--bad)}
 .hcr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}.hcr:last-child{border-bottom:0}.hcr .st{font-size:12.5px;text-align:right;white-space:nowrap}
+.chip.lock{border-color:var(--bad);background:rgba(217,96,79,.1)}.chip.blk{border-color:var(--warn);background:rgba(232,182,73,.1)}.chip.tg{cursor:pointer;user-select:none}
+.pk{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:#2a2340;color:#c9b6ff;margin-right:4px}
 @media (max-width:700px){.kpis4{grid-template-columns:repeat(2,minmax(0,1fr))} #bt-form{grid-template-columns:1fr 1fr!important} #bt-form label:first-child{grid-column:1/-1}}
 @media (max-width:700px){.tf{grid-template-columns:1fr}.tf .sides{grid-template-columns:1fr}}
 @media (max-width:700px){
@@ -284,6 +286,8 @@ input:focus,select:focus{border-color:var(--accent)}
     </div>
     <div class="filters" style="margin-top:14px">
       <div class="seg" id="op-pos"><button data-v="ALL" class="on">All</button><button data-v="RB">RB</button><button data-v="WR">WR</button><button data-v="TE">TE</button></div>
+      <label id="op-ww-l" style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="op-ww"> Only players on my waiver wire</label>
+      <span class="muted" id="op-ww-note" style="font-size:12px"></span>
     </div>
     <div class="grid g2">
       <div class="card"><h3>Touches per game <small>carries + catches</small></h3><div class="list" id="op-touch"></div></div>
@@ -393,13 +397,23 @@ input:focus,select:focus{border-color:var(--accent)}
     <div class="card" id="tf-card" style="margin-bottom:14px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <h3 style="margin:0">Trade finder <small>deals in your league that help both teams</small></h3>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button class="btn sm" id="tf-go">🔍 Find trades</button>
+      </div>
+      <div id="tf-opts" style="margin-top:10px">
+        <div class="filters" style="margin-bottom:8px">
           <span class="muted" style="font-size:12px">I want</span>
           <div class="seg" id="tf-pos"><button data-v="ANY" class="on">Any</button><button data-v="QB">QB</button><button data-v="RB">RB</button><button data-v="WR">WR</button><button data-v="TE">TE</button></div>
-          <button class="btn sm" id="tf-go">🔍 Find trades</button>
+          <span class="muted" style="font-size:12px">Up to</span>
+          <div class="seg" id="tf-max"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button></div>
+          <span class="muted" style="font-size:12px">players per side</span>
+          <label id="tf-picks-l" style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="tf-picks"> Include draft picks</label>
         </div>
+        <div class="ac" style="max-width:420px;margin-bottom:8px"><input type="text" id="tf-target" placeholder="🎯 Target a player on another team (optional)" autocomplete="off" style="width:100%"><div class="acl"></div></div>
+        <div id="tf-tgt" style="margin-bottom:6px"></div>
+        <div class="muted" style="font-size:12px;margin-bottom:4px">Your roster: tap a player to cycle <b>normal → 🔒 untouchable → 🏷️ trade block</b></div>
+        <div class="chips" id="tf-mine"></div>
       </div>
-      <div id="tf-out" style="margin-top:10px"></div>
+      <div id="tf-out" style="margin-top:12px"></div>
     </div>
     <div class="grid g2">
       <div class="card side">
@@ -1422,6 +1436,7 @@ segBind('#in-pos',v=>{inPos=v;renderInsights()});
 // ---------- opportunity ----------
 const ROUTES={};(window.FF_ROUTES||'').split(';').forEach(s=>{const i=s.lastIndexOf(':');if(i<0)return;const [sn,rt]=s.slice(i+1).split(',').map(Number);ROUTES[s.slice(0,i)]={snaps:sn,routes:rt}});
 let opPos='ALL',opPid=store.get('opPid',null),opRange=store.get('opRange','season');
+let opWW=store.get('opWW',false);
 const HAS_RZ=PLAYERS.some(p=>p.weeks.some(g=>g&&g.rzt!==null));
 const CT=META.completeThrough;
 function opWeeks(){return opRange==='last'?[CT]:opRange==='l3'?[CT-2,CT-1,CT].filter(w=>w>=1):null}
@@ -1447,7 +1462,12 @@ function renderOpportunity(){
   const per=opRange==='last'?'':' per game';
   $('#op-touch').closest('.card').querySelector('h3').firstChild.textContent=`Touches${opRange==='last'?'':' per game'} `;
   $('#op-tgt').closest('.card').querySelector('h3').firstChild.textContent=opRange==='last'?'Targets':'Targets per game';
-  const pool=oppPool();const f=pool.filter(x=>opPos==='ALL'||x.p.pos===opPos);const minRt=OPMIN[opRange].rt;
+  const tmw=T();const canWW=!!(tmw&&tmw.sl&&tmw.sl.rostered);const ww=canWW&&opWW;
+  $('#op-ww').disabled=!canWW;$('#op-ww').checked=ww;$('#op-ww-l').style.opacity=canWW?1:.5;
+  $('#op-ww-l').title=canWW?'Show only players nobody in your league has rostered':'Sync a Sleeper league on Start/Sit (and pick it in the Team menu) to use this';
+  const rset=ww?new Set(tmw.sl.rostered):null;
+  $('#op-ww-note').textContent=ww?`free agents in ${tmw.sl.lname}`:'';
+  const pool=oppPool();const f=pool.filter(x=>(opPos==='ALL'||x.p.pos===opPos)&&(!ww||(x.p.sid&&!rset.has(x.p.sid))));const minRt=OPMIN[opRange].rt;
   const gtxt=x=>opRange==='last'?'':` · ${x.gp} g`;
   const list=(arr,key,fmt,sub)=>arr.sort((a,b)=>b[key]-a[key]).slice(0,10).map((x,i)=>rowHTML(x.p,fmt(x[key]),`<span class="muted" style="font-size:12px">${sub(x)}</span>`)).join('')||'<div class="muted">No players qualify for this range.</div>';
   const n=v=>opRange==='last'?String(Math.round(v)):f1(v);
@@ -1461,7 +1481,8 @@ function renderOpportunity(){
     const ok=inPool&&s.gp>=OPMIN[opRange].gp;
     const rk=k=>{if(!ok)return '';const r=rankIn(pool,p,k);return r?`<div class="r">${ord(r.r)} of ${r.n} ${p.pos}s</div>`:''};
     const none=s.gp===0;
-    $('#op-player').innerHTML=`<div class="row" data-pid="${p.id}" style="margin-top:12px"><span class="nm">${nameHTML(p)}</span><span class="num muted" style="font-size:12px;margin-left:10px;white-space:nowrap">${opRange==='season'?p.gp+' games':none?'didn’t play':s.gp+(s.gp>1?' games':' game')}</span></div>
+    const faTag=canWW&&p.sid?(new Set(tmw.sl.rostered).has(p.sid)?'':' <span class="flag s">On your waiver wire</span>'):'';
+    $('#op-player').innerHTML=`<div class="row" data-pid="${p.id}" style="margin-top:12px"><span class="nm">${nameHTML(p)}${faTag}</span><span class="num muted" style="font-size:12px;margin-left:10px;white-space:nowrap">${opRange==='season'?p.gp+' games':none?'didn’t play':s.gp+(s.gp>1?' games':' game')}</span></div>
     <div class="opp-hero">
       <div class="st"><div class="k">Touches${per?' / game':''}</div><div class="v">${none?'—':n(s.tpg)}</div>${rk('tpg')}</div>
       <div class="st"><div class="k">Targets${per?' / game':''}</div><div class="v">${none?'—':n(s.tgpg)}</div>${rk('tgpg')}</div>
@@ -1472,6 +1493,7 @@ function renderOpportunity(){
 autocomplete($('#op-search'),(p,inp)=>{opPid=p.id;store.set('opPid',p.id);inp.value='';inp.blur();renderOpportunity()});
 segBind('#op-pos',v=>{opPos=v;renderOpportunity()});
 segBind('#op-range',v=>{opRange=v;store.set('opRange',v);renderOpportunity()});
+$('#op-ww').addEventListener('change',e=>{opWW=e.target.checked;store.set('opWW',opWW);renderOpportunity()});
 $('#tabsel').addEventListener('change',e=>go(e.target.value));
 
 
@@ -1687,7 +1709,7 @@ addEventListener('resize',()=>{clearTimeout(window.__cmprz);window.__cmprz=setTi
 
 
 // ---------- draft prep (next season) ----------
-let drFmt='redraft',drPos='ALL';
+let drFmt=store.get('drFmt','redraft'),drPos=store.get('drPos','ALL');
 function ageMult(pos,a){if(!a)return 1;
   if(pos==='RB')return a<=23?1.05:a<=24?1.03:a<=26?1:a===27?.95:a===28?.9:a===29?.84:.78;
   if(pos==='WR')return a<=23?1.07:a<=24?1.05:a<=26?1.02:a<=28?1:a===29?.97:a===30?.93:a===31?.88:.82;
@@ -1721,6 +1743,7 @@ function draftData(){
 }
 function renderDraft(){
   $$('#dr-fmt button').forEach(b=>b.classList.toggle('on',b.dataset.v===drFmt));
+  $$('#dr-pos button').forEach(b=>b.classList.toggle('on',b.dataset.v===drPos));
   const rows=draftData();const f=rows.filter(r=>drPos==='ALL'||r.p.pos===drPos);
   $('#dr-title').textContent=`2027 ${drFmt==='dynasty'?'dynasty / keeper':'redraft'} rankings${drPos==='ALL'?'':' · '+drPos}`;
   const why=r=>{const b=[];if(r.age)b.push('age '+r.age);if(Math.abs(r.tdAdj)>=.8)b.push(`TD ${r.tdAdj>0?'bounce-back':'regression'} ${sgn(r.tdAdj)}/g`);if(r.usage>=.03)b.push('strong usage');if(r.usage<=-.02)b.push('weak usage');if(r.am<=.92)b.push('age decline');if(r.am>=1.04)b.push('still improving');return b.join(' · ')};
@@ -1728,58 +1751,119 @@ function renderDraft(){
   $('#dr-bust').innerHTML=f.filter(r=>r.bust&&r.ppgRank<=36).sort((a,b)=>(b.posRank-b.ppgRank)-(a.posRank-a.ppgRank)).slice(0,8).map(r=>rowHTML(r.p,`${r.p.pos}${r.posRank}`,`<span class="muted" style="font-size:12px">was ${r.p.pos}${r.ppgRank} · ${esc(why(r))}</span>`)).join('')||'<div class="muted">None stand out.</div>';
   $('#dr-table').innerHTML=`<thead><tr><th class="l">Rank</th><th class="l">Player</th><th>Tier</th><th>Age</th><th>2026 pts/g</th><th>2027 pts/g</th><th>Value</th><th class="l">Why</th></tr></thead><tbody>${f.slice(0,200).map((r,i)=>`<tr data-pid="${r.p.id}"><td class="l"><b>${i+1}</b> <span class="muted" style="font-size:11px">${r.p.pos}${r.posRank}</span></td><td class="l">${nameHTML(r.p)}${r.sleeper&&!r.bust?'<span class="flag s">Sleeper</span>':''}${r.bust?'<span class="flag b">Bust risk</span>':''}</td><td><span class="tier">T${r.tier}</span></td><td>${r.age||'—'}</td><td>${f1(r.p.avg)}</td><td><b>${f1(r.proj)}</b></td><td>${f1(r.val)}</td><td class="l muted" style="font-size:12px">${esc(why(r))}</td></tr>`).join('')}</tbody>`;
 }
-segBind('#dr-fmt',v=>{drFmt=v;renderDraft()});segBind('#dr-pos',v=>{drPos=v;renderDraft()});$('#dr-sf').addEventListener('change',renderDraft);
+segBind('#dr-fmt',v=>{drFmt=v;store.set('drFmt',v);renderDraft()});segBind('#dr-pos',v=>{drPos=v;store.set('drPos',v);renderDraft()});
+$('#dr-sf').checked=!!store.get('drSF',false);$('#dr-sf').addEventListener('change',e=>{store.set('drSF',e.target.checked);renderDraft()});
 
 // ---------- trade finder ----------
-let tfPos='ANY';
-function findTrades(){
-  const tm=T();const sl=tm.sl;if(!sl||!sl.league)return null;
+let tfPos='ANY',tfMax=+store.get('tfMax',3),tfPicks=store.get('tfPicks',false),tfTarget=null,tfRun=0;
+function tfFlags(){const t=T();const k='tfFlags:'+(t.sl?t.sl.lid:t.name);return {k,f:store.get(k,{})}}
+function pickLabel(pk,sl){const own=pk.orig===sl.rid?'':((sl.league.find(t=>t.rid===pk.orig)||{}).name||'');return `${pk.s} Rd ${pk.r}${own?` (${own})`:''}`}
+function pickValue(pk,sl,ref){
+  const st=sl.stand||{};const rows=Object.entries(st).map(([rid,o])=>({rid:+rid,sc:o.w*1000+o.pf})).sort((a,b)=>a.sc-b.sc);const n=rows.length||12;const i=rows.findIndex(x=>x.rid===pk.orig);
+  const q=i<0?.5:i/(n-1||1);const slot=q<.34?1.3:q<.67?1:.75; // worse teams pick earlier
+  const base={1:1,2:.35,3:.15}[pk.r]||.06;const yr=Math.pow(.85,pk.s-(sl.season+1));
+  return ref*base*(pk.r===1?slot:1)*yr;
+}
+function combos(arr,k){const out=[];const rec=(st,acc)=>{if(acc.length===k){out.push(acc.slice());return}for(let i=st;i<arr.length;i++){acc.push(arr[i]);rec(i+1,acc);acc.pop()}};rec(0,[]);return out}
+async function findTrades(onProgress){
+  const tm=T();const sl=tm.sl;if(!sl||!sl.league)return null;const run=++tfRun;
+  const {f:flags}=tfFlags();
   const V=new Map();const val=p=>{let v=V.get(p.id);if(v===undefined){v=rosPpg(p)*injDiscount(p);V.set(p.id,v)}return v};
+  const TV=new Map();const tv=p=>{let v=TV.get(p.id);if(v===undefined){v=tradeValue(p).val;TV.set(p.id,v)}return v};
+  const pkgVal=items=>{const vs=items.map(x=>x.pick?x.v:tv(x)).sort((a,b)=>b-a);const w=[1,.8,.62,.48,.38,.3];return vs.reduce((a,v,i)=>a+v*w[Math.min(i,5)],0)};
   const byName=n=>PLAYERS.find(p=>p.name===n);
   const mine=tm.roster.map(byName).filter(Boolean);const slots=tm.slots;
   const tot=ps=>bestLineup(ps,slots,val).total;const myBase=tot(mine);
-  const out=[];
-  for(const team of sl.league){
-    const theirs=team.roster.map(byName).filter(Boolean);if(!theirs.length)continue;const thBase=tot(theirs);
-    const consider=(give,get)=>{
-      if(tfPos!=='ANY'&&!get.some(p=>p.pos===tfPos))return;
-      const gi=new Set(give.map(p=>p.id)),ge=new Set(get.map(p=>p.id));
-      const myG=tot([...mine.filter(p=>!gi.has(p.id)),...get])-myBase;if(myG<.4)return;
-      const thG=tot([...theirs.filter(p=>!ge.has(p.id)),...give])-thBase;if(thG<.1)return;
-      const A=pkg(give.map(p=>p.id)).total,B=pkg(get.map(p=>p.id)).total;const bal=(B-A)/Math.max(A,B,1);
-      if(bal>.22)return; // too lopsided in your favor: they'd likely say no
-      out.push({team,give,get,myG,thG,bal,score:myG+Math.min(thG,myG)*.6-Math.max(0,bal)*4});
-    };
-    const myS=[...mine].sort((a,b)=>val(b)-val(a)),thS=[...theirs].sort((a,b)=>val(b)-val(a));
-    for(const a of myS)for(const b of thS)consider([a],[b]);
-    const myPairs=[];for(let i=0;i<myS.length;i++)for(let j=i+1;j<myS.length;j++)myPairs.push([myS[i],myS[j]]);
-    for(const pr of myPairs)for(const b of thS.slice(0,10))consider(pr,[b]);
-    for(const a of myS.slice(0,10))for(let i=0;i<thS.length;i++)for(let j=i+1;j<thS.length;j++)consider([a],[thS[i],thS[j]]);
+  const ref=(()=>{const l=PLAYERS.filter(p=>p.pos==='RB'||p.pos==='WR').map(tv).sort((a,b)=>b-a);return l[23]||l[l.length-1]||10})();
+  const usePicks=tfPicks&&sl.picks&&sl.picks.length;
+  const myPicks=usePicks?sl.picks.filter(p=>p.own===sl.rid).map(p=>({pick:p,v:pickValue(p,sl,ref)})).sort((a,b)=>a.v-b.v):[];
+  const giveable=mine.filter(p=>flags[p.id]!=='lock').sort((a,b)=>tv(b)-tv(a));
+  const out=[];const N1=12,N2=10,N3=7;
+  for(let ti=0;ti<sl.league.length;ti++){
+    if(run!==tfRun)return null;
+    const team=sl.league[ti];onProgress&&onProgress(ti,sl.league.length);await new Promise(r=>setTimeout(r,0));
+    const theirs=team.roster.map(byName).filter(Boolean);if(!theirs.length)continue;
+    if(tfTarget&&!theirs.some(p=>p.id===tfTarget))continue;
+    const thBase=tot(theirs);
+    const theirPicks=usePicks?sl.picks.filter(p=>p.own===team.rid).map(p=>({pick:p,v:pickValue(p,sl,ref)})).sort((a,b)=>a.v-b.v):[];
+    const thS=[...theirs].sort((a,b)=>tv(b)-tv(a));
+    const gets=[];for(let k=1;k<=tfMax;k++)for(const c of combos(thS.slice(0,k===1?thS.length:k===2?N2:N3),k))gets.push(c);
+    const gives=[];for(let k=1;k<=tfMax;k++)for(const c of combos(giveable.slice(0,k===1?giveable.length:k===2?N2:N3),k))gives.push(c);
+    if(usePicks)for(const pk of myPicks.slice(-6)){gives.push([pk]);for(const p of giveable.slice(0,N1))gives.push([pk,p])}
+    for(const get of gets){
+      if(tfTarget&&!get.some(p=>p.id===tfTarget))continue;
+      if(tfPos!=='ANY'&&!get.some(p=>p.pos===tfPos))continue;
+      const gIds=new Set(get.map(p=>p.id));const myAfterBase=mine.length;
+      const getV=pkgVal(get);
+      for(const give0 of gives){
+        const giveP=give0.filter(x=>!x.pick);
+        if(giveP.length+get.length>tfMax*2)continue;
+        if(Math.abs(giveP.length-get.length)>2)continue;
+        let give=give0;let giveV=pkgVal(give);
+        // quick value screen before the expensive lineup math
+        let bal=(getV-giveV)/Math.max(getV,giveV,1);if(bal>.6||bal<-.6)continue;
+        const gi=new Set(giveP.map(p=>p.id));
+        const myG=tot([...mine.filter(p=>!gi.has(p.id)),...get])-myBase;if(myG<.4)continue;
+        const thG=tot([...theirs.filter(p=>!gIds.has(p.id)),...giveP])-thBase;
+        let addMine=null,addTheirs=null;
+        if(usePicks&&bal>.22){addMine=myPicks.find(pk=>!give.includes(pk)&&(getV-(giveV+pk.v))/Math.max(getV,giveV+pk.v)<=.15);if(addMine){give=[...give,addMine];giveV=pkgVal(give);bal=(getV-giveV)/Math.max(getV,giveV,1)}}
+        if(usePicks&&bal<-.35){addTheirs=theirPicks.find(pk=>(getV+pk.v-giveV)/Math.max(getV+pk.v,giveV)>=-.25);}
+        const getF=addTheirs?[...get,addTheirs]:get;const getVF=addTheirs?pkgVal(getF):getV;bal=(getVF-giveV)/Math.max(getVF,giveV,1);
+        if(bal>.22)continue; // too lopsided toward you: they'd say no
+        const theyWant=thG>=.1||(give.some(x=>x.pick)&&bal<=0);if(!theyWant)continue;
+        const blk=giveP.some(p=>flags[p.id]==='blk');
+        const n=giveP.length+get.length;
+        out.push({team,give,get:getF,myG,thG,bal,score:myG+Math.min(Math.max(thG,0),myG)*.6-Math.max(0,bal)*4-(n-2)*.15+(blk?2:0)+(tfTarget?1:0),blk});
+      }
+    }
   }
   out.sort((a,b)=>b.score-a.score);
-  const per={},res=[];for(const o of out){const k=o.team.rid;if((per[k]=(per[k]||0)+1)>2)continue;
-    const sig=o.give.map(p=>p.id).sort()+'>'+o.get.map(p=>p.id).sort();if(res.some(r=>r.sig===sig))continue;res.push({...o,sig});if(res.length>=10)break}
+  const per={},shp={},pku={},res=[];for(const o of out){const k=o.team.rid;
+    const shape=o.give.length+'x'+o.get.length;const pks=[...o.give,...o.get].filter(x=>x.pick).map(x=>x.pick.s+'-'+x.pick.r+'-'+x.pick.orig);
+    if((per[k]||0)>=3||(shp[shape]||0)>=4||pks.some(q=>(pku[q]||0)>=2))continue;per[k]=(per[k]||0)+1;shp[shape]=(shp[shape]||0)+1;pks.forEach(q=>pku[q]=(pku[q]||0)+1);
+    const sig=o.give.map(x=>x.pick?'pk'+x.pick.s+x.pick.r+x.pick.orig:x.id).sort()+'>'+o.get.map(x=>x.pick?'pk'+x.pick.s+x.pick.r+x.pick.orig:x.id).sort();if(res.some(r=>r.sig===sig))continue;res.push({...o,sig});if(res.length>=12)break}
   return res;
+}
+function renderTfOpts(){
+  const tm=T();
+  $$('#tf-pos button').forEach(b=>b.classList.toggle('on',b.dataset.v===tfPos));
+  $$('#tf-max button').forEach(b=>b.classList.toggle('on',+b.dataset.v===tfMax));
+  const canPicks=tm.sl&&tm.sl.picks&&tm.sl.picks.length;$('#tf-picks').disabled=!canPicks;$('#tf-picks').checked=!!(canPicks&&tfPicks);
+  $('#tf-picks-l').title=canPicks?'Use future draft picks (next 3 drafts) as part of deals':'Draft picks are only available for synced dynasty or keeper leagues';
+  $('#tf-picks-l').style.opacity=canPicks?1:.5;
+  const {f}=tfFlags();const mine=tm.roster.map(n=>PLAYERS.find(p=>p.name===n)).filter(Boolean).sort((a,b)=>rosPpg(b)-rosPpg(a));
+  $('#tf-mine').innerHTML=mine.map(p=>`<span class="chip tg ${f[p.id]==='lock'?'lock':f[p.id]==='blk'?'blk':''}" data-tf-p="${p.id}" role="button" tabindex="0" aria-label="${esc(p.name)}: ${f[p.id]==='lock'?'untouchable':f[p.id]==='blk'?'on trade block':'normal'}">${f[p.id]==='lock'?'🔒 ':f[p.id]==='blk'?'🏷️ ':''}${posTag(p)} ${esc(p.name)}</span>`).join('')||'<span class="muted">No players on this team.</span>';
+  const tp=tfTarget&&BYID[tfTarget];
+  $('#tf-tgt').innerHTML=tp?`<span class="chip">🎯 ${posTag(tp)} ${esc(tp.name)}<button class="x" id="tf-tgt-x" aria-label="Clear target">×</button></span>`:'';
+  const x=$('#tf-tgt-x');if(x)x.onclick=()=>{tfTarget=null;renderTfOpts();$('#tf-out').innerHTML=''};
 }
 function renderTradeFinder(run){
   const box=$('#tf-out');if(!box)return;const tm=T();
-  $$('#tf-pos button').forEach(b=>b.classList.toggle('on',b.dataset.v===tfPos));
+  renderTfOpts();
   if(!tm.sl){box.innerHTML='<div class="note muted">Sync your Sleeper league on Start/Sit and the finder will scan every team in your league for trades that improve both lineups.</div>';$('#tf-go').disabled=true;return}
   $('#tf-go').disabled=false;
-  if(!tm.sl.league){box.innerHTML='<div class="note muted">Re-sync your league once (Start/Sit → Re-sync) so the finder can see the other rosters.</div>';return}
-  if(!run){box.innerHTML=`<div class="note muted">Scans all ${tm.sl.league.length} other teams in ${esc(tm.sl.lname)} for 1-for-1, 2-for-1 and 1-for-2 deals. Press <b>Find trades</b>.</div>`;return}
+  if(!tm.sl.league||(tfPicks&&tm.sl.ltype>=1&&!tm.sl.picks)){box.innerHTML='<div class="note muted">Re-sync your league once (Start/Sit → Re-sync) so the finder can see the other rosters and draft picks.</div>';return}
+  if(!run){box.innerHTML=`<div class="note muted">Scans all ${tm.sl.league.length} other teams in ${esc(tm.sl.lname)} for deals of up to ${tfMax} player${tfMax>1?'s':''} per side${tfPicks&&tm.sl.picks?', with draft picks':''}. Press <b>Find trades</b>.</div>`;return}
   box.innerHTML='<div class="muted">Scanning rosters…</div>';
-  setTimeout(()=>{const t0=performance.now();const res=findTrades()||[];
-    const nm=ps=>ps.map(p=>`${posTag(p)} <b>${esc(p.name)}</b>`).join('<br>');
-    box.innerHTML=res.length?res.map((o,i)=>`<div class="tf"><div><div style="font-size:12px;margin-bottom:4px"><span class="muted">with</span> <b>${esc(o.team.name)}</b> <span class="muted">${o.team.rec?'('+o.team.rec+')':''}</span></div>
+  const t0=performance.now();
+  findTrades((i,n)=>{box.innerHTML=`<div class="muted">Scanning rosters… team ${i+1} of ${n}</div>`}).then(res=>{if(res===null)return;
+    const sl=tm.sl;const nm=xs=>xs.map(x=>x.pick?`<span class="pk">PICK</span> <b>${esc(pickLabel(x.pick,sl))}</b>`:`${posTag(x)} <b>${esc(x.name)}</b>`).join('<br>');
+    box.innerHTML=res.length?res.map((o,i)=>`<div class="tf"><div><div style="font-size:12px;margin-bottom:4px"><span class="muted">with</span> <b>${esc(o.team.name)}</b> <span class="muted">${o.team.rec?'('+o.team.rec+')':''}</span> <span class="muted">· ${o.give.length}-for-${o.get.length}</span>${o.blk?' <span class="flag s" style="background:rgba(232,182,73,.18);color:var(--warn)">moves a trade-block player</span>':''}</div>
       <div class="sides"><div><span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.06em">You give</span><br>${nm(o.give)}</div><div><span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.06em">You get</span><br>${nm(o.get)}</div></div></div>
-      <div style="text-align:right"><button class="btn sm" data-tf="${i}">Open in grader</button></div>
-      <div class="meta"><span class="up" style="font-weight:700">+${f1(o.myG)} pts/wk for you</span> · <span>+${f1(o.thG)} pts/wk for them</span> · ${Math.abs(o.bal)<.06?'even value':o.bal>0?'slightly in your favor':'you pay a bit more in value'}${o.get.length>o.give.length?' · you’ll need to drop someone':''}</div></div>`).join(''):`<div class="note muted">No deals found that clearly help both teams${tfPos!=='ANY'?' for a '+tfPos:''}. Your lineup may already be well balanced, or try "Any".</div>`;
-    box.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{const o=res[+b.dataset.tf];trade={a:o.give.map(p=>p.id),b:o.get.map(p=>p.id)};saveTrade();$('#tr-out').scrollIntoView({behavior:'smooth',block:'start'})});
+      <div style="text-align:right">${o.give.some(x=>x.pick)||o.get.some(x=>x.pick)?'<span class="muted" style="font-size:11px">picks aren’t graded in the grader</span><br>':''}<button class="btn sm" data-tf="${i}">Open in grader</button></div>
+      <div class="meta"><span class="up" style="font-weight:700">+${f1(o.myG)} pts/wk for you</span> · <span>${o.thG>=.05?'+'+f1(o.thG)+' pts/wk for them':'they gain future value'}</span> · ${Math.abs(o.bal)<.06?'even value':o.bal>0?'slightly in your favor':'you pay a bit more in value'}${o.get.filter(x=>!x.pick).length>o.give.filter(x=>!x.pick).length?' · you’ll need to drop someone':''}</div></div>`).join(''):`<div class="note muted">No deals found that clearly help both teams${tfTarget?' for your target':tfPos!=='ANY'?' for a '+tfPos:''}. Try allowing more players per side${tm.sl.picks?', adding draft picks':''}, or unlocking someone.</div>`;
+    box.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{const o=res[+b.dataset.tf];trade={a:o.give.filter(x=>!x.pick).map(p=>p.id),b:o.get.filter(x=>!x.pick).map(p=>p.id)};saveTrade();$('#tr-out').scrollIntoView({behavior:'smooth',block:'start'})});
     console.log('trade finder',Math.round(performance.now()-t0),'ms');
-  },30);
+  });
 }
 segBind('#tf-pos',v=>{tfPos=v;renderTradeFinder(false)});
+segBind('#tf-max',v=>{tfMax=+v;store.set('tfMax',tfMax);renderTradeFinder(false)});
+$('#tf-picks').addEventListener('change',e=>{tfPicks=e.target.checked;store.set('tfPicks',tfPicks);renderTradeFinder(false)});
+$('#tf-mine').addEventListener('click',e=>{const c=e.target.closest('[data-tf-p]');if(!c)return;const {k,f}=tfFlags();const id=c.dataset.tfP;f[id]=!f[id]?'lock':f[id]==='lock'?'blk':undefined;if(!f[id])delete f[id];store.set(k,f);renderTfOpts()});
+$('#tf-mine').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}});
+autocomplete($('#tf-target'),(p,inp)=>{inp.value='';const tm=T();
+  if(tm.sl&&tm.sl.league&&!tm.sl.league.some(t=>t.roster.includes(p.name))){$('#tf-tgt').innerHTML=`<span class="muted" style="font-size:12px">${esc(p.name)} isn’t on another team in your league${tm.roster.includes(p.name)?' (he’s yours)':', so check Waivers instead'}.</span>`;return}
+  tfTarget=p.id;renderTfOpts();renderTradeFinder(false)});
 $('#tf-go').onclick=()=>renderTradeFinder(true);
 
 // ---------- global team switcher ----------
@@ -1811,7 +1895,12 @@ async function pullLeague(lid,uid){
     sl:{lid,uid,rid:mine.roster_id,lname:lg.name,me:tname(uid),rec:recOf(mine),sc:scFromLeague(lg.scoring_settings),starters:toNames(mine.starters),
       playoffStart:st.playoff_week_start||15,waiverType:st.waiver_type,budget:st.waiver_budget||0,used:(mine.settings||{}).waiver_budget_used||0,
       rostered:[].concat(...(ros||[]).map(r=>r.players||[])),nTeams:lg.total_rosters||ros.length,opp,at:Date.now(),err:'',
-      league:(ros||[]).filter(r=>r.roster_id!==mine.roster_id).map(r=>({rid:r.roster_id,name:tname(r.owner_id),rec:recOf(r),roster:toNames(r.players)}))}};
+      league:(ros||[]).filter(r=>r.roster_id!==mine.roster_id).map(r=>({rid:r.roster_id,name:tname(r.owner_id),rec:recOf(r),roster:toNames(r.players)})),
+      ltype:st.type||0,season:+lg.season||+(new Date().getFullYear()),rounds:st.draft_rounds||4,
+      stand:Object.fromEntries((ros||[]).map(r=>[r.roster_id,{w:(r.settings||{}).wins||0,l:(r.settings||{}).losses||0,pf:((r.settings||{}).fpts||0)+((r.settings||{}).fpts_decimal||0)/100}])),
+      picks:await (async()=>{try{if(!(st.type>=1))return null;const tp=await SJ(`league/${lid}/traded_picks`);const S0=(+lg.season||0)+1,R=Math.min(st.draft_rounds||4,4);const out=[];
+        for(let s=S0;s<S0+3;s++)for(let r=1;r<=R;r++)for(const ro of ros){const t=(tp||[]).find(x=>+x.season===s&&x.round===r&&x.roster_id===ro.roster_id);out.push({s,r,orig:ro.roster_id,own:t?t.owner_id:ro.roster_id})}
+        return out}catch(e){return null}})()}};
 }
 function upsertSynced(t){
   const i=teams.findIndex(x=>x.sl&&x.sl.lid===t.sl.lid);
