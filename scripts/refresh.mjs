@@ -46,7 +46,7 @@ export async function buildPlayerData() {
       const id = e.player_id, p = e.player || {};
       if (!pl[id]) pl[id] = { w: {}, t: {} };
       const o = pl[id]; const ppr = +(+(s.pts_ppr || 0)).toFixed(1);
-      o.w[w] = [ppr, s.rec || 0, (s.rec_tgt || 0) + (s.rush_att || 0), s.tm_off_snp ? Math.round(100 * (s.off_snp || 0) / s.tm_off_snp) : 0, e.opponent || ''];
+      o.w[w] = [ppr, s.rec || 0, (s.rec_tgt || 0) + (s.rush_att || 0), s.tm_off_snp ? Math.round(100 * (s.off_snp || 0) / s.tm_off_snp) : 0, e.opponent || '', s.rec_tgt || 0, s.rush_att || 0, 0, s.rec_rz_tgt || 0, s.rush_rz_att || 0];
       for (const k of TK) o.t[k] = (o.t[k] || 0) + (s[k] || 0);
       if (w === CW && e.team) partial.add(e.team);
       const key = (e.opponent || '') + '_' + p.position; dvp[key] = dvp[key] || {}; dvp[key][w] = (dvp[key][w] || 0) + ppr;
@@ -58,13 +58,31 @@ export async function buildPlayerData() {
     if ((e.player || {}).position === 'QB') t.db += (s.pass_att || 0) + (s.pass_sack || 0); if (s.tm_off_snp) t.snp = Math.max(t.snp, s.tm_off_snp); } });
   statWeeks.forEach((d, idx) => { for (const e of d) { const s = e.stats || {}, p = e.player || {}; if (!s.off_snp || !RF[p.position]) continue;
     const t = tw[e.team + '_' + (idx + 1)]; if (!t || !t.snp) continue; const k = clean((p.first_name || '') + ' ' + (p.last_name || '')) + '|' + p.position;
-    const o = rts[k] = rts[k] || [0, 0]; o[0] += s.off_snp; o[1] += s.off_snp * Math.min(0.85, t.db / t.snp) * RF[p.position]; } });
+    const o = rts[k] = rts[k] || [0, 0]; const rw = s.off_snp * Math.min(0.85, t.db / t.snp) * RF[p.position]; o[0] += s.off_snp; o[1] += rw;
+    const pw = pl[e.player_id] && pl[e.player_id].w[idx + 1]; if (pw) pw[7] = Math.round(rw); } });
   // weekly team pass/run mix (dropbacks, rush attempts) for play-calling shift detection
   const TRm = {};
   statWeeks.forEach((d, idx) => { for (const e of d) { const s = e.stats || {}; if (!e.team || !(s.gp || s.off_snp)) continue; const t = TRm[e.team] = TRm[e.team] || []; const x = t[idx] = t[idx] || [0, 0];
     if ((e.player || {}).position === 'QB') x[0] += (s.pass_att || 0) + (s.pass_sack || 0); x[1] += s.rush_att || 0; } });
   const TEAMRATE = Object.entries(TRm).sort().map(([k, v]) => k + ':' + weeks.map((w, i) => v[i] && (v[i][0] + v[i][1]) > 0 ? v[i].join(',') : '').join(';')).join(' ');
   const ROUTES = Object.entries(rts).filter(([, v]) => v[1] >= 20).map(([k, v]) => k + ':' + v[0] + ',' + Math.round(v[1])).join(';');
+  // remaining NFL schedule (ESPN), for playoff strength of schedule
+  let SCHED = '';
+  try {
+    const ab = x => (x === 'WSH' ? 'WAS' : x);
+    const parts = await pool(Array.from({ length: Math.max(0, 19 - CW) }, (_, i) => CW + i), 4, async w => {
+      const sb = await J(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${w}&dates=${S}`);
+      return w + ':' + (sb.events || []).map(e => { const c = e.competitions[0]; const h = c.competitors.find(x => x.homeAway === 'home'), a = c.competitors.find(x => x.homeAway === 'away'); return ab(a.team.abbreviation) + '@' + ab(h.team.abbreviation); }).join(',');
+    });
+    SCHED = parts.join(' ');
+  } catch (e) { console.error('Schedule fetch failed (playoff schedule keeps the fallback):', e.message); }
+  // kickoff weather for this week and next (outdoor games only; ESPN + Open-Meteo)
+  let WX = null;
+  try {
+    const full = await buildWeather([CW, CW + 1].filter(w => w <= 18), S, J);
+    WX = { pulled: pulledNow() };
+    for (const [w, W] of Object.entries(full)) { WX[w] = {}; for (const [t, r] of Object.entries(W)) if (r.h === t) { const o = { ...r }; delete o.h; delete o.v; WX[w][t] = o; } }
+  } catch (e) { console.error('Weather fetch failed:', e.message); }
   const proj = {};
   for (const w of [CW, CW + 1]) {
     if (w > 18) continue;
@@ -92,7 +110,7 @@ export async function buildPlayerData() {
   const rows = out.map(o => {
     const wk = []; for (let w = 1; w <= CW; w++) { const x = o.w[w]; wk.push(x ? x.join(',') : ''); }
     const t = o.t, pr = proj[o.id] || {}; const a = pr[CW] || ['', ''], b = pr[CW + 1] || ['', ''];
-    return [o.n, o.pos, o.tm, o.inj, a[0], a[1], b[0], b[1], TK.map(k => Math.round(t[k] || 0)).join(','), wk.join(';')].join('|');
+    return [o.n, o.pos, o.tm, o.inj, a[0], a[1], b[0], b[1], TK.map(k => Math.round(t[k] || 0)).join(','), wk.join(';'), o.id].join('|');
   });
   const teams = {};
   for (const [k, v] of Object.entries(dvp)) {
@@ -103,7 +121,7 @@ export async function buildPlayerData() {
   const meta = { pulled: pulledNow(), completeThrough: CW - 1, currentWeek: CW, partialTeams: [...partial].sort() };
   console.log(`Players: ${rows.length}, week ${CW}, defenses with starters out: ${Object.keys(dinj).length}`);
   return '// Source: Sleeper public API (stats + projections + rosters + defensive injuries).\n' +
-    'window.FF_META = ' + JSON.stringify(meta) + ';\nwindow.FF_DVP = "' + D + '";\nwindow.FF_DEFINJ = ' + JSON.stringify(dinj) + ';\nwindow.FF_RAW = `' + rows.join('\n') + '`;\nwindow.FF_ROUTES = ' + JSON.stringify(ROUTES) + ';\nwindow.FF_TEAMRATE = ' + JSON.stringify(TEAMRATE) + ';\n';
+    'window.FF_META = ' + JSON.stringify(meta) + ';\nwindow.FF_DVP = "' + D + '";\nwindow.FF_DEFINJ = ' + JSON.stringify(dinj) + ';\nwindow.FF_RAW = `' + rows.join('\n') + '`;\nwindow.FF_ROUTES = ' + JSON.stringify(ROUTES) + ';\nwindow.FF_TEAMRATE = ' + JSON.stringify(TEAMRATE) + ';\n' + (SCHED ? 'window.FF_SCHED = ' + JSON.stringify(SCHED) + ';\n' : '') + (WX ? 'window.FF_WX = ' + JSON.stringify(WX) + ';\n' : '');
 }
 
 // ---------------- betting (DraftKings via ESPN) ----------------
@@ -187,6 +205,42 @@ export async function buildBetData() {
     ';\nwindow.FF_LINES = ' + JSON.stringify(lines) + ';\nwindow.FF_TEAMPTS = ' + JSON.stringify(tr) +
     ';\nwindow.FF_FUTURES = ' + JSON.stringify(fut) + ';\nwindow.FF_PROPGAMES = ' + JSON.stringify(pg) +
     ';\nwindow.FF_PROPS = `' + props.join('\n') + '`;\n';
+}
+
+async function buildWeather(weeks, season, getJSON) {
+  const ab = x => (x === 'WSH' ? 'WAS' : x);
+  const ROOFED = /sofi stadium/i; // covered stadium listed as outdoor
+  const geo = {}, out = {};
+  for (const w of weeks) {
+    const sb = await getJSON(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${w}&dates=${season}`);
+    const W = out[w] = {};
+    for (const e of sb.events || []) {
+      const c = e.competitions[0]; const h = c.competitors.find(x => x.homeAway === 'home'), a = c.competitors.find(x => x.homeAway === 'away');
+      const H = ab(h.team.abbreviation), A = ab(a.team.abbreviation), v = c.venue || {};
+      const indoor = v.indoor || ROOFED.test(v.fullName || '');
+      let rec = { k: e.date, v: v.fullName || '', h: H };
+      if (indoor) rec.i = 1;
+      else {
+        const ew = e.weather || {}; rec.c = ew.displayValue || ''; if (ew.temperature != null) rec.t = ew.temperature;
+        try {
+          const city = (v.address && v.address.city) || ''; const st = (v.address && v.address.state) || '';
+          const key = city + '|' + st;
+          if (city && !geo[key]) { const SN = { AZ: 'Arizona', CA: 'California', CO: 'Colorado', FL: 'Florida', GA: 'Georgia', IL: 'Illinois', IN: 'Indiana', LA: 'Louisiana', MA: 'Massachusetts', MD: 'Maryland', MI: 'Michigan', MN: 'Minnesota', MO: 'Missouri', NC: 'North Carolina', NJ: 'New Jersey', NV: 'Nevada', NY: 'New York', OH: 'Ohio', PA: 'Pennsylvania', TN: 'Tennessee', TX: 'Texas', WA: 'Washington', WI: 'Wisconsin', DC: 'District of Columbia' }; const full = SN[st] || st; const g = await getJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=10${full ? '&countryCode=US' : ''}`); const res = g.results || []; const r = (full ? res.find(x => (x.admin1 || '') === full) : null) || res[0]; if (r) geo[key] = [r.latitude, r.longitude]; }
+          const ll = geo[key]; const kick = new Date(e.date); const days = (kick - Date.now()) / 864e5;
+          if (ll && days > -0.2 && days < 15) {
+            const f = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${ll[0]}&longitude=${ll[1]}&hourly=temperature_2m,precipitation,snowfall,wind_speed_10m,wind_gusts_10m,precipitation_probability&wind_speed_unit=mph&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=UTC&forecast_days=16`);
+            const hrs = [0, 1, 2].map(o => { const t = new Date(kick.getTime() + o * 36e5); t.setUTCMinutes(0, 0, 0); return f.hourly.time.indexOf(t.toISOString().slice(0, 13) + ':00'); }).filter(i => i >= 0);
+            if (hrs.length) {
+              const avg = k => hrs.reduce((s, i) => s + (f.hourly[k][i] || 0), 0) / hrs.length, mx = k => Math.max(...hrs.map(i => f.hourly[k][i] || 0));
+              Object.assign(rec, { t: Math.round(avg('temperature_2m')), w: Math.round(avg('wind_speed_10m')), g: Math.round(mx('wind_gusts_10m')), p: +avg('precipitation').toFixed(2), pp: Math.round(mx('precipitation_probability')), s: +avg('snowfall').toFixed(2) });
+            }
+          }
+        } catch (err) { /* keep ESPN-only info */ }
+      }
+      W[H] = rec; W[A] = rec;
+    }
+  }
+  return out;
 }
 
 // ---------------- run ----------------
