@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Site tracker</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
 :root{--bg:#0b1016;--panel:#121a23;--panel2:#16202b;--line:#223041;--line2:#2c3d52;--ink:#e8eef5;--ink2:#8aa0b8;--ink3:#5d7189;--accent:#4f9cf0;--good:#2f9e86;--bad:#d9604f;--warn:#e8b649}
 *{box-sizing:border-box}
@@ -106,7 +107,7 @@ td{padding:6px 8px;border-bottom:1px solid #1a2531;vertical-align:top}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TABN={overview:'Overview',players:'Player Stats',opportunity:'Opportunity',trends:'Trends',startsit:'Start/Sit',trade:'Trade Grader',insights:'Insights',boombust:'Boom/Bust',matchups:'Matchups',betting:'Betting'};
+const TABN={overview:'Overview',players:'Player Stats',opportunity:'Opportunity',trends:'Trends',startsit:'Start/Sit',trade:'Trade Grader',waivers:'Waivers',compare:'Compare',draft:'Draft Prep',insights:'Insights',boombust:'Boom/Bust',matchups:'Matchups',betting:'Betting'};
 const nm=t=>TABN[t]||t;
 let KEY=null,DAYS=7;
 try{KEY=localStorage.getItem('ffcc_tracker_key')||sessionStorage.getItem('ffcc_tracker_key')}catch(e){}

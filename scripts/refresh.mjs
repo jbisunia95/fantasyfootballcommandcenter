@@ -107,6 +107,24 @@ export async function buildPlayerData() {
     if (!s2 || !OUTS.includes(s2)) continue;
     (dinj[p.team] = dinj[p.team] || []).push([((p.first_name || '') + ' ' + (p.last_name || '')).trim(), p.depth_chart_position, s2]);
   }
+  // RB depth charts (handcuffs) and ages (draft prep)
+  const depm = {};
+  for (const p of Object.values(all)) if (p.team && p.active && p.position === 'RB' && p.depth_chart_position === 'RB' && p.depth_chart_order) (depm[p.team] = depm[p.team] || []).push([p.depth_chart_order, clean((p.first_name || '') + ' ' + (p.last_name || '')).replace(/[:,]/g, '')]);
+  const DEPTH = Object.entries(depm).sort().map(([t, l]) => t + ':' + l.sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1]).join(';')).join(' ');
+  const ageBy = {};
+  for (const o of out) { const p = all[o.id]; if (p && p.age && Object.keys(o.w).length >= 3) (ageBy[p.age] = ageBy[p.age] || []).push(o.n.replace(/[:,]/g, '')); }
+  const AGES = Object.entries(ageBy).sort((a, b) => a[0] - b[0]).map(([a, l]) => a + ':' + l.join(',')).join(';');
+  // final scores this season (auto-settles tracked bets)
+  let FINALS = '';
+  try {
+    const ab = x => (x === 'WSH' ? 'WAS' : x);
+    const fw = await pool(weeks, 4, async w => {
+      const sb = await J(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${w}&dates=${S}`);
+      const g = (sb.events || []).filter(e => e.competitions[0].status.type.completed).map(e => { const c = e.competitions[0]; const h = c.competitors.find(x => x.homeAway === 'home'), a = c.competitors.find(x => x.homeAway === 'away'); return ab(a.team.abbreviation) + '@' + ab(h.team.abbreviation) + '=' + a.score + '-' + h.score; });
+      return g.length ? w + ':' + g.join(',') : '';
+    });
+    FINALS = fw.filter(Boolean).join(' ');
+  } catch (e) { console.error('Final scores fetch failed:', e.message); }
   const rows = out.map(o => {
     const wk = []; for (let w = 1; w <= CW; w++) { const x = o.w[w]; wk.push(x ? x.join(',') : ''); }
     const t = o.t, pr = proj[o.id] || {}; const a = pr[CW] || ['', ''], b = pr[CW + 1] || ['', ''];
@@ -121,7 +139,7 @@ export async function buildPlayerData() {
   const meta = { pulled: pulledNow(), completeThrough: CW - 1, currentWeek: CW, partialTeams: [...partial].sort() };
   console.log(`Players: ${rows.length}, week ${CW}, defenses with starters out: ${Object.keys(dinj).length}`);
   return '// Source: Sleeper public API (stats + projections + rosters + defensive injuries).\n' +
-    'window.FF_META = ' + JSON.stringify(meta) + ';\nwindow.FF_DVP = "' + D + '";\nwindow.FF_DEFINJ = ' + JSON.stringify(dinj) + ';\nwindow.FF_RAW = `' + rows.join('\n') + '`;\nwindow.FF_ROUTES = ' + JSON.stringify(ROUTES) + ';\nwindow.FF_TEAMRATE = ' + JSON.stringify(TEAMRATE) + ';\n' + (SCHED ? 'window.FF_SCHED = ' + JSON.stringify(SCHED) + ';\n' : '') + (WX ? 'window.FF_WX = ' + JSON.stringify(WX) + ';\n' : '');
+    'window.FF_META = ' + JSON.stringify(meta) + ';\nwindow.FF_DVP = "' + D + '";\nwindow.FF_DEFINJ = ' + JSON.stringify(dinj) + ';\nwindow.FF_RAW = `' + rows.join('\n') + '`;\nwindow.FF_ROUTES = ' + JSON.stringify(ROUTES) + ';\nwindow.FF_TEAMRATE = ' + JSON.stringify(TEAMRATE) + ';\n' + (SCHED ? 'window.FF_SCHED = ' + JSON.stringify(SCHED) + ';\n' : '') + (WX ? 'window.FF_WX = ' + JSON.stringify(WX) + ';\n' : '') + 'window.FF_DEPTH = ' + JSON.stringify(DEPTH) + ';\nwindow.FF_AGES = ' + JSON.stringify(AGES) + ';\n' + (FINALS ? 'window.FF_FINALS = ' + JSON.stringify(FINALS) + ';\n' : '');
 }
 
 // ---------------- betting (DraftKings via ESPN) ----------------

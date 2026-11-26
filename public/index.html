@@ -30,8 +30,8 @@ h1 span{color:var(--accent)}
 .seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px}
 .seg button{background:none;border:0;padding:6px 12px;border-radius:6px;cursor:pointer;color:var(--ink2);font-weight:600;font-size:13px}
 .seg button.on{background:var(--accent-dim);color:#fff}
-nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
-nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;cursor:pointer;color:var(--ink2);font-weight:600;white-space:nowrap}
+nav.tabs{display:flex;flex-wrap:wrap;gap:0 2px;border-bottom:1px solid var(--line);margin-bottom:18px}
+nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 11px;cursor:pointer;color:var(--ink2);font-weight:600;white-space:nowrap}
 nav.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
 .view{display:none}.view.on{display:block}
 .grid{display:grid;gap:14px}.grid>*{min-width:0}
@@ -164,6 +164,25 @@ input:focus,select:focus{border-color:var(--accent)}
 .tf .sides{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:13px}
 .tf .sides b{font-weight:600}
 .tf .meta{grid-column:1/-1;font-size:12px;color:var(--ink2)}
+
+.cmp td,.cmp th{text-align:center}
+.cmp td.l,.cmp th.l{text-align:left;color:var(--ink2);font-size:12px;white-space:nowrap}
+.cmp td.best{color:var(--good);font-weight:800}
+.cmp .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+.cmptip{position:absolute;pointer-events:none;background:#0d141c;border:1px solid var(--line2);border-radius:8px;padding:7px 10px;font-size:12px;white-space:nowrap;display:none;z-index:3}
+
+.kpis4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kpis4 .kpi{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpis4 .k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2)} .kpis4 .v{font-size:22px;font-weight:800}
+.btst{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}
+.btst.open{background:#1d2a38;color:var(--ink2)} .btst.won{background:rgba(47,158,134,.18);color:var(--good)} .btst.lost{background:rgba(217,96,79,.18);color:var(--bad)} .btst.push{background:#2a3542;color:var(--ink)}
+.trk{font-size:11.5px;padding:2px 8px}
+
+.tier{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;background:#1d2a38;color:var(--ink2)}
+.flag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;margin-left:4px}
+.flag.s{background:rgba(47,158,134,.18);color:var(--good)} .flag.b{background:rgba(217,96,79,.18);color:var(--bad)}
+.hcr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}.hcr:last-child{border-bottom:0}.hcr .st{font-size:12.5px;text-align:right;white-space:nowrap}
+@media (max-width:700px){.kpis4{grid-template-columns:repeat(2,minmax(0,1fr))} #bt-form{grid-template-columns:1fr 1fr!important} #bt-form label:first-child{grid-column:1/-1}}
 @media (max-width:700px){.tf{grid-template-columns:1fr}.tf .sides{grid-template-columns:1fr}}
 @media (max-width:700px){
   header.top .controls{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center;width:100%} header.top .controls select{max-width:none!important;width:100%} header.top .controls .seg{justify-self:start}
@@ -213,12 +232,13 @@ input:focus,select:focus{border-color:var(--accent)}
       </div>
     </div>
   </header>
-  <div class="mnav"><label for="tabsel">Menu</label><select id="tabsel"><option value="overview">Overview</option><option value="players">Player Stats</option><option value="opportunity">Opportunity</option><option value="trends">Trends</option><option value="startsit">Start / Sit</option><option value="trade">Trade Grader</option><option value="waivers">Waivers</option><option value="insights">Insights</option><option value="boombust">Boom/Bust</option><option value="matchups">Matchups</option><option value="betting">Betting</option></select></div>
+  <div class="mnav"><label for="tabsel">Menu</label><select id="tabsel"><option value="overview">Overview</option><option value="players">Player Stats</option><option value="opportunity">Opportunity</option><option value="trends">Trends</option><option value="compare">Compare</option><option value="startsit">Start / Sit</option><option value="trade">Trade Grader</option><option value="waivers">Waivers</option><option value="insights">Insights</option><option value="boombust">Boom/Bust</option><option value="matchups">Matchups</option><option value="betting">Betting</option><option value="draft">Draft Prep</option></select></div>
   <nav class="tabs" id="tabs">
     <button data-t="overview" class="on">Overview</button>
     <button data-t="players">Player Stats</button>
     <button data-t="opportunity">Opportunity</button>
     <button data-t="trends">Trends</button>
+    <button data-t="compare">Compare</button>
     <button data-t="startsit">Start / Sit</button>
     <button data-t="trade">Trade Grader</button>
     <button data-t="waivers">Waivers</button>
@@ -226,6 +246,7 @@ input:focus,select:focus{border-color:var(--accent)}
     <button data-t="boombust">Boom/Bust</button>
     <button data-t="matchups">Matchups</button>
     <button data-t="betting">Betting</button>
+    <button data-t="draft">Draft Prep</button>
   </nav>
 
   <!-- OVERVIEW -->
@@ -283,6 +304,20 @@ input:focus,select:focus{border-color:var(--accent)}
       <div class="card"><h3>Usage climbing <small>opportunities: last 3 vs season</small></h3><div class="list" id="t-uup"></div></div>
       <div class="card"><h3>Most consistent <small>lowest week-to-week swing, among top scorers</small></h3><div class="list" id="t-cons"></div></div>
     </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="view" id="v-compare">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <h3 style="margin:0">Compare players <small>up to 4, side by side</small></h3>
+        <button class="btn ghost sm" id="cmp-clear">Clear</button>
+      </div>
+      <div class="ac"><input type="text" id="cmp-add" placeholder="Add a player to compare…" style="width:100%" autocomplete="off"><div class="acl"></div></div>
+      <div class="chips" id="cmp-chips" style="margin-top:10px"></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Fantasy points by week <small id="cmp-sc"></small></h3><div class="chart" id="cmp-chart" style="position:relative"></div></div>
+    <div class="card" style="margin-top:14px"><h3>Side by side <small>best in each row highlighted</small></h3><div class="scroll"><table id="cmp-table" class="cmp" data-keep="0,1,2,3,4"></table></div></div>
   </section>
 
   <!-- START/SIT -->
@@ -401,6 +436,10 @@ input:focus,select:focus{border-color:var(--accent)}
       <div class="card"><h3 id="wv-budget-h">Waiver budget</h3><div id="wv-budget"></div></div>
       <div class="card"><h3>Drop candidates <small>lowest rest-of-season value on your bench</small></h3><div class="list" id="wv-drop"></div></div>
     </div>
+    <div class="grid g2" style="margin-bottom:14px">
+      <div class="card"><h3>Your handcuffs <small>the backup behind each of your RBs</small></h3><div id="hc-mine"></div></div>
+      <div class="card"><h3>Handcuffs worth grabbing <small>backups to top RBs who are free right now</small></h3><div id="hc-free"></div></div>
+    </div>
     <div class="card"><h3>Best available <small id="wv-sub"></small></h3>
       <div class="scroll"><table id="wv-table" data-keep="0,1,2"></table></div>
       <div class="note muted" style="margin-top:8px;font-size:12px"><b>Fit</b> = how much he'd add to your best starting lineup each week for the rest of the season (or "Depth" if he'd sit). <b>Playoffs</b> = his schedule grade for your fantasy playoff weeks. <b>Bid</b> = suggested share of your remaining FAAB, based on fit, rest-of-season value and how many leagues are adding him right now. Ranked by a blend of all of these.</div>
@@ -471,6 +510,25 @@ input:focus,select:focus{border-color:var(--accent)}
     <div class="card" style="margin-bottom:14px;border-color:#5a4a1f;background:#1b1810">
       <div class="note" id="bet-banner"></div>
     </div>
+    <div class="card" style="margin-bottom:14px" id="bt-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h3 style="margin:0">📒 My bet tracker <small>saved in this browser</small></h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="bt-new">+ Add a bet</button><button class="btn ghost sm" id="bt-csv">Download CSV</button></div>
+      </div>
+      <form id="bt-form" hidden style="margin-top:12px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;align-items:end">
+        <label style="font-size:12px" class="muted">Bet<input type="text" id="bt-desc" placeholder="e.g. Bears +3.5" style="width:100%"></label>
+        <label style="font-size:12px" class="muted">Type<select id="bt-type" style="width:100%"><option>Moneyline</option><option>Spread</option><option>Total</option><option>Team total</option><option>Player prop</option><option>Parlay</option><option>Future</option><option>Other</option></select></label>
+        <label style="font-size:12px" class="muted">Odds (American)<input type="number" id="bt-odds" placeholder="+250" style="width:100%"></label>
+        <label style="font-size:12px" class="muted">Stake ($)<input type="number" id="bt-stake" placeholder="10" min="0" step="0.5" style="width:100%"></label>
+        <div style="display:flex;gap:6px"><button class="btn sm" type="submit">Save</button><button class="btn ghost sm" type="button" id="bt-cancel">Cancel</button></div>
+        <div id="bt-legs" class="muted" style="grid-column:1/-1;font-size:12px"></div>
+      </form>
+      <div class="kpis4" id="bt-kpis" style="margin-top:12px"></div>
+      <div class="grid g2" style="margin-top:10px" id="bt-split"></div>
+      <div id="bt-chart" style="margin-top:10px"></div>
+      <div class="scroll" style="margin-top:10px;max-height:420px"><table id="bt-table" data-keep="0,2,4,5"></table></div>
+      <div class="note muted" style="margin-top:8px;font-size:12px">Moneylines, spreads, game totals, team totals and receptions props from this site settle automatically once final scores are in. Everything else (yardage props, futures, bets you typed in) you mark Won/Lost/Push yourself. Profit assumes the odds you entered.</div>
+    </div>
     <div class="filters">
       <span class="pill">Odds range</span>
       <div class="seg" id="bet-range"><button data-v="all" class="on">All +250 &amp; up</button><button data-v="1">+250 to +500</button><button data-v="2">+500 to +750</button><button data-v="3">+750 to +1000</button><button data-v="4">+1000 &amp; up</button></div>
@@ -498,6 +556,23 @@ input:focus,select:focus{border-color:var(--accent)}
     <div class="card" style="margin-bottom:14px"><h3>Underdog moneylines <small id="bet-ml-sub"></small></h3><div class="scroll"><table id="bet-ml" data-keep="0,2,7"></table></div></div>
     <div class="card" style="margin-bottom:14px"><h3>Anytime TD — model fair odds <small>DraftKings TD prices aren't in the odds feed; compare these to the DK app</small></h3><div class="scroll"><table id="bet-td" data-keep="0,4,6" data-sheet="1"></table></div></div>
     <div class="card"><h3>Season futures <small>DraftKings prices · model estimate for the yardage-leader markets</small></h3><div id="bet-fut"></div></div>
+  </section>
+
+  <!-- DRAFT PREP -->
+  <section class="view" id="v-draft">
+    <div class="card" style="margin-bottom:14px;border-color:#2e4a6b;background:#111b27"><div class="note">Early rankings for the <b>2027 draft</b>, built from this season's usage, efficiency and age. They sharpen as the season finishes, and are most useful after Week 18. Ages are as of now.</div></div>
+    <div class="filters">
+      <div class="seg" id="dr-fmt"><button data-v="redraft" class="on">Redraft</button><button data-v="dynasty">Dynasty / keeper</button></div>
+      <div class="seg" id="dr-pos"><button data-v="ALL" class="on">All</button><button data-v="QB">QB</button><button data-v="RB">RB</button><button data-v="WR">WR</button><button data-v="TE">TE</button></div>
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="dr-sf"> Superflex</label>
+    </div>
+    <div class="grid g2" style="margin-bottom:14px">
+      <div class="card"><h3>Sleepers <small>usage and efficiency point to a bigger 2027</small></h3><div class="list" id="dr-sleep"></div></div>
+      <div class="card"><h3>Bust risks <small>this year's points may not repeat</small></h3><div class="list" id="dr-bust"></div></div>
+    </div>
+    <div class="card"><h3 id="dr-title">2027 rankings</h3><div class="scroll" style="max-height:720px"><table id="dr-table" data-keep="0,1,6"></table></div>
+      <div class="note muted" style="margin-top:8px;font-size:12px"><b>2027 pts/g</b> starts from this season's points per game, pulls touchdowns back toward what each player's usage normally produces, adds a little credit for strong usage signals (targets per route, opportunity share, red-zone looks, a rising workload), then applies an age curve for the position. <b>Value</b> = points above a replacement-level starter. <b>Dynasty</b> also rewards years of prime left (roughly RB to 27, WR to 29, TE to 30, QB to 34). Tiers break where value drops off sharply.</div>
+    </div>
   </section>
 
   <div class="foot" id="foot"></div>
@@ -1052,6 +1127,7 @@ function tdRows(){
   return out.sort((a,b)=>b.prob-a.prob);
 }
 function renderBetting(){
+  renderTracker();
   if(!LINES.length&&!FUT.length){$('#bet-banner').innerHTML='No betting data loaded yet.';return}
   $('#bet-banner').innerHTML=`<b>For entertainment — 21+ only.</b> DraftKings odds pulled ${esc(BM.pulled||'')} (${esc(BM.source||'')}). Lines move constantly: always confirm the price in the DraftKings app before betting. Model numbers are rough estimates built from this season's stats, not guarantees — sportsbooks build a margin into every price and most longshot bets lose. Longshots are usually priced worse than favorites (the "favorite–longshot bias"), so the model only flags a bet when it clearly disagrees with DraftKings. Bet only what you can afford to lose. Gambling problem? Call or text <b>1-800-GAMBLER</b>.`;
   // moneylines
@@ -1059,7 +1135,7 @@ function renderBetting(){
     [[g.a,g.h,L[5],g.pA,g.nvA,'@',g.sA,g.margin],[g.h,g.a,L[6],g.pH,g.nvH,'vs',g.sH,-g.margin]].forEach(([t,o,odds,pm,nv,at,sp,mm])=>{if(+odds>0)ml.push({t,o,odds,pm,nv,at,sp,mm,edge:pm-nv,kick,line:L[7]})})});
   const mlF=ml.filter(x=>inRange(x.odds)).sort((a,b)=>b.edge-a.edge);
   $('#bet-ml-sub').textContent=`Week ${BM.week||CW} · DraftKings · model = 80% DK price + 20% season point differential & home field`;
-  $('#bet-ml').innerHTML=`<thead><tr><th class="l">Bet</th><th class="l">Kickoff</th><th>DK odds</th><th>DK chance</th><th>Stats-only</th><th>Stats line</th><th>Model</th><th>Edge</th><th>EV / $10</th><th class="l"></th></tr></thead><tbody>${mlF.map(x=>`<tr style="cursor:default"><td class="l"><b>${x.t}</b> ML <span class="muted">${x.at} ${x.o} · ${esc(x.line)}</span></td><td class="l muted">${x.kick.toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})}</td><td><b>${fmtAm(x.odds)}</b></td><td>${(x.nv*100).toFixed(1)}%</td><td class="muted">${(x.sp*100).toFixed(1)}%</td><td class="muted">${x.t} ${x.mm>=0?'-':'+'}${Math.abs(x.mm).toFixed(1)}</td><td>${(x.pm*100).toFixed(1)}%</td><td class="${x.edge>0?'up':'down'}">${x.edge>0?'+':''}${(x.edge*100).toFixed(1)}</td><td class="${evPer10(x.pm,x.odds)>0?'up':'down'}">${evPer10(x.pm,x.odds)>=0?'+':'-'}$${Math.abs(evPer10(x.pm,x.odds)).toFixed(2)}</td><td class="l">${x.edge>=.035?confTag(x.edge):''}</td></tr>`).join('')||'<tr><td class="l muted" colspan="10">No underdog moneylines in this odds range this week.</td></tr>'}</tbody>`;
+  $('#bet-ml').innerHTML=`<thead><tr><th class="l">Bet</th><th class="l">Kickoff</th><th>DK odds</th><th>DK chance</th><th>Stats-only</th><th>Stats line</th><th>Model</th><th>Edge</th><th>EV / $10</th><th class="l"></th></tr></thead><tbody>${mlF.map(x=>`<tr style="cursor:default"><td class="l"><b>${x.t}</b> ML <span class="muted">${x.at} ${x.o} · ${esc(x.line)}</span></td><td class="l muted">${x.kick.toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})}</td><td><b>${fmtAm(x.odds)}</b></td><td>${(x.nv*100).toFixed(1)}%</td><td class="muted">${(x.sp*100).toFixed(1)}%</td><td class="muted">${x.t} ${x.mm>=0?'-':'+'}${Math.abs(x.mm).toFixed(1)}</td><td>${(x.pm*100).toFixed(1)}%</td><td class="${x.edge>0?'up':'down'}">${x.edge>0?'+':''}${(x.edge*100).toFixed(1)}</td><td class="${evPer10(x.pm,x.odds)>0?'up':'down'}">${evPer10(x.pm,x.odds)>=0?'+':'-'}$${Math.abs(evPer10(x.pm,x.odds)).toFixed(2)}</td><td class="l">${x.edge>=.035?confTag(x.edge):''} <button class="btn ghost sm trk" data-ml="${esc(JSON.stringify({t:x.t,o:x.o,at:x.at,odds:+x.odds}))}">📒</button></td></tr>`).join('')||'<tr><td class="l muted" colspan="10">No underdog moneylines in this odds range this week.</td></tr>'}</tbody>`;
   // TD
   const td=tdRows().filter(x=>{const f=+x.fair;return f>0&&inRange(f)}).slice(0,60);
   $('#bet-td').innerHTML=`<thead><tr><th class="l">Player</th><th class="l">Game</th><th>Team implied pts</th><th>Season TDs</th><th>Model TD chance</th><th>Fair odds</th><th>Value if DK ≥</th></tr></thead><tbody>${td.map(x=>`<tr data-pid="${x.p.id}"><td class="l">${nameHTML(x.p)}</td><td class="l muted">vs ${x.opp}</td><td>${f1(x.imp)}</td><td>${x.td} in ${x.p.gp}g</td><td>${(x.prob*100).toFixed(1)}%</td><td>${x.fair}</td><td><b>${x.target}</b></td></tr>`).join('')||'<tr><td class="l muted" colspan="7">No players in this range.</td></tr>'}</tbody>`;
@@ -1071,14 +1147,83 @@ function renderBetting(){
     <table data-keep="0,1,-1"><thead><tr><th class="l">Pick</th><th>DK odds</th><th>DK chance (no-vig)</th>${hasModel?'<th>Season so far</th><th>Proj. final</th><th>Model</th><th>Edge</th>':''}</tr></thead><tbody>${rows.map(r=>`<tr style="cursor:default"><td class="l"><b>${esc(r.name)}</b> <span class="tm">${r.pos?r.pos+' · ':''}${r.team||''}</span></td><td><b>${fmtAm(r.odds)}</b></td><td>${(r.nv*100).toFixed(1)}%</td>${hasModel?(r.model!=null?`<td>${r.cur.toLocaleString()}</td><td>${Math.round(r.proj).toLocaleString()}</td><td>${(r.model*100).toFixed(1)}%</td><td class="${r.model>r.nv?'up':'down'}">${r.model>r.nv?'+':''}${((r.model-r.nv)*100).toFixed(1)}</td>`:'<td colspan="4" class="muted">not in model</td>'):''}</tr>`).join('')}</tbody></table></details>`}).join('')||'<div class="muted">No futures in this odds range.</div>';
   // top picks
   const picks=[];
-  ml.forEach(x=>{if(inRange(x.odds)&&x.edge>=.035)picks.push({title:`${x.t} moneyline ${x.at} ${x.o}`,type:'Game · Week '+(BM.week||CW),odds:x.odds,nv:x.nv,pm:x.pm,edge:x.edge,why:`DK ${esc(x.line)}. ${x.t} has a ${sgn(teamNet(x.t))} point differential per game vs ${x.o}'s ${sgn(teamNet(x.o))}; by season stats alone ${x.t} would be ${x.mm>=0?'favored by':'getting'} ${Math.abs(x.mm).toFixed(1)}, well off DK's line. Blending 80% market / 20% stats gives ${(x.pm*100).toFixed(1)}% vs DK's ${(x.nv*100).toFixed(1)}%. Check QB/injury news before betting — that's usually why the market disagrees.`})});
+  ml.forEach(x=>{if(inRange(x.odds)&&x.edge>=.035)picks.push({trk:{desc:`${x.t} ML ${x.at} ${x.o}`,odds:+x.odds,type:'Moneyline',legs:[{desc:`${x.t} ML`,odds:+x.odds,s:{t:'ml',w:BM.week||CW,a:x.at==='@'?x.t:x.o,h:x.at==='@'?x.o:x.t,side:x.at==='@'?'A':'H'}}]},title:`${x.t} moneyline ${x.at} ${x.o}`,type:'Game · Week '+(BM.week||CW),odds:x.odds,nv:x.nv,pm:x.pm,edge:x.edge,why:`DK ${esc(x.line)}. ${x.t} has a ${sgn(teamNet(x.t))} point differential per game vs ${x.o}'s ${sgn(teamNet(x.o))}; by season stats alone ${x.t} would be ${x.mm>=0?'favored by':'getting'} ${Math.abs(x.mm).toFixed(1)}, well off DK's line. Blending 80% market / 20% stats gives ${(x.pm*100).toFixed(1)}% vs DK's ${(x.nv*100).toFixed(1)}%. Check QB/injury news before betting — that's usually why the market disagrees.`})});
   fr.forEach(r=>{if(r.model!=null&&inRange(r.odds)&&r.model>=.02&&r.model>r.nv*1.25)picks.push({title:`${r.name} — ${r.mkt.replace('Most Regular Season ','Most ').replace(' Yards',' yds')}`,type:'Season future',odds:r.odds,nv:r.nv,pm:r.model,edge:r.model-r.nv,why:`${r.cur.toLocaleString()} yds so far, on pace for ~${Math.round(r.proj).toLocaleString()}. Simulating the remaining games gives ${(r.model*100).toFixed(1)}% to finish first vs DK's ${(r.nv*100).toFixed(1)}%.`})});
   picks.sort((a,b)=>b.edge/b.nv-a.edge/a.nv);
+  window.__picks=picks;
   $('#bet-top').innerHTML=picks.length?`<div class="grid g2">${picks.slice(0,8).map(k=>`<div class="card" style="background:var(--panel2)"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><div class="pill">${k.type}</div><div style="font-weight:700;font-size:15px;margin-top:2px">${esc(k.title)}</div></div><div class="score" style="font-size:26px">${fmtAm(k.odds)}</div></div>
     <div style="display:flex;gap:14px;margin:8px 0;font-size:12.5px"><span>DK chance <b>${(k.nv*100).toFixed(1)}%</b></span><span>Model <b>${(k.pm*100).toFixed(1)}%</b></span><span>EV/$10 <b class="${evPer10(k.pm,k.odds)>0?'up':'down'}">${evPer10(k.pm,k.odds)>=0?'+':'-'}$${Math.abs(evPer10(k.pm,k.odds)).toFixed(2)}</b></span>${confTag(k.edge)}</div>
-    <div class="note">${k.why}</div></div>`).join('')}</div>`:'<div class="muted">No bets in this odds range where the model sees value right now. That happens — passing is a valid choice.</div>';
+    <div class="note">${k.why}</div><div style="margin-top:8px"><button class="btn ghost sm trk" data-pick="${picks.indexOf(k)}">📒 Track</button></div></div>`).join('')}</div>`:'<div class="muted">No bets in this odds range where the model sees value right now. That happens — passing is a valid choice.</div>';
 }
+$('#bet-top').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const k=(window.__picks||[])[+b.dataset.pick];if(k)btOpen(k.trk||{desc:k.title,odds:+k.odds,type:/future/i.test(k.type)?'Future':'Other'})});
+$('#bet-ml').addEventListener('click',e=>{const b=e.target.closest('[data-ml]');if(!b)return;const x=JSON.parse(b.dataset.ml);btOpen({desc:`${x.t} ML ${x.at} ${x.o}`,odds:x.odds,type:'Moneyline',legs:[{desc:`${x.t} ML`,odds:x.odds,s:{t:'ml',w:BM.week||CW,a:x.at==='@'?x.t:x.o,h:x.at==='@'?x.o:x.t,side:x.at==='@'?'A':'H'}}]})});
 segBind('#bet-range',v=>{betRange=v;renderBetting();parlay=buildParlay();renderParlay()});
+
+// ---------- bet tracker ----------
+let BETS=store.get('bets',[]);let btDraft=null;
+const FIN={};(window.FF_FINALS||'').split(' ').forEach(s=>{const i=s.indexOf(':');if(i<0)return;const w=+s.slice(0,i);FIN[w]={};s.slice(i+1).split(',').forEach(g=>{const [m,sc]=g.split('=');if(!sc)return;const [as,hs]=sc.split('-').map(Number);FIN[w][m]=[as,hs]})});
+const amDec=o=>o>0?1+o/100:1+100/Math.abs(o);
+function legFromPool(l){
+  const w=BM.week||CW;let m;
+  if((m=l.id.match(/^G(\d+):ML([AH])$/))){const g=gameCtx(+m[1]);return g&&{t:'ml',w,a:g.a,h:g.h,side:m[2]}}
+  if((m=l.id.match(/^G(\d+):SP([AH])$/))){const g=gameCtx(+m[1]);return g&&{t:'sp',w,a:g.a,h:g.h,side:m[2],line:m[2]==='H'?g.spread:-g.spread}}
+  if((m=l.id.match(/^G(\d+):([OU])$/))){const g=gameCtx(+m[1]);return g&&{t:'tot',w,a:g.a,h:g.h,side:m[2]==='O'?'over':'under',line:g.ou}}
+  if((m=l.id.match(/^T:(\d+):([A-Z]+):(Over|Under):([\d.]+)$/))){const g=gameCtx(+m[1]);return g&&{t:'tt',w,a:g.a,h:g.h,team:m[2],side:m[3].toLowerCase(),line:+m[4]}}
+  if((m=l.id.match(/^P:\d+:(.+):RC:(Over|Under)$/))){const lm=l.label.match(/(Over|Under) ([\d.]+) receptions/);return lm&&{t:'rec',w,who:m[1],side:m[2].toLowerCase(),line:+lm[2]}}
+  if((m=l.id.match(/^A:\d+:(.+):RC:(\d+)$/)))return {t:'rec',w,who:m[1],side:'over',line:+m[2]-.5};
+  return null;
+}
+function settleLeg(s){
+  if(!s)return null;const F=FIN[s.w]||{};
+  if(s.t==='rec'){const p=PLAYERS.find(x=>x.name===s.who);if(!p)return null;const g=p.weeks[s.w-1];
+    const done=Object.keys(F).some(k=>k.split('@').includes(p.team));if(!done)return null;if(!g)return 'push';const d=(s.side==='over'?1:-1)*(g.rec-s.line);return d>0?'won':d<0?'lost':'push'}
+  const sc=F[s.a+'@'+s.h];if(!sc)return null;const [as,hs]=sc;let d;
+  if(s.t==='ml')d=s.side==='H'?hs-as:as-hs;
+  else if(s.t==='sp')d=(s.side==='H'?hs-as:as-hs)+s.line;
+  else if(s.t==='tot')d=(s.side==='over'?1:-1)*(as+hs-s.line);
+  else if(s.t==='tt'){const pts2=s.team===s.h?hs:as;d=(s.side==='over'?1:-1)*(pts2-s.line)}
+  return d>0?'won':d<0?'lost':'push';
+}
+function autoSettle(){let ch=false;
+  BETS.forEach(b=>{if(b.status!=='open'||b.manual)return;const rs=(b.legs||[]).map(l=>settleLeg(l.s));if(!rs.length)return;
+    if(rs.includes('lost')){b.status='lost';b.settledAt=Date.now();ch=true;return}
+    if(rs.every(r=>r==='won'||r==='push')){if(rs.every(r=>r==='push'))b.status='push';else{b.status='won';const dec=(b.legs||[]).reduce((a,l,i)=>a*(rs[i]==='push'?1:amDec(l.odds)),1);b.payDec=b.legs.length>1?dec:amDec(b.odds)}b.settledAt=Date.now();ch=true}});
+  if(ch)store.set('bets',BETS)}
+const btProfit=b=>b.status==='won'?b.stake*((b.payDec||amDec(b.odds))-1):b.status==='lost'?-b.stake:0;
+const oddsBucket=o=>o<250?'Under +250':o<500?'+250 to +500':o<750?'+500 to +750':o<1000?'+750 to +1000':'+1000 & up';
+function btOpen(d){btDraft=d||null;const f=$('#bt-form');f.hidden=false;f.style.display='grid';
+  $('#bt-desc').value=d?d.desc:'';$('#bt-odds').value=d?d.odds:'';$('#bt-type').value=d?d.type:'Moneyline';$('#bt-stake').value='';
+  $('#bt-legs').innerHTML=d&&d.legs&&d.legs.length>1?'Legs: '+d.legs.map(l=>esc(l.desc)+' ('+fmtAm(l.odds)+')').join(' · '):(d&&d.legs&&d.legs.some(l=>l.s)?'This bet will settle automatically.':'');
+  $('#bt-card').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#bt-stake').focus(),300)}
+function btClose(){$('#bt-form').hidden=true;$('#bt-form').style.display='none';btDraft=null}
+$('#bt-new').onclick=()=>btOpen(null);$('#bt-cancel').onclick=btClose;
+$('#bt-form').onsubmit=e=>{e.preventDefault();const odds=Math.round(+$('#bt-odds').value),stake=+$('#bt-stake').value;const desc=$('#bt-desc').value.trim();
+  if(!desc||!odds||Math.abs(odds)<100||!(stake>0)){$('#bt-legs').innerHTML='<span style="color:var(--bad)">Enter a description, American odds (like +250 or -110) and a stake.</span>';return}
+  const d=btDraft;BETS.unshift({id:Date.now().toString(36),at:Date.now(),wk:BM.week||CW,desc,type:$('#bt-type').value,odds,stake,status:'open',legs:d&&d.legs?d.legs:[{desc,odds,s:null}],manual:!(d&&d.legs&&d.legs.some(l=>l.s))});
+  store.set('bets',BETS);btClose();renderTracker()};
+$('#bt-table').addEventListener('change',e=>{const s=e.target.closest('select[data-bt]');if(!s)return;const b=BETS.find(x=>x.id===s.dataset.bt);if(!b)return;b.status=s.value;b.manual=true;b.settledAt=Date.now();if(s.value==='won')b.payDec=null;store.set('bets',BETS);renderTracker()});
+$('#bt-table').addEventListener('click',e=>{const d=e.target.closest('[data-btdel]');if(!d)return;if(d.dataset.arm!=='1'){d.dataset.arm='1';d.textContent='Sure?';setTimeout(()=>{d.dataset.arm='';d.textContent='×'},2500);return}BETS=BETS.filter(x=>x.id!==d.dataset.btdel);store.set('bets',BETS);renderTracker()});
+$('#bt-csv').onclick=()=>{const rows=[['Date','Week','Bet','Type','Odds','Stake','Status','Profit']].concat(BETS.map(b=>[new Date(b.at).toLocaleDateString(),b.wk,b.desc,b.type,b.odds,b.stake,b.status,btProfit(b).toFixed(2)]));
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='bets.csv';a.click()};
+function renderTracker(){
+  autoSettle();
+  const done=BETS.filter(b=>b.status!=='open');const won=done.filter(b=>b.status==='won').length,lost=done.filter(b=>b.status==='lost').length,push=done.filter(b=>b.status==='push').length;
+  const staked=done.reduce((a,b)=>a+b.stake,0),profit=done.reduce((a,b)=>a+btProfit(b),0);const openN=BETS.length-done.length,openStake=BETS.filter(b=>b.status==='open').reduce((a,b)=>a+b.stake,0);
+  const money=v=>(v<0?'-':'')+'$'+Math.abs(v).toFixed(2);
+  const k=(l,v,cls='')=>`<div class="kpi"><div class="k">${l}</div><div class="v ${cls}">${v}</div></div>`;
+  $('#bt-kpis').innerHTML=BETS.length?k('Record',`${won}-${lost}${push?'-'+push:''}`)+k('Win rate',won+lost?Math.round(won/(won+lost)*100)+'%':'—')+k('Profit',money(profit),profit>=0?'up':'down')+k('Return (ROI)',staked?((profit/staked*100>=0?'+':'')+(profit/staked*100).toFixed(1)+'%'):'—',profit>=0?'up':'down')+k('Open bets',`${openN}${openN?` · $${openStake.toFixed(0)}`:''}`):'<div class="muted" style="grid-column:1/-1;font-size:13px">No bets tracked yet. Use <b>+ Add a bet</b>, or the <b>📒 Track</b> buttons on the parlay builder and top picks.</div>';
+  const split=(keyf)=>{const g={};done.forEach(b=>{const kk=keyf(b);const o=g[kk]=g[kk]||{w:0,l:0,p:0,st:0,pr:0};o[b.status==='won'?'w':b.status==='lost'?'l':'p']++;o.st+=b.stake;o.pr+=btProfit(b)});
+    return Object.entries(g).sort((a,b)=>b[1].pr-a[1].pr).map(([kk,o])=>`<div class="row" style="cursor:default"><span class="nm">${esc(kk)}</span><span class="muted" style="font-size:12px">${o.w}-${o.l}${o.p?'-'+o.p:''} · ROI ${o.st?(o.pr/o.st*100).toFixed(0)+'%':'—'}</span><span class="num ${o.pr>=0?'up':'down'}">${money(o.pr)}</span></div>`).join('')||'<div class="muted" style="font-size:13px">Settle a few bets to see this.</div>'};
+  $('#bt-split').innerHTML=BETS.length?`<div><h3 style="font-size:12px">By bet type</h3><div class="list">${split(b=>b.type)}</div></div><div><h3 style="font-size:12px">By odds range</h3><div class="list">${split(b=>oddsBucket(b.odds))}</div></div>`:'';
+  // cumulative profit line
+  const seq=done.slice().sort((a,b)=>(a.settledAt||a.at)-(b.settledAt||b.at));
+  if(seq.length>=2){const W=Math.max(300,$('#bt-chart').clientWidth||800),H=150,L=44,R=10,T=10,B=20,iw=W-L-R,ih=H-T-B;let c=0;const pts2=[0,...seq.map(b=>c+=btProfit(b))];
+    const mx=Math.max(1,...pts2),mn=Math.min(0,...pts2);const y=v=>T+ih-(v-mn)/(mx-mn||1)*ih,x=i=>L+iw*i/(pts2.length-1);
+    $('#bt-chart').innerHTML=`<h3 style="font-size:12px">Profit over time</h3><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Cumulative profit"><line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="#2c3d52"/><text x="${L-6}" y="${y(mx)+4}" text-anchor="end" font-size="11" fill="#5d7189">${money(mx)}</text><text x="${L-6}" y="${y(mn)+4}" text-anchor="end" font-size="11" fill="#5d7189">${money(mn)}</text><path d="${pts2.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('')}" fill="none" stroke="${profit>=0?'#2f9e86':'#d9604f'}" stroke-width="2"/></svg>`}
+  else $('#bt-chart').innerHTML='';
+  $('#bt-table').innerHTML=BETS.length?`<thead><tr><th class="l">Bet</th><th class="l">Type</th><th>Odds</th><th>Stake</th><th>Result</th><th>Profit</th><th></th></tr></thead><tbody>${BETS.map(b=>`<tr style="cursor:default"><td class="l"><b>${esc(b.desc)}</b><div class="muted" style="font-size:11.5px">Wk ${b.wk} · ${new Date(b.at).toLocaleDateString([], {month:'short',day:'numeric'})}${b.legs&&b.legs.length>1?' · '+b.legs.map(l=>{const r=settleLeg(l.s);return (r==='won'?'✓ ':r==='lost'?'✗ ':'')+esc(l.desc)}).join(' · '):''}${!b.manual&&b.status==='open'?' · auto-settles':''}</div></td><td class="l">${esc(b.type)}</td><td>${fmtAm(b.odds)}</td><td>$${b.stake}</td><td><select data-bt="${b.id}" aria-label="Result">${['open','won','lost','push'].map(s=>`<option value="${s}" ${b.status===s?'selected':''}>${s==='open'?'Open':s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></td><td class="${btProfit(b)>0?'up':btProfit(b)<0?'down':''}">${b.status==='open'?'—':money(btProfit(b))}</td><td><button class="btn ghost sm" data-btdel="${b.id}" aria-label="Delete bet">×</button></td></tr>`).join('')}</tbody>`:'';
+}
+
 // ---------- parlay builder ----------
 const RANGES={'all':[250,3000],'1':[250,500],'2':[500,750],'3':[750,1000],'4':[1000,3000]}; // parlays cap at +3000 so '+1000 & up' stays realistic
 let parlay=null;const plLocks=new Set();
@@ -1172,10 +1317,12 @@ function renderParlay(){
   const pDK=legs.reduce((a,l)=>a*l.nv,1),pM=legs.reduce((a,l)=>a*l.pm,1);const ev=10*(pM*(dec-1)-(1-pM));
   $('#pl-out').innerHTML=`<div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
       <div><div class="pill">Combined odds (est.)</div><div class="grade" style="font-size:46px">${fmtAm(am)}</div></div>
+      <div><button class="btn sm" id="pl-track">📒 Track this parlay</button></div>
       <div class="note">$10 pays <b>$${(10*dec).toFixed(2)}</b> (profit $${(10*(dec-1)).toFixed(2)})<br>Chance all ${legs.length} hit — DK prices (no-vig): <b>${(pDK*100).toFixed(2)}%</b> · model: <b>${(pM*100).toFixed(2)}%</b><br>Model EV per $10: <b class="${ev>=0?'up':'down'}">${ev>=0?'+':'-'}$${Math.abs(ev).toFixed(2)}</b></div></div>
     <table data-keep="0,1,4"><thead><tr><th class="l">🔒</th><th class="l">Leg</th><th class="l">Type</th><th class="l">Details</th><th>DK odds</th><th>DK chance</th><th>Model</th></tr></thead><tbody>${legs.map(l=>`<tr style="cursor:default"><td class="l"><input type="checkbox" data-lock="${esc(l.id)}" ${plLocks.has(l.id)?'checked':''} aria-label="Lock leg"></td><td class="l"><b>${esc(l.label)}</b></td><td class="l"><span class="badge" style="margin:0">${l.cat||''}</span></td><td class="l muted">${esc(l.sub)}${l.kick?' · '+new Date(l.kick).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'}):''}</td><td><b>${l.est?'≈':''}${fmtAm(l.odds)}</b>${l.est?'<span class="inj Q" title="Estimated price">est</span>':''}</td><td>${(l.nv*100).toFixed(1)}%</td><td>${(l.pm*100).toFixed(1)}%</td></tr>`).join('')}</tbody></table>${(()=>{const notes=[];if(legs.some(l=>l.est))notes.push('<b>est</b> = DraftKings line is real, but the price isn\'t in the odds feed: O/U props are shown at the standard −110 and alt lines are estimated from the DK line. Check the actual prices in the DK app.');const gc={};legs.forEach(l=>{if(l.game!=null)gc[l.game]=(gc[l.game]||0)+1});if(Object.values(gc).some(c=>c>1))notes.push('Some legs share a game — DraftKings treats that as a Same Game Parlay and reprices it (usually lower than these multiplied odds).');return notes.map(n=>`<div class="note" style="margin-top:6px;font-size:12px">${n}</div>`).join('')})()}
     <div class="note muted" style="margin-top:8px;font-size:11.5px">Combined odds multiply each leg's DraftKings price; the DK app's actual parlay price can differ slightly, and DK may block some combinations (e.g. correlated futures). The more legs, the more the sportsbook's margin stacks up — parlays are long shots by design.</div>`;
 }
+$('#pl-out').addEventListener('click',e=>{if(!e.target.closest('#pl-track')||!parlay||!parlay.legs)return;const legs=parlay.legs.map(l=>({desc:l.label,odds:l.odds,s:legFromPool(l)}));btOpen({desc:`${legs.length}-leg parlay`,odds:decToAm(comboDec(parlay.legs)),type:'Parlay',legs})});
 $('#pl-out').addEventListener('change',e=>{const c=e.target.closest('[data-lock]');if(c){c.checked?plLocks.add(c.dataset.lock):plLocks.delete(c.dataset.lock)}});
 $('#pl-refresh').onclick=()=>{parlay=buildParlay();renderParlay()};
 ['#pl-n','#pl-smart','#pl-types'].forEach(s=>$(s).addEventListener('change',()=>{parlay=buildParlay();renderParlay()}));
@@ -1402,12 +1549,160 @@ function renderWaivers(){
   // drops
   const benchP=mine.filter(p=>!base.L.slots.some(s=>s.p&&s.p.id===p.id)).map(p=>({p,v:rosPpg(p)*injDiscount(p)*(poMult(p.team,p.pos,tm)||1)})).sort((a,b)=>a.v-b.v).slice(0,3);
   $('#wv-drop').innerHTML=benchP.map(x=>rowHTML(x.p,f1(x.v),`<span class="muted" style="font-size:12px;white-space:nowrap">playoffs ${poGrade(x.p.team,x.p.pos,tm)?poGrade(x.p.team,x.p.pos,tm).g:'—'}</span>`)).join('')||'<div class="muted">No bench players yet.</div>';
+  renderHandcuffs(tm);
   if(sl)loadTrending();
 }
 segBind('#wv-pos',v=>{wvPos=v;renderWaivers()});
 $('#wv-start').addEventListener('change',renderWaivers);
 
 
+
+
+
+// ---------- ages + RB depth charts ----------
+const AGE={};(window.FF_AGES||'').split(';').forEach(s=>{const i=s.indexOf(':');if(i<0)return;const a=+s.slice(0,i);s.slice(i+1).split(',').forEach(n=>{if(n)AGE[n]=a})});
+const DEPTH={};{const re=/([A-Z]{2,3}):(.+?)(?= [A-Z]{2,3}:|$)/g;let m;const s=window.FF_DEPTH||'';while((m=re.exec(s)))DEPTH[m[1]]=m[2].split(';').filter(Boolean)}
+
+
+// ---------- handcuffs ----------
+function hcStatus(name,tm,mineNames){
+  if(mineNames.has(name))return {k:'mine',html:'<span class="up" style="font-weight:700">✓ On your team</span>'};
+  const sl=tm.sl;if(!sl)return {k:'?',html:'<span class="muted">Check your league</span>'};
+  const other=(sl.league||[]).find(t=>t.roster.includes(name));
+  if(other)return {k:'taken',html:`<span class="muted">On ${esc(other.name)}</span>`};
+  const p=PLAYERS.find(x=>x.name===name);if(p&&p.sid&&sl.rostered.includes(p.sid))return {k:'taken',html:'<span class="muted">Rostered</span>'};
+  return {k:'free',html:'<span style="color:var(--warn);font-weight:700">Available</span>'};
+}
+function hcLine(starter,backupName){const b=PLAYERS.find(x=>x.name===backupName&&x.pos==='RB');
+  // if the starter sits, the backup typically scores roughly half of what the starter did (plus a bit of his own role)
+  const est=b?Math.min(starter.avg*.7,.45*starter.avg+.5*b.avg):starter.avg*.45;
+  return {b,est}}
+function renderHandcuffs(tm){
+  const mine=tm.roster.map(n=>PLAYERS.find(p=>p.name===n)).filter(Boolean);const mineNames=new Set(mine.map(p=>p.name));
+  if(!Object.keys(DEPTH).length){$('#hc-mine').innerHTML='<div class="muted">Depth charts load with the next data refresh.</div>';$('#hc-free').innerHTML='';return}
+  const row=(pid,top,sub,right)=>`<div class="hcr" ${pid!=null?`data-pid="${pid}"`:''}><div><div>${top}</div><div class="muted" style="font-size:12px">${sub}</div></div><div class="st">${right}</div></div>`;
+  const last=n=>esc(n.split(' ').slice(-1)[0]);
+  const rbs=mine.filter(p=>p.pos==='RB').sort((a,b)=>rosPpg(b)-rosPpg(a));
+  $('#hc-mine').innerHTML=rbs.map(p=>{const d=DEPTH[p.team]||[];const i=d.indexOf(p.name);
+    if(i===0){const bn=d[1];if(!bn)return '';const {b,est}=hcLine(p,bn);const st=hcStatus(bn,tm,mineNames);
+      return row(b?b.id:null,`${posTag(p)} <b>${esc(p.name)}</b> → ${esc(bn)}`,`~${f1(est)} pts/g if ${last(p.name)} sits`,st.html)}
+    if(i>0){const s1=PLAYERS.find(x=>x.name===d[0]);
+      return row(p.id,`${posTag(p)} <b>${esc(p.name)}</b> <span class="muted">backs up ${esc(d[0])} (RB${i+1})</span>`,s1?`~${f1(hcLine(s1,p.name).est)} pts/g if ${last(d[0])} sits`:'',mineNames.has(d[0])?'<span class="up">You own both</span>':'<span class="muted">Lottery ticket</span>')}
+    return row(p.id,`${posTag(p)} <b>${esc(p.name)}</b>`,`not on ${p.team}'s top-3 depth chart`,'')}).join('')||'<div class="muted">No RBs on this roster.</div>';
+  const top=PLAYERS.filter(p=>p.pos==='RB'&&p.gp>=3&&(DEPTH[p.team]||[])[0]===p.name).sort((a,b)=>rosPpg(b)-rosPpg(a)).slice(0,24);
+  const list=top.map(s=>{const bn=(DEPTH[s.team]||[])[1];if(!bn)return null;const st=hcStatus(bn,tm,mineNames);if(st.k==='mine'||(tm.sl&&st.k!=='free'))return null;const {b,est}=hcLine(s,bn);return {s,bn,b,est,st}}).filter(Boolean).sort((a,b)=>b.est-a.est).slice(0,8);
+  const remaining=tm.sl&&tm.sl.waiverType===2&&tm.sl.budget?Math.max(0,tm.sl.budget-tm.sl.used):null;
+  $('#hc-free').innerHTML=list.map(x=>row(x.b?x.b.id:null,`<b>${esc(x.bn)}</b> <span class="muted">${x.s.team} · behind ${esc(x.s.name)}</span>`,`~${f1(x.est)} pts/g if needed`,tm.sl&&remaining!==null?`$${Math.max(1,Math.round(remaining*.02))}–$${Math.max(1,Math.round(remaining*.05))}`:x.st.html)).join('')||`<div class="muted">${tm.sl?'No free handcuffs to top-24 RBs in your league right now.':'Sync your league to see which of these are actually available.'}</div>`;
+}
+
+// ---------- compare (2-4 players) ----------
+const CMPC=['#3987e5','#d95926','#199e70','#c98500']; // validated categorical slots 1-4 (dark surface)
+let cmp=store.get('cmp',[]).filter(id=>BYID[id]).slice(0,4);
+autocomplete($('#cmp-add'),(p,inp)=>{inp.value='';if(!cmp.includes(p.id)){if(cmp.length>=4)cmp.shift();cmp.push(p.id);store.set('cmp',cmp);renderCompare()}});
+$('#cmp-clear').onclick=()=>{cmp=[];store.set('cmp',cmp);renderCompare()};
+$('#cmp-chips').addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(b){cmp=cmp.filter(id=>id!==+b.dataset.cx);store.set('cmp',cmp);renderCompare()}});
+function cmpChart(ps){
+  const el=$('#cmp-chart');const W=Math.max(320,el.clientWidth||900),H=W<600?220:260,L=34,R=W<600?10:96,T=12,B=26,iw=W-L-R,ih=H-T-B;
+  const n=Math.max(1,CT);const xs=i=>L+(n===1?iw/2:iw*i/(n-1));
+  const ser=ps.map(p=>Array.from({length:n},(_,i)=>{const g=p.weeks[i];return g?pts(g):null}));
+  const max=Math.max(10,...ser.flat().filter(v=>v!=null));const top=Math.ceil(max/10)*10;const y=v=>T+ih-ih*v/top;
+  let g='';for(let k=0;k<=4;k++){const v=top*k/4,yy=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#1d2a38"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="#5d7189">${v}</text>`}
+  let xl='';const every=Math.ceil(n/(W<600?6:12));for(let i=0;i<n;i++)if(i%every===0||i===n-1)xl+=`<text x="${xs(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#5d7189">Wk ${i+1}</text>`;
+  let lines='',dots='',labels='';
+  ser.forEach((s,si)=>{const c=CMPC[si];let d='';let pen=false;s.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+xs(i).toFixed(1)+','+y(v).toFixed(1);pen=true});
+    lines+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.forEach((v,i)=>{if(v!=null)dots+=`<circle cx="${xs(i)}" cy="${y(v)}" r="4" fill="${c}" stroke="#121a23" stroke-width="2"/>`});
+    if(W>=600){let li=-1;s.forEach((v,i)=>{if(v!=null)li=i});if(li>=0)labels+=`<text x="${xs(li)+8}" y="${y(s[li])+4}" font-size="11.5" fill="#c9d6e4">${esc(ps[si].name.split(' ').slice(-1)[0])}</text>`}});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Weekly fantasy points">${g}<line x1="${L}" x2="${W-R}" y1="${T+ih}" y2="${T+ih}" stroke="#2c3d52"/>${xl}${lines}${dots}${labels}<line id="cmp-x" x1="0" x2="0" y1="${T}" y2="${T+ih}" stroke="#5d7189" stroke-dasharray="3 3" style="display:none"/><rect x="${L}" y="${T}" width="${iw}" height="${ih}" fill="transparent" id="cmp-hit"/></svg><div class="cmptip"></div>`+
+    `<div class="legend" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:12.5px">${ps.map((p,i)=>`<span><i class="sw" style="background:${CMPC[i]};display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px"></i>${esc(p.name)}</span>`).join('')}</div>`;
+  const svg=el.querySelector('svg'),tip=el.querySelector('.cmptip'),xl2=el.querySelector('#cmp-x');
+  el.querySelector('#cmp-hit').onmousemove=e=>{const r=svg.getBoundingClientRect();const sx=(e.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(n-1,Math.round((sx-L)/(n===1?1:iw/(n-1)))));
+    xl2.setAttribute('x1',xs(i));xl2.setAttribute('x2',xs(i));xl2.style.display='';
+    tip.innerHTML=`<b>Week ${i+1}</b><br>`+ps.map((p,si)=>{const g=p.weeks[i];return `<span style="color:${CMPC[si]}">●</span> ${esc(p.name)}: ${g?f1(pts(g))+(g.vs?' vs '+g.vs:''):'—'}`}).join('<br>');
+    tip.style.display='block';const bx=el.getBoundingClientRect();let lx=e.clientX-bx.left+14;if(lx>bx.width-200)lx-=230;tip.style.left=lx+'px';tip.style.top=(e.clientY-bx.top-10)+'px'};
+  el.querySelector('#cmp-hit').onmouseleave=()=>{tip.style.display='none';xl2.style.display='none'};
+}
+function renderCompare(){
+  const ps=cmp.map(id=>BYID[id]).filter(Boolean);
+  $('#cmp-chips').innerHTML=ps.map((p,i)=>`<span class="chip"><i style="background:${CMPC[i]};display:inline-block;width:10px;height:10px;border-radius:3px"></i> ${posTag(p)} ${esc(p.name)}<button class="x" data-cx="${p.id}" aria-label="Remove ${esc(p.name)}">×</button></span>`).join('')||'<span class="muted">Add 2–4 players to compare them.</span>';
+  $('#cmp-sc').textContent=SC===1?'PPR':SC===.5?'Half PPR':'Standard';
+  if(!ps.length){$('#cmp-chart').innerHTML='<div class="muted" style="padding:20px 0">Your comparison chart appears here.</div>';$('#cmp-table').innerHTML='';return}
+  cmpChart(ps);
+  const savedR=opRange;opRange='season';const os=ps.map(p=>oppStats(p));opRange=savedR;
+  const ins=insightsData();const insBy={};ins.forEach(x=>insBy[x.p.id]=x);
+  const ageOf=p=>AGE[p.name];
+  const rows=[
+    ['Team · age',p=>`${p.team}${ageOf(p)?' · '+ageOf(p):''}`,null],
+    ['Games',p=>String(p.gp),null],
+    ['Season avg',p=>p.avg,1],
+    ['Last 3 avg',p=>p.l3,1],
+    ['Trend',p=>trendArrows(p),null],
+    ['Floor (20th pctl)',p=>{const s=p.weeks.filter(Boolean).map(pts);return s.length?pctl(s,.2):0},1],
+    ['Ceiling (80th pctl)',p=>{const s=p.weeks.filter(Boolean).map(pts);return s.length?pctl(s,.8):0},1],
+    ['Boom rate',p=>p.boom,1,'pct'],
+    ['Bust rate',p=>p.bust,-1,'pct'],
+    ['Touches / game',(p,i)=>os[i].tpg,1],
+    ['Targets / game',(p,i)=>os[i].tgpg,1],
+    ['Targets / route',(p,i)=>os[i].tprr,1,'pct'],
+    ['Red-zone looks / game',(p,i)=>HAS_RZ?os[i].rzpg:null,1],
+    ['TD luck (actual − expected)',p=>insBy[p.id]?insBy[p.id].tdDiff:null,null,'sgn'],
+    ['Rest-of-season pts/g',p=>rosPpg(p),1],
+    [`Week ${sWeek} outlook`,p=>{const s=startScore(p,sWeek);return s.st==='bye'?'BYE':['IR','Out','PUP','Sus','Suspended'].includes(p.inj)?`Out (${p.inj})`:`${f1(s.score)}${p.opp[sWeek]?' vs '+p.opp[sWeek]:''}`},null],
+    ['Playoff schedule',p=>gradeHTML(poGrade(p.team,p.pos)),null],
+    ['Status',p=>p.inj||'Healthy',null],
+  ];
+  const fmt=(v,kind)=>v==null||v===''?'—':typeof v!=='number'?v:kind==='pct'?Math.round(v*100)+'%':kind==='sgn'?sgn(v):f1(v);
+  $('#cmp-table').innerHTML=`<thead><tr><th class="l"></th>${ps.map((p,i)=>`<th><span class="sw" style="background:${CMPC[i]}"></span>${esc(p.name)}<div class="muted" style="font-weight:500;font-size:11px">${p.pos}</div></th>`).join('')}</tr></thead><tbody>${rows.map(([lab,fn,dir,kind])=>{
+    const vals=ps.map((p,i)=>fn(p,i));let best=null;
+    if(dir&&ps.length>1){const nums=vals.map(v=>typeof v==='number'?v:null);const ok=nums.filter(v=>v!=null);if(ok.length>1){const b=dir>0?Math.max(...ok):Math.min(...ok);if(ok.filter(v=>v===b).length===1)best=nums.indexOf(b)}}
+    return `<tr style="cursor:default"><td class="l">${lab}</td>${vals.map((v,i)=>`<td class="${i===best?'best':''}">${fmt(v,kind)}</td>`).join('')}</tr>`}).join('')}</tbody>`;
+}
+addEventListener('resize',()=>{clearTimeout(window.__cmprz);window.__cmprz=setTimeout(()=>{if($('#v-compare').classList.contains('on'))renderCompare()},200)});
+
+
+// ---------- draft prep (next season) ----------
+let drFmt='redraft',drPos='ALL';
+function ageMult(pos,a){if(!a)return 1;
+  if(pos==='RB')return a<=23?1.05:a<=24?1.03:a<=26?1:a===27?.95:a===28?.9:a===29?.84:.78;
+  if(pos==='WR')return a<=23?1.07:a<=24?1.05:a<=26?1.02:a<=28?1:a===29?.97:a===30?.93:a===31?.88:.82;
+  if(pos==='TE')return a<=24?1.07:a<=26?1.03:a<=29?1:a<=31?.95:a<=33?.88:.8;
+  return a<=25?1.04:a<=33?1:a<=35?.95:a<=37?.9:.82}
+const PRIME_END={QB:34,RB:27,WR:29,TE:30};
+function draftData(){
+  const ins=insightsData();const by={};ins.forEach(x=>by[x.p.id]=x);
+  const sv=opRange;opRange='season';
+  const rows=PLAYERS.filter(p=>p.gp>=4).map(p=>{const x=by[p.id];const o=oppStats(p);const age=AGE[p.name]||null;
+    const tdAdj=x?-.5*x.tdDiff*6/p.gp:0;
+    let usage=0;
+    if(o.tprr!=null&&p.pos!=='QB'&&o.routes>=100)usage+=Math.max(-.04,Math.min(.06,(o.tprr-(p.pos==='RB'?.2:p.pos==='TE'?.19:.2))*.5));
+    if(x&&p.pos!=='QB')usage+=Math.max(-.03,Math.min(.05,(x.oppShare-(p.pos==='RB'?.35:.18))*.25));
+    if(HAS_RZ&&p.pos!=='QB')usage+=Math.min(.04,Math.max(-.02,(o.rzpg-(p.pos==='RB'?1.6:.8))*.02));
+    usage+=Math.max(-.03,Math.min(.04,(p.uTrend||0)*.01));
+    const base=Math.max(0,p.avg+tdAdj);const am=ageMult(p.pos,age);const proj=base*(1+usage)*am;
+    const yrs=age?Math.max(.5,Math.min(6,PRIME_END[p.pos]-age+1)):3;
+    return {p,x,age,base,proj,usage,am,tdAdj,yrs,dyn:proj*(.55+.13*Math.min(yrs,5))}});
+  opRange=sv;
+  const sf=$('#dr-sf').checked;const repl={QB:sf?24:13,RB:30,WR:40,TE:13};
+  const vf=r=>drFmt==='dynasty'?r.dyn:r.proj;
+  const rp={};POS.forEach(pos=>{const l=rows.filter(r=>r.p.pos===pos).map(vf).sort((a,b)=>b-a);rp[pos]=l[repl[pos]]||0});
+  rows.forEach(r=>{r.val=vf(r)-rp[r.p.pos];if(sf&&r.p.pos==='QB')r.val*=1.15});
+  rows.sort((a,b)=>b.val-a.val);
+  const ppgRank={},projRank={};POS.forEach(pos=>{rows.filter(r=>r.p.pos===pos).slice().sort((a,b)=>b.p.avg-a.p.avg).forEach((r,i)=>ppgRank[r.p.id]=i+1);rows.filter(r=>r.p.pos===pos).forEach((r,i)=>projRank[r.p.id]=i+1)});
+  let tier=1,prev=null;rows.forEach((r,i)=>{if(prev!==null&&(prev-r.val)>Math.max(.9,Math.abs(prev)*.08)&&i>0)tier++;r.tier=Math.min(tier,12);prev=r.val;r.posRank=projRank[r.p.id];r.ppgRank=ppgRank[r.p.id];
+    r.sleeper=r.usage>-.01&&(r.posRank+8<=r.ppgRank||(r.age&&r.age<=24&&r.usage>=.04&&r.posRank<=40));
+    r.bust=(r.ppgRank<=36&&r.posRank>=r.ppgRank+6)||(r.p.pos==='RB'&&r.age>=28&&r.ppgRank<=24)||(r.p.pos==='WR'&&r.age>=31&&r.ppgRank<=30)||(r.p.pos==='TE'&&r.age>=32&&r.ppgRank<=12)});
+  return rows;
+}
+function renderDraft(){
+  $$('#dr-fmt button').forEach(b=>b.classList.toggle('on',b.dataset.v===drFmt));
+  const rows=draftData();const f=rows.filter(r=>drPos==='ALL'||r.p.pos===drPos);
+  $('#dr-title').textContent=`2027 ${drFmt==='dynasty'?'dynasty / keeper':'redraft'} rankings${drPos==='ALL'?'':' · '+drPos}`;
+  const why=r=>{const b=[];if(r.age)b.push('age '+r.age);if(Math.abs(r.tdAdj)>=.8)b.push(`TD ${r.tdAdj>0?'bounce-back':'regression'} ${sgn(r.tdAdj)}/g`);if(r.usage>=.03)b.push('strong usage');if(r.usage<=-.02)b.push('weak usage');if(r.am<=.92)b.push('age decline');if(r.am>=1.04)b.push('still improving');return b.join(' · ')};
+  $('#dr-sleep').innerHTML=f.filter(r=>r.sleeper&&!r.bust&&r.posRank<=48).sort((a,b)=>(b.ppgRank-b.posRank)-(a.ppgRank-a.posRank)).slice(0,8).map(r=>rowHTML(r.p,`${r.p.pos}${r.posRank}`,`<span class="muted" style="font-size:12px">was ${r.p.pos}${r.ppgRank} · ${esc(why(r))}</span>`)).join('')||'<div class="muted">None stand out.</div>';
+  $('#dr-bust').innerHTML=f.filter(r=>r.bust&&r.ppgRank<=36).sort((a,b)=>(b.posRank-b.ppgRank)-(a.posRank-a.ppgRank)).slice(0,8).map(r=>rowHTML(r.p,`${r.p.pos}${r.posRank}`,`<span class="muted" style="font-size:12px">was ${r.p.pos}${r.ppgRank} · ${esc(why(r))}</span>`)).join('')||'<div class="muted">None stand out.</div>';
+  $('#dr-table').innerHTML=`<thead><tr><th class="l">Rank</th><th class="l">Player</th><th>Tier</th><th>Age</th><th>2026 pts/g</th><th>2027 pts/g</th><th>Value</th><th class="l">Why</th></tr></thead><tbody>${f.slice(0,200).map((r,i)=>`<tr data-pid="${r.p.id}"><td class="l"><b>${i+1}</b> <span class="muted" style="font-size:11px">${r.p.pos}${r.posRank}</span></td><td class="l">${nameHTML(r.p)}${r.sleeper&&!r.bust?'<span class="flag s">Sleeper</span>':''}${r.bust?'<span class="flag b">Bust risk</span>':''}</td><td><span class="tier">T${r.tier}</span></td><td>${r.age||'—'}</td><td>${f1(r.p.avg)}</td><td><b>${f1(r.proj)}</b></td><td>${f1(r.val)}</td><td class="l muted" style="font-size:12px">${esc(why(r))}</td></tr>`).join('')}</tbody>`;
+}
+segBind('#dr-fmt',v=>{drFmt=v;renderDraft()});segBind('#dr-pos',v=>{drPos=v;renderDraft()});$('#dr-sf').addEventListener('change',renderDraft);
 
 // ---------- trade finder ----------
 let tfPos='ANY';
@@ -1613,14 +1908,14 @@ $('#risky-btn').addEventListener('click',()=>{const b=$('#risky');b.hidden=!b.hi
 
 // ---------- wiring ----------
 function segBind(sel,fn){$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(sel+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})}
-function go(t){const ts=document.getElementById('tabsel');if(ts)ts.value=t;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));try{history.replaceState(null,'','#'+t)}catch(e){}}
+function go(t){setTimeout(()=>{if(t==='compare'&&typeof renderCompare==='function')renderCompare();if(t==='betting'&&typeof renderTracker==='function')renderTracker()},0);const ts=document.getElementById('tabsel');if(ts)ts.value=t;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));try{history.replaceState(null,'','#'+t)}catch(e){}}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
 segBind('#scoring',v=>{SC=+v;store.set('sc',SC);renderAll();});
-function renderAll(){compute();renderOverview();renderPlayers();renderTrends();renderStartSit();renderH2H();renderTrade();renderTradeFinder(false);renderWaivers();renderMatchups();renderPlayoffs();renderInsights();renderBoomBust();renderOpportunity();renderBetting();if(LINES.length){parlay=buildParlay();renderParlay()}}
+function renderAll(){compute();renderOverview();renderPlayers();renderTrends();renderStartSit();renderH2H();renderTrade();renderTradeFinder(false);renderWaivers();renderMatchups();renderPlayoffs();renderInsights();renderCompare();renderBoomBust();renderOpportunity();renderBetting();renderDraft();if(LINES.length){parlay=buildParlay();renderParlay()}}
 SC=store.get('sc',1);$$('#scoring button').forEach(b=>b.classList.toggle('on',+b.dataset.v===SC));
 $('#sub').innerHTML=`2026 season · Weeks 1–${META.completeThrough} complete${META.partialTeams.length?` + Week ${CW} games already played (${META.partialTeams.join(', ')})`:''} · ${PLAYERS.length} players · data pulled ${META.pulled}`;
 $('#foot').innerHTML=`Data: Sleeper public stats & projections API (Sportradar feed), pulled ${META.pulled}. Points computed from box scores in your chosen scoring; projections are Sleeper's PPR projections, adjusted for Half/Std by the player's receptions per game. Start/Sit score = 50% projection + 50% recent form (55% last-3, 45% season) scaled by opponent's points allowed to the position, plus a boost (up to +15%) when the opposing defense has starters out — cornerbacks and safeties help QBs/WRs/TEs, edge rushers help QBs, interior linemen and linebackers help RBs; IR/PUP starters count half since their absence is partly baked into recent numbers — and a discount for the player's own injury. Trade values = rest-of-season points above replacement (12-team defaults: QB12, RB30, WR36, TE12), discounted for injury, with diminishing weight for extra players in a package. Data refreshes automatically several times a day.`;
-const h=(location.hash||'').slice(1);if(['overview','players','opportunity','trends','startsit','trade','waivers','insights','boombust','matchups','betting'].includes(h))go(h);
+const h=(location.hash||'').slice(1);if(['overview','players','opportunity','trends','compare','startsit','trade','waivers','insights','boombust','matchups','betting','draft'].includes(h))go(h);
 $('#dvp-range').textContent=`Weeks 1–${META.completeThrough}`;
 renderAll();mobilizeTables();
 })();
