@@ -225,6 +225,10 @@ input:focus,select:focus{border-color:var(--accent)}
 
   <!-- OPPORTUNITY -->
   <section class="view" id="v-opportunity">
+    <div class="filters" style="margin-bottom:12px">
+      <div class="seg" id="op-range"><button data-v="season">Season</button><button data-v="l3">Last 3 weeks</button><button data-v="last">Last week</button></div>
+      <span class="muted" style="font-size:12px" id="op-range-lbl"></span>
+    </div>
     <div class="card">
       <h3>Look up any player</h3>
       <div class="ac"><input type="text" id="op-search" placeholder="Search all players…" style="width:100%" autocomplete="off"><div class="acl"></div></div>
@@ -238,7 +242,7 @@ input:focus,select:focus{border-color:var(--accent)}
       <div class="card"><h3>Targets per game</h3><div class="list" id="op-tgt"></div></div>
       <div class="card"><h3>Targets per route run <small>estimated</small></h3><div class="list" id="op-tprr"></div></div>
     </div>
-    <div class="note muted" style="margin-top:10px;font-size:12px">Minimum 3 games played. Routes run aren't published in free data, so they're estimated: each week's offensive snaps × the team's share of plays that were dropbacks × a position factor, calibrated so league averages land near typical real-world levels (about 20% for WRs, 19% for TEs, 22% for RBs). Targets per route run needs at least 100 estimated routes. Around 20%+ is very good for a WR, and 25%+ is elite.</div>
+    <div class="note muted" style="margin-top:10px;font-size:12px">Minimums: 3 games for Season, 2 for Last 3 weeks. Routes run aren't published in free data, so they're estimated: each week's offensive snaps × the team's share of plays that were dropbacks × a position factor, calibrated so league averages land near typical real-world levels (about 20% for WRs, 19% for TEs, 22% for RBs). Targets per route run needs at least 100 estimated routes for Season, 40 for Last 3 weeks and 20 for Last week. Around 20%+ is very good for a WR, and 25%+ is elite.</div>
   </section>
 
   <!-- TRENDS -->
@@ -448,7 +452,7 @@ const ranksDVP={};POS.forEach(p=>{const s=Object.keys(DVP).sort((a,b)=>DVP[b][p]
 const PLAYERS=window.FF_RAW.trim().split('\n').map((line,idx)=>{
   const c=line.split('|');
   const t=c[8].split(',').map(Number);
-  const weeks=c[9].split(';').map((w,i)=>{if(!w)return null;const a=w.split(',');return {wk:i+1,ppr:+a[0],rec:+a[1],opp:+a[2],snap:+a[3],vs:a[4]}});
+  const weeks=c[9].split(';').map((w,i)=>{if(!w)return null;const a=w.split(',');const nn=x=>x===undefined||x===''?null:+x;return {wk:i+1,ppr:+a[0],rec:+a[1],opp:+a[2],snap:+a[3],vs:a[4],tgt:nn(a[5]),ra:nn(a[6]),rt:nn(a[7])}});
   while(weeks.length<NWK)weeks.push(null);
   return {id:idx,name:c[0],pos:c[1],team:c[2],inj:c[3],proj:{[CW]:+c[4]||0,[NW]:+c[6]||0},opp:{[CW]:c[5]||'',[NW]:c[7]||''},
     tot:{passYd:t[0],passTD:t[1],int:t[2],rushAtt:t[3],rushYd:t[4],rushTD:t[5],tgt:t[6],rec:t[7],recYd:t[8],recTD:t[9]},weeks};
@@ -1138,29 +1142,52 @@ segBind('#in-pos',v=>{inPos=v;renderInsights()});
 
 // ---------- opportunity ----------
 const ROUTES={};(window.FF_ROUTES||'').split(';').forEach(s=>{const i=s.lastIndexOf(':');if(i<0)return;const [sn,rt]=s.slice(i+1).split(',').map(Number);ROUTES[s.slice(0,i)]={snaps:sn,routes:rt}});
-let opPos='ALL',opPid=store.get('opPid',null);
-function oppStats(p){const r=ROUTES[p.name+'|'+p.pos];const touches=p.tot.rushAtt+p.tot.rec;
-  return {tpg:p.gp?touches/p.gp:0,tgpg:p.gp?p.tot.tgt/p.gp:0,routes:r?r.routes:0,tprr:r&&r.routes?p.tot.tgt/r.routes:null}}
-function oppPool(){return PLAYERS.filter(p=>p.pos!=='QB'&&p.gp>=3).map(p=>({p,...oppStats(p)}))}
-function rankIn(pool,p,key){const l=pool.filter(x=>x.p.pos===p.pos&&x[key]!==null).sort((a,b)=>b[key]-a[key]);const i=l.findIndex(x=>x.p.id===p.id);return i<0?null:{r:i+1,n:l.length}}
+let opPos='ALL',opPid=store.get('opPid',null),opRange=store.get('opRange','season');
+const CT=META.completeThrough;
+function opWeeks(){return opRange==='last'?[CT]:opRange==='l3'?[CT-2,CT-1,CT].filter(w=>w>=1):null}
+const OPMIN={season:{gp:3,rt:100},l3:{gp:2,rt:40},last:{gp:1,rt:20}};
+function oppStats(p){
+  const R=ROUTES[p.name+'|'+p.pos];const W=opWeeks();
+  if(!W){const touches=p.tot.rushAtt+p.tot.rec;return {gp:p.gp,tpg:p.gp?touches/p.gp:0,tgpg:p.gp?p.tot.tgt/p.gp:0,routes:R?R.routes:0,tgt:p.tot.tgt,ra:p.tot.rushAtt,rec:p.tot.rec,tprr:R&&R.routes?p.tot.tgt/R.routes:null}}
+  const tShare=(p.tot.tgt+p.tot.rushAtt)?p.tot.tgt/(p.tot.tgt+p.tot.rushAtt):0;
+  const snapSum=p.weeks.reduce((s,g)=>s+(g?g.snap:0),0);
+  let gp=0,tgt=0,ra=0,rec=0,rt=0;
+  W.forEach(w=>{const g=p.weeks[w-1];if(!g)return;gp++;
+    const t=g.tgt!==null?g.tgt:Math.round(g.opp*tShare);const r=g.ra!==null?g.ra:g.opp-t;
+    tgt+=t;ra+=r;rec+=g.rec;rt+=g.rt!==null?g.rt:(R&&snapSum?R.routes*g.snap/snapSum:0)});
+  rt=Math.round(rt);
+  return {gp,tpg:gp?(ra+rec)/gp:0,tgpg:gp?tgt/gp:0,routes:rt,tgt,ra,rec,tprr:rt?tgt/rt:null};
+}
+function oppPool(){const m=OPMIN[opRange].gp;return PLAYERS.filter(p=>p.pos!=='QB').map(p=>({p,...oppStats(p)})).filter(x=>x.gp>=m)}
+function rankIn(pool,p,key){const l=pool.filter(x=>x.p.pos===p.pos&&x[key]!==null&&(key!=='tprr'||x.routes>=OPMIN[opRange].rt)).sort((a,b)=>b[key]-a[key]);const i=l.findIndex(x=>x.p.id===p.id);return i<0?null:{r:i+1,n:l.length}}
 function renderOpportunity(){
-  const pool=oppPool();const f=pool.filter(x=>opPos==='ALL'||x.p.pos===opPos);
-  const list=(arr,key,fmt,sub)=>arr.sort((a,b)=>b[key]-a[key]).slice(0,10).map((x,i)=>rowHTML(x.p,fmt(x[key]),`<span class="muted" style="font-size:12px">${sub(x)}</span>`)).join('')||'<div class="muted">—</div>';
-  $('#op-touch').innerHTML=list(f.slice(),'tpg',v=>f1(v),x=>`${x.p.tot.rushAtt} car · ${x.p.tot.rec} rec · ${x.p.gp} g`);
-  $('#op-tgt').innerHTML=list(f.slice(),'tgpg',v=>f1(v),x=>`${x.p.tot.tgt} tgts · ${x.p.gp} g`);
-  $('#op-tprr').innerHTML=Object.keys(ROUTES).length?list(f.filter(x=>x.tprr!==null&&x.routes>=100),'tprr',v=>Math.round(v*100)+'%',x=>`${x.p.tot.tgt} tgts / ~${x.routes} routes`):'<div class="muted">Route data will appear after the next data refresh.</div>';
+  $$('#op-range button').forEach(b=>b.classList.toggle('on',b.dataset.v===opRange));
+  const W=opWeeks();$('#op-range-lbl').textContent=!W?`Weeks 1–${CT}, per game`:W.length>1?`Weeks ${W[0]}–${W[W.length-1]}, per game`:`Week ${W[0]} only`;
+  const per=opRange==='last'?'':' per game';
+  $('#op-touch').closest('.card').querySelector('h3').firstChild.textContent=`Touches${opRange==='last'?'':' per game'} `;
+  $('#op-tgt').closest('.card').querySelector('h3').firstChild.textContent=opRange==='last'?'Targets':'Targets per game';
+  const pool=oppPool();const f=pool.filter(x=>opPos==='ALL'||x.p.pos===opPos);const minRt=OPMIN[opRange].rt;
+  const gtxt=x=>opRange==='last'?'':` · ${x.gp} g`;
+  const list=(arr,key,fmt,sub)=>arr.sort((a,b)=>b[key]-a[key]).slice(0,10).map((x,i)=>rowHTML(x.p,fmt(x[key]),`<span class="muted" style="font-size:12px">${sub(x)}</span>`)).join('')||'<div class="muted">No players qualify for this range.</div>';
+  const n=v=>opRange==='last'?String(Math.round(v)):f1(v);
+  $('#op-touch').innerHTML=list(f.slice(),'tpg',n,x=>`${x.ra} car · ${x.rec} rec${gtxt(x)}`);
+  $('#op-tgt').innerHTML=list(f.slice(),'tgpg',n,x=>`${x.tgt} tgts${gtxt(x)}`);
+  $('#op-tprr').innerHTML=Object.keys(ROUTES).length?list(f.filter(x=>x.tprr!==null&&x.routes>=minRt),'tprr',v=>Math.round(v*100)+'%',x=>`${x.tgt} tgts / ~${x.routes} routes`):'<div class="muted">Route data will appear after the next data refresh.</div>';
   const p=opPid&&BYID[opPid];
   if(p){const s=oppStats(p);const inPool=p.pos!=='QB';const ord=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
-    const rk=k=>{if(!inPool||p.gp<3)return '';const r=rankIn(pool,p,k);return r?`<div class="r">${ord(r.r)} of ${r.n} ${p.pos}s</div>`:''};
-    $('#op-player').innerHTML=`<div class="row" data-pid="${p.id}" style="margin-top:12px"><span class="nm">${nameHTML(p)}</span><span class="num muted" style="font-size:12px;margin-left:10px;white-space:nowrap">${p.gp} games</span></div>
+    const ok=inPool&&s.gp>=OPMIN[opRange].gp;
+    const rk=k=>{if(!ok)return '';const r=rankIn(pool,p,k);return r?`<div class="r">${ord(r.r)} of ${r.n} ${p.pos}s</div>`:''};
+    const none=s.gp===0;
+    $('#op-player').innerHTML=`<div class="row" data-pid="${p.id}" style="margin-top:12px"><span class="nm">${nameHTML(p)}</span><span class="num muted" style="font-size:12px;margin-left:10px;white-space:nowrap">${opRange==='season'?p.gp+' games':none?'didn’t play':s.gp+(s.gp>1?' games':' game')}</span></div>
     <div class="opp-hero">
-      <div class="st"><div class="k">Touches / game</div><div class="v">${f1(s.tpg)}</div>${rk('tpg')}</div>
-      <div class="st"><div class="k">Targets / game</div><div class="v">${f1(s.tgpg)}</div>${rk('tgpg')}</div>
-      <div class="st"><div class="k">Tgts / route</div><div class="v">${s.tprr===null?'—':Math.round(s.tprr*100)+'%'}</div>${s.tprr===null?'<div class="r">not enough routes</div>':`<div class="r">~${s.routes} routes</div>`}${s.routes>=100?rk('tprr'):''}</div>
-    </div>${p.gp<3?'<div class="note muted" style="margin-top:8px;font-size:12px">Fewer than 3 games played, so no position rank yet.</div>':''}`}
+      <div class="st"><div class="k">Touches${per?' / game':''}</div><div class="v">${none?'—':n(s.tpg)}</div>${rk('tpg')}</div>
+      <div class="st"><div class="k">Targets${per?' / game':''}</div><div class="v">${none?'—':n(s.tgpg)}</div>${rk('tgpg')}</div>
+      <div class="st"><div class="k">Tgts / route</div><div class="v">${s.tprr===null||none?'—':Math.round(s.tprr*100)+'%'}</div>${s.tprr===null||none?'<div class="r">not enough routes</div>':`<div class="r">~${s.routes} routes</div>`}${s.routes>=minRt?rk('tprr'):''}</div>
+    </div>${!ok&&!none&&inPool?`<div class="note muted" style="margin-top:8px;font-size:12px">Not enough games in this range for a position rank.</div>`:''}`}
 }
 autocomplete($('#op-search'),(p,inp)=>{opPid=p.id;store.set('opPid',p.id);inp.value='';inp.blur();renderOpportunity()});
 segBind('#op-pos',v=>{opPos=v;renderOpportunity()});
+segBind('#op-range',v=>{opRange=v;store.set('opRange',v);renderOpportunity()});
 $('#tabsel').addEventListener('change',e=>go(e.target.value));
 
 
@@ -1265,5 +1292,6 @@ $('#dvp-range').textContent=`Weeks 1–${META.completeThrough}`;
 renderAll();mobilizeTables();
 })();
 </script>
+<script src="t.js" defer></script>
 </body>
 </html>

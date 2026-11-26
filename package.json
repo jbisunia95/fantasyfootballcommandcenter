@@ -8,5 +8,10 @@
     "refresh": "node scripts/refresh.mjs",
     "serve": "npx --yes serve public"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
 }

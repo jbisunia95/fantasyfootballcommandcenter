@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Site tracker</title>
+<style>
+:root{--bg:#0b1016;--panel:#121a23;--panel2:#16202b;--line:#223041;--line2:#2c3d52;--ink:#e8eef5;--ink2:#8aa0b8;--ink3:#5d7189;--accent:#4f9cf0;--good:#2f9e86;--bad:#d9604f;--warn:#e8b649}
+*{box-sizing:border-box}
+html{overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:22px;margin:0 0 2px}
+.sub{color:var(--ink2);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink2)}
+.kpi .v{font-size:26px;font-weight:800;margin-top:2px}
+.kpi .s{font-size:12px;color:var(--ink3)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{background:none;border:0;color:var(--ink2);font:inherit;font-weight:600;padding:6px 12px;border-radius:7px;cursor:pointer}
+.seg button.on{background:#1f3550;color:var(--ink)}
+.btn{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:9px;padding:7px 12px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#06121f}
+input[type=password]{background:var(--bg);border:1px solid var(--line2);border-radius:9px;color:var(--ink);font:inherit;padding:10px 12px;width:100%}
+input:focus{outline:none;border-color:var(--accent)}
+.muted{color:var(--ink2)}
+.list .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:6px 0;border-bottom:1px solid #1a2531;font-size:13px}
+.list .r:last-child{border-bottom:0}
+.list .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .n{font-weight:700;font-variant-numeric:tabular-nums}
+.list .track{grid-column:1/-1;height:5px;background:#1a2531;border-radius:3px;overflow:hidden}
+.list .track i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:#0d141c;border:1px solid var(--line2);border-radius:8px;padding:6px 9px;font-size:12px;white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:3}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid #1a2531;vertical-align:top}
+.scroll{overflow:auto;max-height:440px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}
+.k-pv{background:rgba(79,156,240,.15);color:var(--accent)}
+.k-view{background:rgba(47,158,134,.15);color:var(--good)}
+.k-click{background:rgba(232,182,73,.15);color:var(--warn)}
+.k-end{background:#1a2531;color:var(--ink3)}
+#login{max-width:380px;margin:12vh auto 0}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:8px}
+.note{font-size:12px;color:var(--ink3);margin-top:10px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.g3{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g3{grid-template-columns:1fr}.kpi .v{font-size:22px}.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login" class="card">
+    <h1 style="font-size:18px">🔒 Site tracker</h1>
+    <div class="sub" style="margin-bottom:14px">Private. Enter your tracker password.</div>
+    <form id="lf"><input type="password" id="pw" placeholder="Password" autocomplete="current-password" autofocus>
+      <label class="muted" style="display:flex;gap:6px;align-items:center;font-size:13px;margin-top:10px"><input type="checkbox" id="remember"> Remember on this device</label>
+      <button class="btn primary" style="width:100%;margin-top:12px" type="submit">Open tracker</button>
+      <div class="err" id="lerr"></div></form>
+  </div>
+
+  <div id="app" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+      <div><h1>Site tracker</h1><div class="sub" id="sub">Fantasy Football Command Center · visits & clicks</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="me"></button>
+        <button class="btn" id="out">Sign out</button>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="seg" id="range"><button data-d="1">24 hours</button><button data-d="7" class="on">7 days</button><button data-d="30">30 days</button><button data-d="90">90 days</button></div>
+      <button class="btn" id="reload">↻ Refresh</button>
+      <span class="muted" id="upd" style="font-size:12px"></span>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card"><h3 id="dtitle">Visitors per day</h3><div class="chart" id="daily"><div class="tip"></div></div></div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h3>Most-viewed tabs</h3><div class="list" id="tabs"></div></div>
+      <div class="card"><h3>Most-clicked</h3><div class="list" id="clicks"></div></div>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="card"><h3>Devices</h3><div class="list" id="devices"></div></div>
+      <div class="card"><h3>Where visitors came from</h3><div class="list" id="refs"></div></div>
+      <div class="card"><h3>Countries <small class="muted" style="text-transform:none;letter-spacing:0">(US states below)</small></h3><div class="list" id="geo"></div><div class="list" id="regions" style="margin-top:8px"></div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Visits by hour (Eastern)</h3><div class="chart" id="hours"><div class="tip"></div></div></div>
+    <div class="card" style="margin-top:14px"><h3>Recent activity</h3>
+      <div class="scroll"><table><thead><tr><th>When</th><th>Event</th><th>Detail</th><th class="hide-sm">Device</th><th class="hide-sm">Location</th><th class="hide-sm">Visitor</th></tr></thead><tbody id="recent"></tbody></table></div>
+      <div class="note">Visitors are anonymous random IDs stored in each browser. Clearing cookies or switching browsers counts as a new visitor. No IP addresses and nothing typed into the site is recorded. Location comes from Netlify's network and is approximate.</div>
+    </div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TABN={overview:'Overview',players:'Player Stats',opportunity:'Opportunity',trends:'Trends',startsit:'Start/Sit',trade:'Trade Grader',insights:'Insights',boombust:'Boom/Bust',matchups:'Matchups',betting:'Betting'};
+const nm=t=>TABN[t]||t;
+let KEY=null,DAYS=7;
+try{KEY=localStorage.getItem('ffcc_tracker_key')||sessionStorage.getItem('ffcc_tracker_key')}catch(e){}
+
+function meBtn(){let off=false;try{off=localStorage.getItem('ffcc_notrack')==='1'}catch(e){}
+  $('#me').textContent=off?'✓ Not tracking this device':'Stop tracking this device';$('#me').title=off?'Your own visits from this browser are not counted. Click to count them again.':'Click so your own visits from this browser are not counted.'}
+$('#me').onclick=()=>{try{const off=localStorage.getItem('ffcc_notrack')==='1';off?localStorage.removeItem('ffcc_notrack'):localStorage.setItem('ffcc_notrack','1')}catch(e){}meBtn()};
+
+async function load(){
+  $('#upd').textContent='Loading…';
+  let r;
+  try{r=await fetch('/api/stats?days='+DAYS,{headers:{'x-tracker-key':KEY},cache:'no-store'})}catch(e){$('#upd').textContent='Could not reach the site.';return}
+  const j=await r.json().catch(()=>({error:'Unexpected response.'}));
+  if(r.status===401){signOut('Wrong password.');return}
+  if(!r.ok){if($('#app').hidden){$('#lerr').textContent=j.error||'Error';}else $('#upd').textContent=j.error||'Error';return}
+  $('#login').hidden=true;$('#app').hidden=false;
+  render(j);
+  $('#upd').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+}
+function signOut(msg){try{localStorage.removeItem('ffcc_tracker_key');sessionStorage.removeItem('ffcc_tracker_key')}catch(e){}KEY=null;$('#app').hidden=true;$('#login').hidden=false;$('#lerr').textContent=msg||'';$('#pw').value='';$('#pw').focus()}
+$('#lf').onsubmit=e=>{e.preventDefault();KEY=$('#pw').value;if(!KEY)return;$('#lerr').textContent='';
+  try{($('#remember').checked?localStorage:sessionStorage).setItem('ffcc_tracker_key',KEY)}catch(e){}load()};
+$('#out').onclick=()=>signOut('');
+$('#reload').onclick=load;
+$('#range').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#range button').forEach(x=>x.classList.toggle('on',x===b));DAYS=+b.dataset.d;load()};
+
+function dur(s){if(!s)return '0s';const m=Math.floor(s/60),x=s%60;return m?`${m}m ${String(x).padStart(2,'0')}s`:`${x}s`}
+function list(sel,rows,fmt=x=>x){const max=Math.max(1,...rows.map(r=>r[1]));
+  $(sel).innerHTML=rows.length?rows.map(([k,n])=>`<div class="r"><span class="nm" title="${esc(fmt(k))}">${esc(fmt(k))}</span><span class="n">${n.toLocaleString()}</span><span class="track"><i style="width:${Math.max(2,n/max*100)}%"></i></span></div>`).join(''):'<div class="muted" style="font-size:13px">No data yet.</div>'}
+
+function bars(el,data,{label,value,tipText,xLabels}){
+  const W=Math.max(300,Math.round(el.clientWidth||1100)),H=W<600?190:230,L=30,R=6,T=10,B=26,iw=W-L-R,ih=H-T-B;const n=data.length;const max=Math.max(1,...data.map(value));
+  const nice=Math.ceil(max/4)||1;const top=nice*4;const bw=iw/n;const gap=Math.min(6,bw*.25);
+  let g='';for(let i=0;i<=4;i++){const y=T+ih-ih*i/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#1d2a38" stroke-width="1"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#5d7189">${nice*i}</text>`}
+  let b='',hit='';const every=Math.ceil(n/Math.max(3,Math.floor(W/90)));
+  data.forEach((d,i)=>{const v=value(d),h=ih*v/top,x=L+i*bw+gap/2,w=Math.max(1,bw-gap),y=T+ih-h;
+    if(v>0)b+=`<path d="M${x},${T+ih} V${y+Math.min(4,h)} Q${x},${y} ${x+Math.min(4,w/2)},${y} H${x+w-Math.min(4,w/2)} Q${x+w},${y} ${x+w},${y+Math.min(4,h)} V${T+ih} Z" fill="#4f9cf0"/>`;
+    if(i%every===0)b+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="#5d7189">${esc(xLabels(d,i))}</text>`;
+    hit+=`<rect data-i="${i}" x="${L+i*bw}" y="${T}" width="${bw}" height="${ih}" fill="transparent"/>`});
+  el.querySelector('svg')&&el.querySelector('svg').remove();
+  el.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${g}<line x1="${L}" x2="${W-R}" y1="${T+ih}" y2="${T+ih}" stroke="#2c3d52"/>${b}${hit}</svg>`);
+  const tip=el.querySelector('.tip'),svg=el.querySelector('svg');
+  svg.onmousemove=e=>{const r=e.target.closest('rect[data-i]');if(!r){tip.style.display='none';return}const i=+r.dataset.i;const box=el.getBoundingClientRect(),rb=r.getBoundingClientRect();
+    tip.innerHTML=tipText(data[i]);tip.style.display='block';tip.style.left=(rb.left-box.left+rb.width/2)+'px';tip.style.top=(e.clientY-box.top)+'px'};
+  svg.onmouseleave=()=>tip.style.display='none';
+}
+
+let LAST=null;addEventListener('resize',()=>{clearTimeout(window.__rz);window.__rz=setTimeout(()=>LAST&&render(LAST),150)});
+function render(j){LAST=j;
+  const T=j.totals;
+  const k=(lab,v,s)=>`<div class="kpi"><div class="k">${lab}</div><div class="v">${v}</div><div class="s">${s||'&nbsp;'}</div></div>`;
+  $('#kpis').innerHTML=k('Visitors',T.visitors.toLocaleString(),T.returning?`${T.returning} came back on another day`:'unique browsers')+k('Visits',T.sessions.toLocaleString(),'sessions (30 min gap = new)')+k('Page loads',T.pageviews.toLocaleString(),'')+k('Tab views',T.tabViews.toLocaleString(),T.sessions?`${(T.tabViews/T.sessions).toFixed(1)} per visit`:'')+k('Clicks',T.clicks.toLocaleString(),T.sessions?`${(T.clicks/T.sessions).toFixed(1)} per visit`:'')+k('Avg visit length',dur(T.avgSessionSec),'');
+  const dfmt=d=>{const [y,m,dd]=d.split('-');return new Date(+y,+m-1,+dd).toLocaleDateString([], {month:'short',day:'numeric'})};
+  if(j.range.days===1){$('#dtitle').textContent='Visits by hour (last 24 hours, Eastern)'}else $('#dtitle').textContent='Visitors per day';
+  if(j.range.days===1){
+    const now=j.range.now;const hrs=[];for(let i=23;i>=0;i--){const t=now-i*36e5;hrs.push({t,n:0})}
+    j.recent.filter(e=>e.k==='pv').forEach(e=>{const i=23-Math.floor((now-e.t)/36e5);if(hrs[i])hrs[i].n++});
+    bars($('#daily'),hrs,{label:'Page loads per hour',value:d=>d.n,xLabels:d=>new Date(d.t).toLocaleTimeString([], {hour:'numeric'}),tipText:d=>`<b>${new Date(d.t).toLocaleTimeString([], {hour:'numeric'})}</b><br>${d.n} page load${d.n===1?'':'s'}`});
+  }else bars($('#daily'),j.daily,{label:'Visitors per day',value:d=>d.visitors,xLabels:d=>dfmt(d.day),tipText:d=>`<b>${dfmt(d.day)}</b><br>${d.visitors} visitor${d.visitors===1?'':'s'} · ${d.sessions} visit${d.sessions===1?'':'s'} · ${d.clicks} click${d.clicks===1?'':'s'}`});
+  bars($('#hours'),j.hours.map((n,h)=>({h,n})),{label:'Page loads by hour of day',value:d=>d.n,xLabels:d=>d.h%3===0?(d.h===0?'12a':d.h<12?d.h+'a':d.h===12?'12p':(d.h-12)+'p'):'',tipText:d=>`<b>${d.h===0?'12 AM':d.h<12?d.h+' AM':d.h===12?'12 PM':(d.h-12)+' PM'}</b><br>${d.n} page load${d.n===1?'':'s'}`});
+  list('#tabs',j.tabs,nm);
+  list('#clicks',j.clicks,x=>{const i=x.indexOf(' › ');return i>0?nm(x.slice(0,i))+' › '+x.slice(i+3):x});
+  list('#devices',j.devices,d=>({phone:'📱 Phone',tablet:'📟 Tablet',desktop:'🖥️ Desktop'}[d]||d));
+  list('#refs',j.referrers);
+  list('#geo',j.countries);
+  list('#regions',j.regions,r=>'US · '+r);
+  const KL={pv:'Opened site',view:'Viewed tab',click:'Clicked',end:'Left / hid page'};
+  $('#recent').innerHTML=j.recent.length?j.recent.map(e=>`<tr><td style="white-space:nowrap">${new Date(e.t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</td><td><span class="pill k-${e.k}">${KL[e.k]||e.k}</span></td><td>${e.k==='view'?esc(nm(e.tab)):e.k==='click'?esc((e.tab?nm(e.tab)+' › ':'')+e.x):''}</td><td class="hide-sm">${esc(e.d)}</td><td class="hide-sm">${esc(e.where)}</td><td class="hide-sm muted">#${esc(e.v)}</td></tr>`).join(''):'<tr><td colspan="6" class="muted">No activity in this range yet.</td></tr>';
+}
+meBtn();
+if(KEY)load();
+</script>
+</body>
+</html>
