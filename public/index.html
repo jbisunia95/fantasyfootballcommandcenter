@@ -230,11 +230,11 @@ input:focus,select:focus{border-color:var(--accent)}
 </style>
 </head>
 <body>
-<div id="cowboys" class="cbx" role="dialog" aria-modal="true" aria-labelledby="cbx-t">
+<div id="cowboys" class="cbx" role="dialog" aria-modal="true" aria-labelledby="cbx-t" hidden>
   <div class="cbx-card">
-    <div class="cbx-star" aria-hidden="true">★</div>
-    <h2 id="cbx-t">The Cowboys Fucking Suck</h2>
-    <div class="cbx-btns"><button class="btn" data-track="Cowboys popup: I agree">I agree</button><button class="btn primary" data-track="Cowboys popup: Facts">Facts</button></div>
+    <div class="cbx-star" aria-hidden="true" hidden>★</div>
+    <h2 id="cbx-t"></h2>
+    <div class="cbx-btns"></div>
   </div>
 </div>
 
@@ -253,7 +253,7 @@ input:focus,select:focus{border-color:var(--accent)}
       </div>
     </div>
   </header>
-  <div class="mnav"><label for="tabsel">Menu</label><select id="tabsel"><option value="overview">Overview</option><option value="players">Player Stats</option><option value="opportunity">Opportunity</option><option value="trends">Trends</option><option value="compare">Compare</option><option value="startsit">Start / Sit</option><option value="trade">Trade Grader</option><option value="waivers">Waivers</option><option value="insights">Insights</option><option value="boombust">Boom/Bust</option><option value="matchups">Matchups</option><option value="betting">Betting</option><option value="draft">Draft Prep</option></select></div>
+  <div class="mnav"><label for="tabsel">Menu</label><select id="tabsel"><option value="overview">Overview</option><option value="players">Player Stats</option><option value="opportunity">Opportunity</option><option value="trends">Trends</option><option value="compare">Compare</option><option value="startsit">Start / Sit</option><option value="trade">Trade</option><option value="waivers">Waivers</option><option value="insights">Insights</option><option value="boombust">Boom/Bust</option><option value="matchups">Matchups</option><option value="betting">Betting</option><option value="draft">Draft Prep</option></select></div>
   <nav class="tabs" id="tabs">
     <button data-t="overview" class="on">Overview</button>
     <button data-t="players">Player Stats</button>
@@ -261,7 +261,7 @@ input:focus,select:focus{border-color:var(--accent)}
     <button data-t="trends">Trends</button>
     <button data-t="compare">Compare</button>
     <button data-t="startsit">Start / Sit</button>
-    <button data-t="trade">Trade Grader</button>
+    <button data-t="trade">Trade</button>
     <button data-t="waivers">Waivers</button>
     <button data-t="insights">Insights</button>
     <button data-t="boombust">Boom/Bust</button>
@@ -2040,13 +2040,23 @@ function renderRisky(){
 $('#risky-btn').addEventListener('click',()=>{const b=$('#risky');b.hidden=!b.hidden;$('#risky-btn').setAttribute('aria-expanded',String(!b.hidden));renderRisky();if(!b.hidden)b.scrollIntoView({behavior:'smooth',block:'nearest'})});
 
 
-// ---------- welcome pop-up ----------
-(()=>{const m=document.getElementById('cowboys');if(!m)return;const prev=document.activeElement;
+// ---------- pop-up messages (managed from the private tracker page) ----------
+(async()=>{const m=document.getElementById('cowboys');if(!m)return;
+  const FALLBACK={id:'cowboys',text:'The Cowboys Fucking Suck',options:['I agree','Facts'],freq:'every'};
+  let p=null,live=false;
+  try{const r=await fetch('/api/popup',{cache:'no-store'});if(r.ok&&(r.headers.get('content-type')||'').includes('json')){p=(await r.json()).popup;live=true}}catch(e){}
+  if(!live)p=FALLBACK;if(!p||!p.options||!p.options.length)return;
+  let v=null,mute=false;try{v=localStorage.getItem('ffcc_vid');if(!v){v=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);localStorage.setItem('ffcc_vid',v)}mute=localStorage.getItem('ffcc_notrack')==='1';if(p.freq==='once'&&localStorage.getItem('ffcc_pop_'+p.id))return;localStorage.setItem('ffcc_pop_'+p.id,'1')}catch(e){}
+  const send=opt=>{if(!live||mute||!v)return;const body=JSON.stringify({id:p.id,v,opt});try{if(navigator.sendBeacon&&navigator.sendBeacon('/api/popup',new Blob([body],{type:'application/json'})))return}catch(e){}fetch('/api/popup',{method:'POST',body,headers:{'content-type':'application/json'},keepalive:true}).catch(()=>{})};
+  m.querySelector('#cbx-t').textContent=p.text;
+  m.querySelector('.cbx-star').hidden=!/cowboys/i.test(p.text);
+  const box=m.querySelector('.cbx-btns');box.innerHTML='';
+  p.options.forEach((o,i)=>{const b=document.createElement('button');b.className='btn'+(i===p.options.length-1?' primary':'');b.textContent=o;b.dataset.track='Pop-up: '+o;b.onclick=()=>{send(i);close()};box.appendChild(b)});
+  const prev=document.activeElement;
   const close=()=>{m.hidden=true;document.body.style.overflow='';if(prev&&prev.focus)prev.focus()};
-  document.body.style.overflow='hidden';
-  m.querySelectorAll('button').forEach(b=>b.addEventListener('click',close));
-  m.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){const bs=[...m.querySelectorAll('button')];const i=bs.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();bs[bs.length-1].focus()}else if(!e.shiftKey&&i===bs.length-1){e.preventDefault();bs[0].focus()}}});
-  setTimeout(()=>m.querySelector('.btn.primary').focus(),50)})();
+  m.hidden=false;document.body.style.overflow='hidden';send('view');
+  m.addEventListener('keydown',e=>{if(e.key==='Escape'){send(-1);close()}if(e.key==='Tab'){const bs=[...m.querySelectorAll('button')];const i=bs.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();bs[bs.length-1].focus()}else if(!e.shiftKey&&i===bs.length-1){e.preventDefault();bs[0].focus()}}});
+  setTimeout(()=>{const pb=m.querySelector('.btn.primary');if(pb)pb.focus()},50)})();
 
 // ---------- wiring ----------
 function segBind(sel,fn){$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(sel+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})}
