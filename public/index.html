@@ -318,14 +318,15 @@ input:focus,select:focus{border-color:var(--accent)}
   <!-- TRENDS -->
   <section class="view" id="v-trends">
     <div class="filters">
+      <div class="seg" id="t-range"><button data-v="season">Season</button><button data-v="l3">Last 3 weeks</button><button data-v="last">Last week</button></div>
       <div class="seg" id="t-pos"><button data-v="ALL" class="on">All</button><button data-v="QB">QB</button><button data-v="RB">RB</button><button data-v="WR">WR</button><button data-v="TE">TE</button></div>
-      <span class="muted" style="font-size:12px">Min. 4 games played. “Usage” = targets + carries per game.</span>
     </div>
+    <div class="muted" style="font-size:12px;margin:-4px 0 12px" id="t-desc"></div>
     <div class="grid g2">
-      <div class="card"><h3>Biggest risers <small>points: last 3 vs season</small></h3><div class="list" id="t-up"></div></div>
-      <div class="card"><h3>Biggest fallers <small>points: last 3 vs season</small></h3><div class="list" id="t-down"></div></div>
-      <div class="card"><h3>Usage climbing <small>opportunities: last 3 vs season</small></h3><div class="list" id="t-uup"></div></div>
-      <div class="card"><h3>Most consistent <small>lowest week-to-week swing, among top scorers</small></h3><div class="list" id="t-cons"></div></div>
+      <div class="card"><h3>Biggest risers <small class="t-sub">points per game</small></h3><div class="list" id="t-up"></div></div>
+      <div class="card"><h3>Biggest fallers <small class="t-sub">points per game</small></h3><div class="list" id="t-down"></div></div>
+      <div class="card"><h3>Usage climbing <small class="t-subu">targets + carries per game</small></h3><div class="list" id="t-uup"></div></div>
+      <div class="card"><h3>Most consistent <small id="t-csub">smallest week-to-week swings, among top scorers</small></h3><div class="list" id="t-cons"></div></div>
     </div>
   </section>
 
@@ -888,16 +889,40 @@ segBind('#p-pos',v=>{pPos=v;renderPlayers()});
 
 // ---------- trends ----------
 let tPos='ALL';
+let tRange=store.get('tRange','l3');
+function trendSplit(p){
+  // returns {base, recent, bU, rU, nR, nB} comparing a recent window with the rest of the season
+  const gs=p.weeks.map((g,i)=>g?{w:i+1,pt:pts(g),op:g.opp}:null).filter(Boolean).filter(x=>x.w<=CT||META.partialTeams.includes(p.team));
+  let R,B;
+  if(tRange==='season'){const half=Math.floor(gs.length/2);B=gs.slice(0,half);R=gs.slice(half)}
+  else{const ws=tRange==='last'?[CT]:[CT-2,CT-1,CT];R=gs.filter(x=>ws.includes(x.w));B=gs.filter(x=>!ws.includes(x.w))}
+  const av=(a,k)=>a.length?a.reduce((s,x)=>s+x[k],0)/a.length:0;
+  return {base:av(B,'pt'),recent:av(R,'pt'),bU:av(B,'op'),rU:av(R,'op'),nR:R.length,nB:B.length,R,B};
+}
 function renderTrends(){
-  const e=PLAYERS.filter(p=>p.gp>=4&&(tPos==='ALL'||p.pos===tPos)&&p.avg>=5);
-  const ext=p=>`<span class="muted" style="font-size:12px">${f1(p.avg)} → ${f1(p.l3)}</span>`;
-  $('#t-up').innerHTML=[...e].sort((a,b)=>b.trend-a.trend).slice(0,10).map(p=>rowHTML(p,`<span class="up">${sgn(p.trend)}</span>`,ext(p)+sparkline(p,66,20))).join('');
-  $('#t-down').innerHTML=[...e].sort((a,b)=>a.trend-b.trend).slice(0,10).map(p=>rowHTML(p,`<span class="down">${sgn(p.trend)}</span>`,ext(p)+sparkline(p,66,20))).join('');
-  $('#t-uup').innerHTML=[...e].sort((a,b)=>b.uTrend-a.uTrend).slice(0,10).map(p=>rowHTML(p,`<span class="up">${sgn(p.uTrend)}</span>`,`<span class="muted" style="font-size:12px">${f1(p.oppAvg)} → ${f1(p.oppL3)} opps</span>`)).join('');
-  const top=[...e].filter(p=>p.gp>=6).sort((a,b)=>b.avg-a.avg).slice(0,40);
-  $('#t-cons').innerHTML=top.sort((a,b)=>a.sd/a.avg-b.sd/b.avg).slice(0,10).map(p=>rowHTML(p,`±${f1(p.sd)}`,`<span class="muted" style="font-size:12px">${f1(p.avg)} avg · floor ${f1(p.lo)}</span>`)).join('');
+  $$('#t-range button').forEach(b=>b.classList.toggle('on',b.dataset.v===tRange));
+  const minR=tRange==='season'?2:tRange==='last'?1:2;
+  const lbl=tRange==='season'?['1st half','2nd half']:tRange==='last'?['rest of season',`Week ${CT}`]:['before',`Wk ${Math.max(1,CT-2)}–${CT}`];
+  $('#t-desc').textContent=tRange==='season'?'First half of each player’s games vs. second half: who has steadily improved or faded. Min. 4 games played.'
+    :tRange==='last'?`Week ${CT} vs. the rest of the season: one-week breakouts and duds. Players must have played Week ${CT}; min. 4 games.`
+    :`Weeks ${Math.max(1,CT-2)}–${CT} vs. the rest of the season. Min. 4 games played, 2 in the window.`;
+  $$('.t-sub').forEach(s=>s.textContent=`points: ${lbl[1]} vs ${lbl[0]}`);$$('.t-subu').forEach(s=>s.textContent=`targets + carries: ${lbl[1]} vs ${lbl[0]}`);
+  const e=PLAYERS.filter(p=>p.gp>=4&&(tPos==='ALL'||p.pos===tPos)&&p.avg>=5).map(p=>({p,...trendSplit(p)})).filter(x=>x.nR>=minR&&x.nB>=1).map(x=>({...x,d:x.recent-x.base,du:x.rU-x.bU}));
+  const ext=x=>`<span class="muted" style="font-size:12px">${f1(x.base)} → ${f1(x.recent)}</span>`;
+  const n=v=>sgn(v);
+  $('#t-up').innerHTML=[...e].sort((a,b)=>b.d-a.d).slice(0,10).map(x=>rowHTML(x.p,`<span class="up">${n(x.d)}</span>`,ext(x)+sparkline(x.p,66,20))).join('')||'<div class="muted">No players qualify.</div>';
+  $('#t-down').innerHTML=[...e].sort((a,b)=>a.d-b.d).slice(0,10).map(x=>rowHTML(x.p,`<span class="down">${n(x.d)}</span>`,ext(x)+sparkline(x.p,66,20))).join('')||'<div class="muted">No players qualify.</div>';
+  $('#t-uup').innerHTML=[...e].filter(x=>x.p.pos!=='QB'||tPos==='QB').sort((a,b)=>b.du-a.du).slice(0,10).map(x=>rowHTML(x.p,`<span class="up">${n(x.du)}</span>`,`<span class="muted" style="font-size:12px">${f1(x.bU)} → ${f1(x.rU)} opps</span>`)).join('')||'<div class="muted">No players qualify.</div>';
+  // consistency: over the season, or within the recent window when it has enough games
+  const sdOf=a=>{if(a.length<2)return null;const m=a.reduce((s,x)=>s+x.pt,0)/a.length;return {m,sd:Math.sqrt(a.reduce((s,x)=>s+(x.pt-m)**2,0)/a.length),lo:Math.min(...a.map(x=>x.pt))}};
+  const useWin=tRange==='season';
+  $('#t-csub').textContent=useWin?'smallest week-to-week swings in the 2nd half, among top scorers':'smallest week-to-week swings all season, among top scorers';
+  const cands=(useWin?e.map(x=>({p:x.p,s:sdOf(x.R)})):PLAYERS.filter(p=>p.gp>=6&&(tPos==='ALL'||p.pos===tPos)&&p.avg>=5).map(p=>({p,s:{m:p.avg,sd:p.sd,lo:p.lo}}))).filter(x=>x.s&&x.s.m>0);
+  const top=cands.sort((a,b)=>b.s.m-a.s.m).slice(0,40);
+  $('#t-cons').innerHTML=top.sort((a,b)=>a.s.sd/a.s.m-b.s.sd/b.s.m).slice(0,10).map(x=>rowHTML(x.p,`±${f1(x.s.sd)}`,`<span class="muted" style="font-size:12px">${f1(x.s.m)} avg · floor ${f1(x.s.lo)}</span>`)).join('')||'<div class="muted">No players qualify.</div>';
 }
 segBind('#t-pos',v=>{tPos=v;renderTrends()});
+segBind('#t-range',v=>{tRange=v;store.set('tRange',v);renderTrends()});
 
 // ---------- autocomplete ----------
 function autocomplete(input,onPick){
