@@ -186,6 +186,15 @@ input:focus,select:focus{border-color:var(--accent)}
 .hcr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}.hcr:last-child{border-bottom:0}.hcr .st{font-size:12.5px;text-align:right;white-space:nowrap}
 .chip.lock{border-color:var(--bad);background:rgba(217,96,79,.1)}.chip.blk{border-color:var(--warn);background:rgba(232,182,73,.1)}.chip.tg{cursor:pointer;user-select:none}
 .pk{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;background:#2a2340;color:#c9b6ff;margin-right:4px}
+
+.cbx{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,8,12,.72);backdrop-filter:blur(3px)}
+.cbx[hidden]{display:none}
+.cbx-card{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:26px 24px 22px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:cbxIn .18s ease-out}
+.cbx-star{font-size:34px;color:#7f8fa3;line-height:1;margin-bottom:6px;text-decoration:line-through;text-decoration-color:var(--bad);text-decoration-thickness:3px}
+.cbx-card h2{margin:0 0 18px;font-size:24px;line-height:1.25}
+.cbx-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cbx-btns .btn{min-width:120px;padding:10px 16px;font-size:15px}
+@keyframes cbxIn{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
 @media (max-width:700px){.kpis4{grid-template-columns:repeat(2,minmax(0,1fr))} #bt-form{grid-template-columns:1fr 1fr!important} #bt-form label:first-child{grid-column:1/-1}}
 @media (max-width:700px){.tf{grid-template-columns:1fr}.tf .sides{grid-template-columns:1fr}}
 @media (max-width:700px){
@@ -221,6 +230,14 @@ input:focus,select:focus{border-color:var(--accent)}
 </style>
 </head>
 <body>
+<div id="cowboys" class="cbx" role="dialog" aria-modal="true" aria-labelledby="cbx-t">
+  <div class="cbx-card">
+    <div class="cbx-star" aria-hidden="true">★</div>
+    <h2 id="cbx-t">The Cowboys Fucking Suck</h2>
+    <div class="cbx-btns"><button class="btn" data-track="Cowboys popup: I agree">I agree</button><button class="btn primary" data-track="Cowboys popup: Facts">Facts</button></div>
+  </div>
+</div>
+
 <div class="wrap">
   <header class="top">
     <div>
@@ -2022,6 +2039,15 @@ function renderRisky(){
 }
 $('#risky-btn').addEventListener('click',()=>{const b=$('#risky');b.hidden=!b.hidden;$('#risky-btn').setAttribute('aria-expanded',String(!b.hidden));renderRisky();if(!b.hidden)b.scrollIntoView({behavior:'smooth',block:'nearest'})});
 
+
+// ---------- welcome pop-up ----------
+(()=>{const m=document.getElementById('cowboys');if(!m)return;const prev=document.activeElement;
+  const close=()=>{m.hidden=true;document.body.style.overflow='';if(prev&&prev.focus)prev.focus()};
+  document.body.style.overflow='hidden';
+  m.querySelectorAll('button').forEach(b=>b.addEventListener('click',close));
+  m.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Tab'){const bs=[...m.querySelectorAll('button')];const i=bs.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();bs[bs.length-1].focus()}else if(!e.shiftKey&&i===bs.length-1){e.preventDefault();bs[0].focus()}}});
+  setTimeout(()=>m.querySelector('.btn.primary').focus(),50)})();
+
 // ---------- wiring ----------
 function segBind(sel,fn){$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(sel+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})}
 function go(t){setTimeout(()=>{if(t==='compare'&&typeof renderCompare==='function')renderCompare();if(t==='betting'&&typeof renderTracker==='function')renderTracker()},0);const ts=document.getElementById('tabsel');if(ts)ts.value=t;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));try{history.replaceState(null,'','#'+t)}catch(e){}}
@@ -2036,6 +2062,7 @@ $('#dvp-range').textContent=`Weeks 1–${META.completeThrough}`;
 renderAll();mobilizeTables();
 })();
 </script>
+
 <script src="t.js" defer></script>
 </body>
 </html>
