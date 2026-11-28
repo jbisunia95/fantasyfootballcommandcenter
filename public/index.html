@@ -40,7 +40,7 @@ nav.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
 .g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g2,.g3{grid-template-columns:1fr}}
 .ns{display:none}
-@media(max-width:700px){.list .row .nf,.hcr .nf,.rk .nf{display:none}.list .row .ns,.hcr .ns,.rk .ns{display:inline}}
+@media(max-width:700px){.list .row .nf,.hcr .nf,.rk .nf,.taxi .nf{display:none}.list .row .ns,.hcr .ns,.rk .ns,.taxi .ns{display:inline}}
 @media(max-width:560px){#leaders{grid-template-columns:1fr}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 .card h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:700}
@@ -73,6 +73,7 @@ input:focus,select:focus{border-color:var(--accent)}
 .btn.sm{padding:4px 9px;font-size:12px}
 .taxi .slot .tx{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
 .taxi .slot .tx.last{border-color:var(--warn);color:var(--warn)}.taxi .slot .tx.bad{border-color:var(--bad);color:var(--bad)}
+.chip .txb{font-size:10px;font-weight:700;letter-spacing:.04em;padding:0 5px;border-radius:4px;border:1px solid var(--line2);color:var(--ink2)}.chip.txc{border-style:dashed}
 .chip .mv{background:none;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);cursor:pointer;font-size:10.5px;padding:0 6px;line-height:16px}
 .x{background:none;border:0;color:var(--ink3);cursor:pointer;font-size:16px;padding:0 4px}
 .x:hover{color:var(--bad)}
@@ -136,7 +137,10 @@ input:focus,select:focus{border-color:var(--accent)}
 
 .mnav{display:none;margin-bottom:16px;position:relative}
 .mnav label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);margin-bottom:5px}
-.mnav select{width:100%;appearance:none;-webkit-appearance:none;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238aa0b8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line2);border-radius:10px;color:var(--ink);font-size:16px;font-weight:700;padding:12px 40px 12px 14px}
+#tabmenu{position:absolute;left:0;right:0;top:100%;margin-top:6px;z-index:60;background:var(--panel);border:1px solid var(--line2);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.5);padding:6px;max-height:70vh;overflow:auto}
+#tabmenu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font-size:16px;font-weight:600;padding:12px 12px;border-radius:8px;cursor:pointer}
+#tabbtn{text-align:left;cursor:pointer}#tabmenu button.on{background:var(--panel2);color:var(--accent)}#tabmenu button:active{background:var(--panel2)}
+.mnav select,#tabbtn{width:100%;appearance:none;-webkit-appearance:none;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238aa0b8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line2);border-radius:10px;color:var(--ink);font-size:16px;font-weight:700;padding:12px 40px 12px 14px}
 .opp-hero{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .opp-hero .st{background:var(--bg,#0b1016);border:1px solid var(--line);border-radius:10px;padding:12px}
 .opp-hero .st .v{font-size:26px;font-weight:800}
@@ -259,7 +263,7 @@ input:focus,select:focus{border-color:var(--accent)}
       </div>
     </div>
   </header>
-  <div class="mnav"><label for="tabsel">Menu</label><select id="tabsel"><option value="overview">Overview</option><option value="players">Player Stats</option><option value="opportunity">Opportunity</option><option value="trends">Trends</option><option value="compare">Compare</option><option value="startsit">Start / Sit</option><option value="trade">Trade</option><option value="waivers">Waivers</option><option value="insights">Insights</option><option value="boombust">Boom/Bust</option><option value="matchups">Matchups</option><option value="betting">Betting</option><option value="draft">Draft Prep</option></select></div>
+  <div class="mnav"><label id="tabsel-l">Menu</label><button type="button" id="tabbtn" aria-haspopup="true" aria-expanded="false" aria-labelledby="tabsel-l tabbtn">Overview</button><div id="tabmenu" role="menu" hidden></div><select id="tabsel" hidden tabindex="-1" aria-hidden="true"><option value="overview">Overview</option><option value="players">Player Stats</option><option value="opportunity">Opportunity</option><option value="trends">Trends</option><option value="compare">Compare</option><option value="startsit">Start / Sit</option><option value="trade">Trade</option><option value="waivers">Waivers</option><option value="insights">Insights</option><option value="boombust">Boom/Bust</option><option value="matchups">Matchups</option><option value="betting">Betting</option><option value="draft">Draft Prep</option></select></div>
   <nav class="tabs" id="tabs">
     <button data-t="overview" class="on">Overview</button>
     <button data-t="players">Player Stats</button>
@@ -379,13 +383,6 @@ input:focus,select:focus{border-color:var(--accent)}
           <button class="btn ghost sm" id="rost-clear">Clear roster</button>
           <button class="btn ghost sm" id="rost-sample">Load sample roster</button>
         </div>
-        <div class="taxi" id="taxi-box">
-          <h3 style="margin-top:18px">Taxi squad <small id="taxi-note"></small></h3>
-          <div class="muted" style="font-size:12px;margin:-4px 0 8px">Rookies and 2nd-year players only: a player can stay on the taxi squad through his 2nd season. Taxi players are left out of your recommended lineup.</div>
-          <div class="ac" id="taxi-add-wrap" style="margin-bottom:8px"><input type="text" id="taxi-add" aria-label="Add a player to your taxi squad" placeholder="Add a rookie or 2nd-year player…" style="width:100%" autocomplete="off"><div class="acl" id="taxi-acl"></div></div>
-          <div id="taxi-msg" role="status" style="font-size:12px;color:var(--warn);min-height:0"></div>
-          <div id="taxi-list"></div>
-        </div>
         <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px">
           <span class="pill">Lineup</span>
           QB <input type="number" id="s-QB" min="0" max="2" value="1" style="width:52px">
@@ -411,6 +408,13 @@ input:focus,select:focus{border-color:var(--accent)}
         <div class="legend" style="margin-top:8px;font-size:12px;gap:14px;display:flex;flex-wrap:wrap;color:var(--ink2)"><span><svg width="12" height="10" viewBox="0 0 14 10" fill="none" stroke="var(--good)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M2 7 L7 3 L12 7"/></svg> rising / <svg width="12" height="10" viewBox="0 0 14 10" fill="none" stroke="var(--bad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M2 3 L7 7 L12 3"/></svg> falling: last 3 games vs. season average. 1 to 3 arrows = slight, strong, big. <b style="color:var(--warn)">–</b> = holding steady.</span></div>
         <h3 style="margin-top:16px">Bench</h3>
         <div id="bench"></div>
+        <div class="taxi" id="taxi-box">
+          <h3 style="margin-top:16px">Taxi squad <small id="taxi-note"></small></h3>
+          <div class="muted" style="font-size:12px;margin:-4px 0 8px">Rookies and 2nd-year players only: a player can stay on the taxi squad through his 2nd season. Taxi players are left out of your recommended lineup.</div>
+          <div class="ac" id="taxi-add-wrap" style="margin-bottom:8px"><input type="text" id="taxi-add" aria-label="Add a player to your taxi squad" placeholder="Add a rookie or 2nd-year player…" style="width:100%" autocomplete="off"><div class="acl" id="taxi-acl"></div></div>
+          <div id="taxi-msg" role="status" style="font-size:12px;color:var(--warn);min-height:0"></div>
+          <div id="taxi-list"></div>
+        </div>
       </div>
     </div>
     <div class="card" style="margin-top:14px">
@@ -990,7 +994,7 @@ function addRoster(id){const p=BYID[id];if(!T().roster.includes(p.name)){T().ros
 autocomplete($('#rost-add'),(p,inp)=>{addRoster(p.id);inp.value=''});
 $('#rost-clear').onclick=()=>{T().roster=[];T().sample=false;saveTeams();renderStartSit()};
 $('#rost-sample').onclick=()=>{T().roster=[...SAMPLE];T().sample=true;saveTeams();renderStartSit()};
-$('#rost-chips').addEventListener('click',e=>{const tb=e.target.closest('[data-taxi]');if(tb){e.stopPropagation();const p=PLAYERS.find(x=>x.name===tb.dataset.taxi);if(p)addTaxi(p);return}const b=e.target.closest('[data-rm]');if(b){T().roster=T().roster.filter(n=>n!==b.dataset.rm);T().sample=false;saveTeams();renderStartSit()}});
+$('#rost-chips').addEventListener('click',e=>{const tb=e.target.closest('[data-taxi]');if(tb){e.stopPropagation();const p=PLAYERS.find(x=>x.name===tb.dataset.taxi);if(p)addTaxi(p);return}const b=e.target.closest('[data-rm]');if(b){T().roster=T().roster.filter(n=>n!==b.dataset.rm);T().taxi=(T().taxi||[]).filter(n=>n!==b.dataset.rm);T().sample=false;saveTeams();renderStartSit()}});
 ['QB','RB','WR','TE','FLEX'].forEach(k=>$('#s-'+k).addEventListener('change',e=>{T().slots[k]=+e.target.value;saveTeams();renderStartSit()}));
 $('#s-SF').addEventListener('change',e=>{T().slots.SF=e.target.checked;saveTeams();renderStartSit()});
 segBind('#s-week',v=>{sWeek=+v;renderStartSit()});
@@ -1024,7 +1028,8 @@ function renderStartSit(){
   $('#rost-add-wrap').style.display=syn?'none':'';$('#rost-btns').style.display=syn?'none':'flex';
   ['QB','RB','WR','TE','FLEX','SF'].forEach(k=>{$('#s-'+k).disabled=syn});
   const rb=$('#slp-resync');if(rb)rb.onclick=()=>{rb.textContent='Syncing…';T().sl.at=0;resyncAll(true)};
-  $('#rost-chips').innerHTML=rp.map(p=>`<span class="chip" data-pid="${p.id}">${posTag(p)} ${esc(p.name)}${injTag(p)}${!syn&&taxiOK(p)?`<button class="mv" data-taxi="${esc(p.name)}" title="Move to taxi squad">Taxi</button>`:''}${syn?'':`<button class="x" data-rm="${esc(p.name)}" aria-label="Remove ${esc(p.name)}">×</button>`}</span>`).join('')||'<span class="muted">Add players above to get start/sit recommendations.</span>';
+  const txp=(T().taxi||[]).map(n=>PLAYERS.find(p=>p.name===n)).filter(Boolean);
+  $('#rost-chips').innerHTML=(rp.map(p=>`<span class="chip" data-pid="${p.id}">${posTag(p)} ${esc(p.name)}${injTag(p)}${!syn&&taxiOK(p)?`<button class="mv" data-taxi="${esc(p.name)}" title="Move to taxi squad">Taxi</button>`:''}${syn?'':`<button class="x" data-rm="${esc(p.name)}" aria-label="Remove ${esc(p.name)}">×</button>`}</span>`).join('')+txp.map(p=>`<span class="chip txc" data-pid="${p.id}" title="On your taxi squad">${posTag(p)} ${esc(p.name)}${injTag(p)}<span class="txb">TX</span>${syn?'':`<button class="x" data-rm="${esc(p.name)}" aria-label="Remove ${esc(p.name)}">×</button>`}</span>`).join(''))||'<span class="muted">Add players above to get start/sit recommendations.</span>';
   const scored=rp.map(p=>({p,...startScore(p,sWeek)}));
   scored.sort((a,b)=>b.score-a.score);
   const used=new Set();const slots=[];
@@ -1573,6 +1578,17 @@ segBind('#op-pos',v=>{opPos=v;renderOpportunity()});
 segBind('#op-range',v=>{opRange=v;store.set('opRange',v);renderOpportunity()});
 $('#op-ww').addEventListener('change',e=>{opWW=e.target.checked;store.set('opWW',opWW);renderOpportunity()});
 $('#tabsel').addEventListener('change',e=>go(e.target.value));
+(()=>{const sel=$('#tabsel'),btn=$('#tabbtn'),menu=$('#tabmenu');
+  const close=()=>{menu.hidden=true;btn.setAttribute('aria-expanded','false')};
+  const sync=()=>{const o=sel.options[sel.selectedIndex];btn.textContent=o?o.text:'Menu'};
+  btn.onclick=e=>{e.stopPropagation();if(!menu.hidden){close();return}
+    menu.innerHTML=[...sel.options].map(o=>`<button type="button" role="menuitem" data-go="${o.value}" class="${o.value===sel.value?'on':''}">${o.text}</button>`).join('');
+    menu.hidden=false;btn.setAttribute('aria-expanded','true');const on=menu.querySelector('.on');if(on)on.focus()};
+  menu.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;close();go(b.dataset.go);sync();btn.focus()});
+  document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('.mnav'))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();btn.focus()}});
+  new MutationObserver(sync).observe(sel,{attributes:true,childList:true});sel.addEventListener('change',sync);
+  sync()})();
 
 
 // ---------- boom/bust ----------
@@ -2122,7 +2138,7 @@ $('#risky-btn').addEventListener('click',()=>{const b=$('#risky');b.hidden=!b.hi
 
 // ---------- wiring ----------
 function segBind(sel,fn){$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(sel+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})}
-function go(t){setTimeout(()=>{if(t==='compare'&&typeof renderCompare==='function')renderCompare();if(t==='betting'&&typeof renderTracker==='function')renderTracker()},0);const ts=document.getElementById('tabsel');if(ts)ts.value=t;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));try{history.replaceState(null,'','#'+t)}catch(e){}}
+function go(t){setTimeout(()=>{if(t==='compare'&&typeof renderCompare==='function')renderCompare();if(t==='betting'&&typeof renderTracker==='function')renderTracker()},0);const ts=document.getElementById('tabsel');if(ts){ts.value=t;const tb=document.getElementById('tabbtn'),o=ts.options[ts.selectedIndex];if(tb&&o)tb.textContent=o.text}$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));try{history.replaceState(null,'','#'+t)}catch(e){}}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
 segBind('#scoring',v=>{SC=+v;store.set('sc',SC);renderAll();});
 function renderAll(){compute();renderOverview();renderPlayers();renderTrends();renderStartSit();renderH2H();renderTrade();renderTradeFinder(false);renderWaivers();renderMatchups();renderPlayoffs();renderInsights();renderCompare();renderBoomBust();renderOpportunity();renderBetting();renderDraft();if(LINES.length){parlay=buildParlay();renderParlay()}}
