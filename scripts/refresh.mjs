@@ -113,6 +113,10 @@ export async function buildPlayerData() {
   const DEPTH = Object.entries(depm).sort().map(([t, l]) => t + ':' + l.sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1]).join(';')).join(' ');
   const ageBy = {};
   for (const o of out) { const p = all[o.id]; if (p && p.age && Object.keys(o.w).length >= 3) (ageBy[p.age] = ageBy[p.age] || []).push(o.n.replace(/[:,]/g, '')); }
+  // seasons in the league (taxi squad eligibility): only players in years 1-2
+  const expBy = {};
+  for (const o of out) { const p = all[o.id]; if (p && p.years_exp != null && p.years_exp <= 1) (expBy[p.years_exp] = expBy[p.years_exp] || []).push(o.n.replace(/[:,;]/g, '')); }
+  const EXP = Object.entries(expBy).map(([a, l]) => a + ':' + l.join(',')).join(';');
   const AGES = Object.entries(ageBy).sort((a, b) => a[0] - b[0]).map(([a, l]) => a + ':' + l.join(',')).join(';');
   // final scores this season (auto-settles tracked bets)
   let FINALS = '';
@@ -139,7 +143,7 @@ export async function buildPlayerData() {
   const meta = { pulled: pulledNow(), completeThrough: CW - 1, currentWeek: CW, partialTeams: [...partial].sort() };
   console.log(`Players: ${rows.length}, week ${CW}, defenses with starters out: ${Object.keys(dinj).length}`);
   return '// Source: Sleeper public API (stats + projections + rosters + defensive injuries).\n' +
-    'window.FF_META = ' + JSON.stringify(meta) + ';\nwindow.FF_DVP = "' + D + '";\nwindow.FF_DEFINJ = ' + JSON.stringify(dinj) + ';\nwindow.FF_RAW = `' + rows.join('\n') + '`;\nwindow.FF_ROUTES = ' + JSON.stringify(ROUTES) + ';\nwindow.FF_TEAMRATE = ' + JSON.stringify(TEAMRATE) + ';\n' + (SCHED ? 'window.FF_SCHED = ' + JSON.stringify(SCHED) + ';\n' : '') + (WX ? 'window.FF_WX = ' + JSON.stringify(WX) + ';\n' : '') + 'window.FF_DEPTH = ' + JSON.stringify(DEPTH) + ';\nwindow.FF_AGES = ' + JSON.stringify(AGES) + ';\n' + (FINALS ? 'window.FF_FINALS = ' + JSON.stringify(FINALS) + ';\n' : '');
+    'window.FF_META = ' + JSON.stringify(meta) + ';\nwindow.FF_DVP = "' + D + '";\nwindow.FF_DEFINJ = ' + JSON.stringify(dinj) + ';\nwindow.FF_RAW = `' + rows.join('\n') + '`;\nwindow.FF_ROUTES = ' + JSON.stringify(ROUTES) + ';\nwindow.FF_TEAMRATE = ' + JSON.stringify(TEAMRATE) + ';\n' + (SCHED ? 'window.FF_SCHED = ' + JSON.stringify(SCHED) + ';\n' : '') + (WX ? 'window.FF_WX = ' + JSON.stringify(WX) + ';\n' : '') + 'window.FF_DEPTH = ' + JSON.stringify(DEPTH) + ';\nwindow.FF_AGES = ' + JSON.stringify(AGES) + ';\nwindow.FF_EXP = ' + JSON.stringify(EXP) + ';\n' + (FINALS ? 'window.FF_FINALS = ' + JSON.stringify(FINALS) + ';\n' : '');
 }
 
 // ---------------- betting (DraftKings via ESPN) ----------------

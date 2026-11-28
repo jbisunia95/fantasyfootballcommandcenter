@@ -39,6 +39,9 @@ nav.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
 .grid{display:grid;gap:14px}.grid>*{min-width:0}
 .g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){.g4{grid-template-columns:1fr 1fr}.g2,.g3{grid-template-columns:1fr}}
+.ns{display:none}
+@media(max-width:700px){.list .row .nf,.hcr .nf,.rk .nf{display:none}.list .row .ns,.hcr .ns,.rk .ns{display:inline}}
+@media(max-width:560px){#leaders{grid-template-columns:1fr}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 .card h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);font-weight:700}
 .card h3 small{text-transform:none;letter-spacing:0;color:var(--ink3);font-weight:500;margin-left:6px}
@@ -68,6 +71,9 @@ input:focus,select:focus{border-color:var(--accent)}
 .btn{background:var(--accent);color:#08111c;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
 .btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line2)}
 .btn.sm{padding:4px 9px;font-size:12px}
+.taxi .slot .tx{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
+.taxi .slot .tx.last{border-color:var(--warn);color:var(--warn)}.taxi .slot .tx.bad{border-color:var(--bad);color:var(--bad)}
+.chip .mv{background:none;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);cursor:pointer;font-size:10.5px;padding:0 6px;line-height:16px}
 .x{background:none;border:0;color:var(--ink3);cursor:pointer;font-size:16px;padding:0 4px}
 .x:hover{color:var(--bad)}
 .scroll{overflow-x:auto}
@@ -373,6 +379,13 @@ input:focus,select:focus{border-color:var(--accent)}
           <button class="btn ghost sm" id="rost-clear">Clear roster</button>
           <button class="btn ghost sm" id="rost-sample">Load sample roster</button>
         </div>
+        <div class="taxi" id="taxi-box">
+          <h3 style="margin-top:18px">Taxi squad <small id="taxi-note"></small></h3>
+          <div class="muted" style="font-size:12px;margin:-4px 0 8px">Rookies and 2nd-year players only: a player can stay on the taxi squad through his 2nd season. Taxi players are left out of your recommended lineup.</div>
+          <div class="ac" id="taxi-add-wrap" style="margin-bottom:8px"><input type="text" id="taxi-add" aria-label="Add a player to your taxi squad" placeholder="Add a rookie or 2nd-year player…" style="width:100%" autocomplete="off"><div class="acl" id="taxi-acl"></div></div>
+          <div id="taxi-msg" role="status" style="font-size:12px;color:var(--warn);min-height:0"></div>
+          <div id="taxi-list"></div>
+        </div>
         <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px">
           <span class="pill">Lineup</span>
           QB <input type="number" id="s-QB" min="0" max="2" value="1" style="width:52px">
@@ -677,7 +690,8 @@ function adjProj(p,w){const v=p.proj[w];if(!v)return 0;return Math.max(0,v-(1-SC
 function injMult(p){return {IR:0,Out:0,Doubtful:.3,Questionable:.88}[p.inj]??1}
 function injTag(p){if(!p.inj)return'';const sh={Questionable:'Q',Doubtful:'D',Out:'OUT',IR:'IR'}[p.inj]||p.inj;return `<span class="inj ${sh==='Q'?'Q':''}">${sh}</span>`}
 function posTag(p){return `<span class="pos ${p.pos}">${p.pos}</span>`}
-function nameHTML(p){return `${posTag(p)} <b>${esc(p.name)}</b><span class="tm">${p.team}</span>${injTag(p)}`}
+function shortName(n){const t=n.split(' ');return t.length<2?n:t[0][0]+'. '+t.slice(1).join(' ')}
+function nameHTML(p){return `${posTag(p)} <b><span class="nf">${esc(p.name)}</span><span class="ns">${esc(shortName(p.name))}</span></b><span class="tm">${p.team}</span>${injTag(p)}`}
 
 // ---------- start/sit engine ----------
 function weekStatus(p,w){
@@ -950,12 +964,33 @@ const T=()=>teams[ti];
 function saveTeams(){store.set('teams',teams);store.set('teamIdx',ti)}
 let sWeek=CW;
 $('#s-week').innerHTML=`<button data-v="${CW}" class="on">Week ${CW}</button><button data-v="${NW}">Week ${NW}</button>`;
-function rosterPlayers(){return T().roster.map(n=>PLAYERS.find(p=>p.name===n)).filter(Boolean)}
+function rosterPlayers(){const tx=new Set(T().taxi||[]);return T().roster.filter(n=>!tx.has(n)).map(n=>PLAYERS.find(p=>p.name===n)).filter(Boolean)}
+const EXP={};(window.FF_EXP||'').split(';').forEach(s=>{const i=s.indexOf(':');if(i<0)return;const a=+s.slice(0,i);s.slice(i+1).split(',').forEach(n=>{if(n)EXP[n]=a})});
+const TAXI_YRS=2;
+function expOf(p){const n=p.name.replace(/[:,]/g,'');return n in EXP?EXP[n]:null}
+function taxiOK(p){const e=expOf(p);return e!=null&&e<TAXI_YRS}
+function taxiTag(p){const e=expOf(p);if(e==null)return '<span class="tx bad">Past the 2-season limit</span>';if(e>=TAXI_YRS)return `<span class="tx bad">Year ${e+1}: past the 2-season limit</span>`;return e===0?'<span class="tx">Rookie · year 1 of 2</span>':'<span class="tx last">Year 2 of 2 · last taxi season</span>'}
+function addTaxi(p){const msg=$('#taxi-msg');const t=T();t.taxi=t.taxi||[];
+  if(!taxiOK(p)){const e=expOf(p);msg.textContent=e==null?`${p.name} isn't a rookie or 2nd-year player, so he can't go on the taxi squad.`:`${p.name} is in year ${e+1}. The taxi squad is only for players in their first ${TAXI_YRS} seasons.`;return}
+  msg.textContent='';if(!t.taxi.includes(p.name))t.taxi.push(p.name);t.roster=t.roster.filter(n=>n!==p.name);t.sample=false;saveTeams();renderStartSit()}
+autocomplete($('#taxi-add'),(p,inp)=>{addTaxi(p);inp.value=''});
+$('#taxi-list').addEventListener('click',e=>{const b=e.target.closest('[data-tx]');if(!b)return;const [act,name]=[b.dataset.tx,b.dataset.n];const t=T();
+  t.taxi=(t.taxi||[]).filter(n=>n!==name);if(act==='up'&&!t.roster.includes(name))t.roster.push(name);$('#taxi-msg').textContent='';saveTeams();renderStartSit()});
+function renderTaxi(){const t=T();const syn=!!t.sl;const tx=(t.taxi||[]).map(n=>PLAYERS.find(p=>p.name===n)||{name:n,missing:1});
+  const cap=syn&&t.sl.taxiSlots!=null?t.sl.taxiSlots:null;
+  $('#taxi-note').textContent=cap!=null?(cap?`${tx.length}/${cap} spots · from Sleeper`:'· this league has no taxi squad'):(tx.length?`${tx.length} player${tx.length>1?'s':''}`:'');
+  $('#taxi-add-wrap').style.display=syn?'none':'';
+  $('#taxi-list').innerHTML=tx.map(p=>p.missing?`<div class="slot"><span class="lab">TX</span><span>${esc(p.name)} <span class="muted">(not in the player pool)</span></span><span></span></div>`:
+    `<div class="slot" data-pid="${p.id}"><span class="lab">TX</span><div style="min-width:0">${nameHTML(p)}<div class="why" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${taxiTag(p)}<span>${f1(p.avg)} pts/g</span></div></div><div style="display:flex;gap:6px;justify-content:flex-end">${syn?'':`<button class="btn ghost sm" data-tx="up" data-n="${esc(p.name)}" title="Move to your active roster">↑ Promote</button><button class="x" data-tx="rm" data-n="${esc(p.name)}" aria-label="Remove ${esc(p.name)} from taxi squad">×</button>`}</div></div>`).join('')
+    ||`<div class="muted" style="font-size:12.5px">${syn?'No one on your taxi squad in Sleeper.':'No taxi players yet. Rookies on your roster show a “Taxi” button.'}</div>`;
+  const over=tx.filter(p=>!p.missing&&!taxiOK(p));
+  if(over.length&&!$('#taxi-msg').textContent)$('#taxi-msg').textContent=`${over.map(p=>p.name).join(', ')} ${over.length>1?'are':'is'} past the 2-season limit and should be promoted or released.`;
+}
 function addRoster(id){const p=BYID[id];if(!T().roster.includes(p.name)){T().roster.push(p.name);T().sample=false;saveTeams();renderStartSit()}}
 autocomplete($('#rost-add'),(p,inp)=>{addRoster(p.id);inp.value=''});
 $('#rost-clear').onclick=()=>{T().roster=[];T().sample=false;saveTeams();renderStartSit()};
 $('#rost-sample').onclick=()=>{T().roster=[...SAMPLE];T().sample=true;saveTeams();renderStartSit()};
-$('#rost-chips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){T().roster=T().roster.filter(n=>n!==b.dataset.rm);T().sample=false;saveTeams();renderStartSit()}});
+$('#rost-chips').addEventListener('click',e=>{const tb=e.target.closest('[data-taxi]');if(tb){e.stopPropagation();const p=PLAYERS.find(x=>x.name===tb.dataset.taxi);if(p)addTaxi(p);return}const b=e.target.closest('[data-rm]');if(b){T().roster=T().roster.filter(n=>n!==b.dataset.rm);T().sample=false;saveTeams();renderStartSit()}});
 ['QB','RB','WR','TE','FLEX'].forEach(k=>$('#s-'+k).addEventListener('change',e=>{T().slots[k]=+e.target.value;saveTeams();renderStartSit()}));
 $('#s-SF').addEventListener('change',e=>{T().slots.SF=e.target.checked;saveTeams();renderStartSit()});
 segBind('#s-week',v=>{sWeek=+v;renderStartSit()});
@@ -989,7 +1024,7 @@ function renderStartSit(){
   $('#rost-add-wrap').style.display=syn?'none':'';$('#rost-btns').style.display=syn?'none':'flex';
   ['QB','RB','WR','TE','FLEX','SF'].forEach(k=>{$('#s-'+k).disabled=syn});
   const rb=$('#slp-resync');if(rb)rb.onclick=()=>{rb.textContent='Syncing…';T().sl.at=0;resyncAll(true)};
-  $('#rost-chips').innerHTML=rp.map(p=>`<span class="chip" data-pid="${p.id}">${posTag(p)} ${esc(p.name)}${injTag(p)}${syn?'':`<button class="x" data-rm="${esc(p.name)}" aria-label="Remove ${esc(p.name)}">×</button>`}</span>`).join('')||'<span class="muted">Add players above to get start/sit recommendations.</span>';
+  $('#rost-chips').innerHTML=rp.map(p=>`<span class="chip" data-pid="${p.id}">${posTag(p)} ${esc(p.name)}${injTag(p)}${!syn&&taxiOK(p)?`<button class="mv" data-taxi="${esc(p.name)}" title="Move to taxi squad">Taxi</button>`:''}${syn?'':`<button class="x" data-rm="${esc(p.name)}" aria-label="Remove ${esc(p.name)}">×</button>`}</span>`).join('')||'<span class="muted">Add players above to get start/sit recommendations.</span>';
   const scored=rp.map(p=>({p,...startScore(p,sWeek)}));
   scored.sort((a,b)=>b.score-a.score);
   const used=new Set();const slots=[];
@@ -1013,6 +1048,7 @@ function renderStartSit(){
     return `<div class="slot" data-pid="${s.p.id}"><span class="lab">BN</span><div style="display:flex;align-items:center;gap:8px;min-width:0">${trendArrows(s.p)}<div style="min-width:0">${nameHTML(s.p)}${wxBadge(s.p,sWeek)}${tag}<div class="why">${esc(s.why)}</div></div></div><div class="score" style="color:var(--ink2)">${s.st==='bye'?'—':f1(s.score)}</div></div>`}).join('')||'<div class="muted">—</div>';
   if(typeof renderRisky==='function'&&$('#risky')&&!$('#risky').hidden)renderRisky();
   if(typeof renderSlMatch==='function')renderSlMatch(slots);
+  renderTaxi();
 }
 
 // head-to-head
@@ -1933,12 +1969,13 @@ async function pullLeague(lid,uid){
     const o=me&&me.matchup_id!=null&&mu.find(m=>m.matchup_id===me.matchup_id&&m.roster_id!==me.roster_id);
     if(o){const orr=ros.find(r=>r.roster_id===o.roster_id);opp[w]={name:tname(orr&&orr.owner_id),rec:recOf(orr),roster:toNames(orr&&orr.players)}}}catch(e){}}
   const st=lg.settings||{};
-  return {name:lg.name,roster:toNames(mine.players),slots:slotsFromLeague(lg.roster_positions),sample:false,
+  const txIds=new Set(mine.taxi||[]);
+  return {name:lg.name,roster:toNames((mine.players||[]).filter(id=>!txIds.has(id))),taxi:toNames(mine.taxi),slots:slotsFromLeague(lg.roster_positions),sample:false,
     sl:{lid,uid,rid:mine.roster_id,lname:lg.name,me:tname(uid),rec:recOf(mine),sc:scFromLeague(lg.scoring_settings),starters:toNames(mine.starters),
       playoffStart:st.playoff_week_start||15,waiverType:st.waiver_type,budget:st.waiver_budget||0,used:(mine.settings||{}).waiver_budget_used||0,
       rostered:[].concat(...(ros||[]).map(r=>r.players||[])),nTeams:lg.total_rosters||ros.length,opp,at:Date.now(),err:'',
       league:(ros||[]).filter(r=>r.roster_id!==mine.roster_id).map(r=>({rid:r.roster_id,name:tname(r.owner_id),rec:recOf(r),roster:toNames(r.players)})),
-      ltype:st.type||0,season:+lg.season||+(new Date().getFullYear()),rounds:st.draft_rounds||4,
+      taxiSlots:st.taxi_slots||0,ltype:st.type||0,season:+lg.season||+(new Date().getFullYear()),rounds:st.draft_rounds||4,
       stand:Object.fromEntries((ros||[]).map(r=>[r.roster_id,{w:(r.settings||{}).wins||0,l:(r.settings||{}).losses||0,pf:((r.settings||{}).fpts||0)+((r.settings||{}).fpts_decimal||0)/100}])),
       picks:await (async()=>{try{if(!(st.type>=1))return null;const tp=await SJ(`league/${lid}/traded_picks`);const S0=(+lg.season||0)+1,R=Math.min(st.draft_rounds||4,4);const out=[];
         for(let s=S0;s<S0+3;s++)for(let r=1;r<=R;r++)for(const ro of ros){const t=(tp||[]).find(x=>+x.season===s&&x.round===r&&x.roster_id===ro.roster_id);out.push({s,r,orig:ro.roster_id,own:t?t.owner_id:ro.roster_id})}
