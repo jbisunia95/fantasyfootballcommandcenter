@@ -234,7 +234,9 @@ input:focus,select:focus{border-color:var(--accent)}
 .wn-b{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:5px;padding:2px 6px;min-width:76px;text-align:center;box-sizing:border-box}
 .wn-b.add{background:rgba(63,191,143,.15);color:var(--good)}.wn-b.chg{background:rgba(91,156,245,.15);color:var(--accent)}.wn-b.rem{background:rgba(239,111,94,.15);color:var(--bad)}
 .wn-t{font-size:14px;font-weight:600;line-height:1.35}.wn-d{display:none;font-size:12.5px;font-weight:400;color:var(--ink2);margin-top:3px;line-height:1.45}
-.wn-list li:hover .wn-d,.wn-list li:focus .wn-d,.wn-list li.open .wn-d{display:block}
+.wn-tip{position:fixed;z-index:1010;max-width:280px;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.55);pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s}
+.wn-tip.on{opacity:1;transform:none}.wn-tip b{display:block;margin-bottom:3px;font-size:12px;letter-spacing:.03em}
+.wn-list li.cur{background:var(--panel2)}
 .wn-hint{font-size:11.5px;color:var(--ink3);margin-bottom:14px}
 .cbx-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .cbx-btns .btn{min-width:120px;padding:10px 16px;font-size:15px}
@@ -274,7 +276,7 @@ input:focus,select:focus{border-color:var(--accent)}
 </style>
 </head>
 <body>
-<div id="wn" class="cbx" role="dialog" aria-modal="true" aria-labelledby="wn-t" hidden><div class="cbx-card wn-card"><h2 id="wn-t">What's new</h2><div class="wn-sub" id="wn-date"></div><ul class="wn-list" id="wn-list"></ul><div class="wn-hint">Hover or tap an item for details.</div><div class="cbx-btns"><button class="btn primary" id="wn-ok">Got it</button></div></div></div>
+<div id="wn" class="cbx" role="dialog" aria-modal="true" aria-labelledby="wn-t" hidden><div class="cbx-card wn-card"><h2 id="wn-t">What's New?</h2><div class="wn-sub" id="wn-date"></div><ul class="wn-list" id="wn-list"></ul><div class="wn-hint">Hover or tap an item for details.</div><div class="wn-tip" id="wn-tip" role="tooltip" aria-hidden="true"></div><div class="cbx-btns"><button class="btn primary" id="wn-ok">Got it</button></div></div></div>
 <div id="cowboys" class="cbx" role="dialog" aria-modal="true" aria-labelledby="cbx-t" hidden>
   <div class="cbx-card">
     <div class="cbx-star" aria-hidden="true" hidden>★</div>
@@ -293,8 +295,11 @@ input:focus,select:focus{border-color:var(--accent)}
       <span class="pill">Team</span>
       <select id="gteam" aria-label="Active team" style="max-width:220px"></select>
       <span class="pill">Scoring</span>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:nowrap">
       <div class="seg" id="scoring">
         <button data-v="1" class="on">PPR</button><button data-v="0.5">Half</button><button data-v="0">Std</button>
+      </div>
+      <button class="btn ghost sm" id="wn-open" aria-haspopup="dialog" style="white-space:nowrap">What's New?</button>
       </div>
     </div>
   </header>
@@ -410,7 +415,7 @@ input:focus,select:focus{border-color:var(--accent)}
           </div>
         </div>
         <h3>Roster <small id="rost-note"></small></h3>
-        <details class="rostbox" id="rost-box"><summary><span>View my Roster</span> <span class="muted" id="rost-count"></span></summary>
+        <details class="rostbox" id="rost-box"><summary><span>View My Roster</span> <span class="muted" id="rost-count"></span></summary>
         <div class="ac" id="rost-add-wrap" style="margin-bottom:10px"><input type="text" id="rost-add" placeholder="Add a player to your roster…" style="width:100%" autocomplete="off"><div class="acl" id="rost-acl"></div></div>
         <div class="chips" id="rost-chips"></div>
         <div id="rost-btns" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center">
@@ -686,7 +691,6 @@ input:focus,select:focus{border-color:var(--accent)}
   </section>
 
   <div class="foot" id="foot"></div>
-  <div style="text-align:center;margin:6px 0 24px"><button class="btn ghost sm" id="wn-open">✨ What's new</button></div>
 </div>
 
 <div class="drawer" id="drawer"><div class="panel" id="dpanel"></div></div>
@@ -2202,33 +2206,56 @@ function segBind(sel,fn){$(sel).addEventListener('click',e=>{const b=e.target.cl
 function go(t){setTimeout(()=>{if(t==='draft'&&typeof fitDraft==='function'){fitDraft();setTimeout(fitDraft,350)}if(t==='dash'&&typeof renderDash==='function')renderDash();if(t==='betting'&&typeof renderTracker==='function'){renderTracker();if(typeof pullLive==='function'&&liveWanted())pullLive()}},0);const ts=document.getElementById('tabsel');if(ts){ts.value=t;const tb=document.getElementById('tabbtn'),o=ts.options[ts.selectedIndex];if(tb&&o)tb.textContent=o.text}$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));try{history.replaceState(null,'','#'+t)}catch(e){}}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
 segBind('#scoring',v=>{SC=+v;store.set('sc',SC);renderAll();});
-// ---------- what's new (bump WN_VER and replace WN_ITEMS with every update) ----------
-const WN_VER='2026-12-06b';const WN_DATE='December 6, 2026';
+// ---------- what's new: add each change with the time it went out; it shows for exactly 2 weeks, then drops off ----------
+const WN_DAYS=14;
 const WN_ITEMS=[
- ['add','My Dashboard','A new tab where you pin your favorite sections from around the site (your lineup, waiver targets, trending players, sleepers and more). Add, move, resize or remove widgets with Edit layout. Saved on your device.'],
- ['add','Draft order organizer','In Draft Prep: generate your Sleeper league\'s next draft order by record, points for, max points for, max points for minus taxi squad points, or a random lottery. Playoff teams can pick last, and Copy order makes a list for your league chat.'],
- ['add','2027 college prospects','In Draft Prep: the top 100 QB/RB/WR/TE prospects with school, height and weight. Tap a player to see the current NFL players with the most similar build.'],
- ['add','Taxi squad','In Start/Sit: rookies and 2nd-year players only (through their 2nd season). Taxi players are left out of your recommended lineup, and synced Sleeper taxi squads come in automatically.'],
- ['add','Live bet tracking','In Betting: each leg of a tracked bet now shows its progress: won, lost, live (winning or losing) or not started, with the score, the margin or catches so far. Live scores refresh every minute during games.'],
- ['chg','New tab order','Overview, My Dashboard and Start/Sit come first, then Waivers, Trade and Matchups, then the research tabs. Betting is now last.'],
- ['chg','View my Roster','In Start/Sit, your roster is tucked into a View my Roster bar. Tap it to see and edit your players.'],
- ['chg','Cleaner Draft Prep lists','Sleepers and Bust risks show just the name and rank. Tap a player to see why. The 2027 rankings show 10 players at a time and scroll for more.'],
- ['chg','One-tap phone menu','On phones, tapping a tab in the menu takes you there right away. No more Done button.'],
- ['chg','Already-played label fixed','Players whose game is already over now show "Already played this week" with their points. Before, it always said Thursday, even for Saturday and Sunday games.'],
- ['chg','Betting skips finished games','The Betting tab no longer suggests picks, parlay legs or props from games that have already kicked off or finished, like Thursday or Saturday games on a Sunday.'],
- ['rem','Compare page','The Compare tab is gone. Head-to-head in Start/Sit and the player cards cover the same ground.']];
-function showWN(){const L={add:'Added',chg:'Changed',rem:'Removed'};
-  $('#wn-date').textContent=WN_DATE;
-  $('#wn-list').innerHTML=WN_ITEMS.map(([k,t,d])=>`<li tabindex="0" aria-label="${L[k]}: ${esc(t)}. ${esc(d)}"><span class="wn-b ${k}">${L[k]}</span><div><div class="wn-t">${esc(t)}</div><div class="wn-d">${esc(d)}</div></div></li>`).join('');
+ ['add','My Dashboard','A new tab where you pin your favorite sections from around the site (your lineup, waiver targets, trending players, sleepers and more). Add, move, resize or remove widgets with Edit layout. Saved on your device.','2026-12-06T04:30:00Z'],
+ ['add','Draft Order Organizer','In Draft Prep: generate your Sleeper league\'s next draft order by record, points for, max points for, max points for minus taxi squad points, or a random lottery. Playoff teams can pick last, and Copy order makes a list for your league chat.','2026-12-06T04:30:00Z'],
+ ['add','2027 College Prospects','In Draft Prep: the top 100 QB/RB/WR/TE prospects with school, height and weight. Tap a player to see the current NFL players with the most similar build.','2026-12-06T04:30:00Z'],
+ ['add','Taxi Squad','In Start/Sit: rookies and 2nd-year players only (through their 2nd season). Taxi players are left out of your recommended lineup, and synced Sleeper taxi squads come in automatically.','2026-12-06T04:30:00Z'],
+ ['add','Live Bet Tracking','In Betting: each leg of a tracked bet now shows its progress: won, lost, live (winning or losing) or not started, with the score, the margin or catches so far. Live scores refresh every minute during games.','2026-12-06T04:30:00Z'],
+ ['chg','New Tab Order','Overview, My Dashboard and Start/Sit come first, then Waivers, Trade and Matchups, then the research tabs. Betting is now last.','2026-12-06T04:30:00Z'],
+ ['chg','View My Roster','In Start/Sit, your roster is tucked into a View My Roster bar. Tap it to see and edit your players.','2026-12-06T04:30:00Z'],
+ ['chg','Cleaner Draft Prep Lists','Sleepers and Bust risks show just the name and rank. Tap a player to see why. The 2027 rankings show 10 players at a time and scroll for more.','2026-12-06T04:30:00Z'],
+ ['chg','One-Tap Phone Menu','On phones, tapping a tab in the menu takes you there right away. No more Done button.','2026-12-06T04:30:00Z'],
+ ['chg','Already-Played Label Fixed','Players whose game is already over now show "Already played this week" with their points. Before, it always said Thursday, even for Saturday and Sunday games.','2026-12-06T15:15:00Z'],
+ ['chg','Betting Skips Finished Games','The Betting tab no longer suggests picks, parlay legs or props from games that have already kicked off or finished, like Thursday or Saturday games on a Sunday.','2026-12-06T15:20:00Z'],
+ ['chg','Easier-to-Read What\'s New?','Details now pop up in a small box beside each item instead of pushing the list around, and the What\'s New? button moved up next to the scoring toggle.','2026-12-06T15:35:00Z'],
+ ['rem','Compare Page','The Compare tab is gone. Head-to-head in Start/Sit and the player cards cover the same ground.','2026-12-06T04:30:00Z']];
+const wnLive=()=>WN_ITEMS.filter(x=>Date.now()-Date.parse(x[3])<WN_DAYS*864e5);
+const wnNewest=()=>Math.max(0,...wnLive().map(x=>Date.parse(x[3])));
+function showWN(){const L={add:'Added',chg:'Changed',rem:'Removed'};const live=wnLive();
+  $('#wn-date').textContent=live.length?`Changes from the last 2 weeks · latest ${new Date(wnNewest()).toLocaleDateString([], {month:'long',day:'numeric',year:'numeric'})}`:'Nothing new in the last 2 weeks.';
+  $('#wn-list').innerHTML=live.map(([k,t,d,at])=>`<li tabindex="0" data-at="${new Date(at).toLocaleDateString([], {month:'short',day:'numeric'})}" aria-label="${L[k]}: ${esc(t)}. ${esc(d)}"><span class="wn-b ${k}">${L[k]}</span><div><div class="wn-t">${esc(t)}</div><div class="wn-d">${esc(d)}</div></div></li>`).join('');
   const m=$('#wn');m.hidden=false;const prev=document.activeElement;setTimeout(()=>$('#wn-ok').focus(),30);
-  const close=()=>{m.hidden=true;store.set('wnSeen',WN_VER);document.removeEventListener('keydown',key);if(prev&&prev.focus)prev.focus()};
+  const close=()=>{wnTip(null);m.hidden=true;store.set('wnSeenAt',wnNewest());document.removeEventListener('keydown',key);if(prev&&prev.focus)prev.focus()};
   const key=e=>{if(m.hidden)return;if(e.key==='Escape'){close();return}
     if(e.key==='Tab'){const f=[...m.querySelectorAll('li[tabindex],button')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
   document.addEventListener('keydown',key);$('#wn-ok').onclick=close;m.onclick=e=>{if(e.target===m)close()}}
-$('#wn-list').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const o=!li.classList.contains('open');$$('#wn-list li').forEach(x=>x.classList.remove('open'));li.classList.toggle('open',o)});
+// details float in a small box beside the item, so the list never moves
+function wnTip(li){const tip=$('#wn-tip');$$('#wn-list li').forEach(x=>x.classList.toggle('cur',x===li));
+  if(!li){tip.classList.remove('on');return}
+  const d=li.querySelector('.wn-d').textContent,b=li.querySelector('.wn-b');
+  tip.innerHTML=`<b style="color:${getComputedStyle(b).color}">${esc(b.textContent)} · ${esc(li.dataset.at||'')}</b>${esc(d)}`;tip.style.left='0px';tip.style.top='0px';
+  const r=li.getBoundingClientRect(),card=$('#wn .wn-card').getBoundingClientRect(),vw=innerWidth,vh=innerHeight,tw=tip.offsetWidth,th=tip.offsetHeight,g=10;
+  let x,y;
+  if(card.right+g+tw<=vw-8){x=card.right+g;y=r.top+r.height/2-th/2}
+  else if(card.left-g-tw>=8){x=card.left-g-tw;y=r.top+r.height/2-th/2}
+  else{x=Math.max(8,Math.min(vw-tw-8,r.left+40));y=r.bottom+6;if(y+th>vh-8)y=r.top-th-6}
+  tip.style.left=Math.round(x)+'px';tip.style.top=Math.round(Math.max(8,Math.min(vh-th-8,y)))+'px';tip.classList.add('on')}
+let wnTouch=false;
+$('#wn-list').addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const li=e.target.closest('li');if(li)wnTip(li)});
+$('#wn-list').addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')wnTip(null)});
+$('#wn-list').addEventListener('pointerdown',e=>{wnTouch=e.pointerType==='touch'});
+$('#wn-list').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;if(li.classList.contains('cur')&&wnTouch){wnTip(null);return}wnTip(li)});
+$('#wn-list').addEventListener('focusin',e=>{if(wnTouch)return;const li=e.target.closest('li');if(li)wnTip(li)});
+$('#wn-list').addEventListener('keydown',()=>{wnTouch=false});
+$('#wn-list').addEventListener('focusout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('#wn-list'))wnTip(null)});
+$('#wn').addEventListener('click',e=>{if(!e.target.closest('#wn-list'))wnTip(null)});
+$('#wn .wn-card').addEventListener('scroll',()=>wnTip(null));
 $('#wn-open').onclick=showWN;
 // show once per update, after any site pop-up is closed
-setTimeout(()=>{if(store.get('wnSeen','')===WN_VER)return;const pop=document.getElementById('cowboys');
+setTimeout(()=>{if(!wnLive().length||wnNewest()<=store.get('wnSeenAt',0))return;const pop=document.getElementById('cowboys');
   if(pop&&!pop.hidden){const ob=new MutationObserver(()=>{if(pop.hidden){ob.disconnect();setTimeout(showWN,250)}});ob.observe(pop,{attributes:true,attributeFilter:['hidden']})}else showWN()},900);
 // ---------- 2027 college prospects ----------
 const PROS=[["Jeremiah Smith", "WR", "Ohio State", 76, 222, 1], ["Charlie Becker", "WR", "Indiana", 76, 208, 5], ["Drew Mestemaker", "QB", "Oklahoma State", 75, 215, 7], ["CJ Carr", "QB", "Notre Dame", 74, 215, 11], ["Jadan Baugh", "RB", "Florida", 73, 225, 14], ["Arch Manning", "QB", "Texas", 76, 222, 16], ["Dante Moore", "QB", "Oregon", 75, 220, 20], ["Nick Marsh", "WR", "Indiana", 75, 210, 24], ["Austin Simmons", "QB", "Missouri", 76, 220, 25], ["Darian Mensah", "QB", "Miami", 75, 205, 27], ["Trey'Dez Green", "TE", "LSU", 79, 237, 29], ["Trinidad Chambliss", "QB", "Ole Miss", 72, 205, 30], ["Cam Coleman", "WR", "Texas", 75, 204, 31], ["Jamari Johnson", "TE", "Oregon", 77, 255, 33], ["Jackson Harris", "WR", "LSU", 74, 202, 34], ["KJ Duff", "WR", "Rutgers", 78, 225, 39], ["Reed Harris", "WR", "Arizona State", 77, 220, 46], ["Luke Reynolds", "TE", "Virginia Tech", 76, 250, 49], ["Kewan Lacy", "RB", "Ole Miss", 71, 205, 53], ["Ahmad Hardy", "RB", "Missouri", 70, 210, 56], ["Wyatt Young", "WR", "Oklahoma State", 72, 199, 65], ["Ryan Coleman-Williams", "WR", "Alabama", 72, 184, 66], ["LaNorris Sellers", "QB", "South Carolina", 75, 238, 67], ["Deuce Alexander", "WR", "Ole Miss", 72, 180, 71], ["Jayden Maiava", "QB", "USC", 76, 230, 76], ["Ryan Wingo", "WR", "Texas", 74, 214, 87], ["LJ Martin", "RB", "BYU", 74, 225, 88], ["Junior Sherrill", "WR", "Vanderbilt", 71, 200, 92], ["Mario Craver", "WR", "Texas A&M", 69, 180, 93], ["Amare Thomas", "WR", "Houston", 72, 205, 98], ["Nate Frazier", "RB", "Georgia", 70, 205, 99], ["Wayshawn Parker", "RB", "Utah", 70, 205, 102], ["Bryant Wesco Jr.", "WR", "Clemson", 74, 195, 106], ["Isaac Brown", "RB", "Louisville", 69, 190, 108], ["Brendan Sorsby", "QB", "Cincinnati", null, null, 114], ["Omarion Miller", "WR", "Arizona State", 74, 215, 115], ["Terrance Carter Jr.", "TE", "Texas Tech", 74, 245, 117], ["Raleek Brown", "RB", "Texas", 69, 193, 119], ["Julian Sayin", "QB", "Ohio State", 73, 214, 122], ["Mark Fletcher Jr.", "RB", "Miami", 74, 225, 126], ["DJ Vonnahme", "TE", "Iowa", 76, 241, 127], ["Jordan Faison", "WR", "Notre Dame", 71, 185, 129], ["Duce Robinson", "WR", "Florida State", 78, 230, 131], ["Cooper Barkate", "WR", "Miami", 73, 195, 132], ["Chris Marshall", "WR", "Arkansas", 75, 213, 137], ["T.J. Moore", "WR", "Clemson", 75, 200, 139], ["DeSean Bishop", "RB", "Tennessee", 70, 215, 144], ["Justice Haynes", "RB", "Georgia Tech", 71, 210, 147], ["Nyck Harbor", "WR", "South Carolina", 77, 239, 148], ["Antwan Raymond", "RB", "Rutgers", 71, 205, 155], ["Peter Clarke", "TE", "Temple", 78, 265, 160], ["Sam Leavitt", "QB", "LSU", 74, 216, 161], ["Andrew Rappleyea", "TE", "Penn State", 76, 242, 164], ["Mike Matthews", "WR", "Tennessee", 73, 198, 168], ["Isaiah Sategna", "WR", "Oklahoma", 70, 185, 169], ["Griffin Wilde", "WR", "Northwestern", 74, 200, 175], ["Hollywood Smothers", "RB", "Texas", 71, 193, 176], ["Dylan Riley", "RB", "Boise State", 70, 192, 177], ["Benjamin Brahmer", "TE", "Penn State", 79, 250, 180], ["Jamal Roberts", "RB", "Missouri", 72, 216, 186], ["J'Koby Williams", "RB", "Texas Tech", 70, 185, 187], ["Nico Iamaleava", "QB", "UCLA", 77, 215, 188], ["Willie Rodriguez", "TE", "Kentucky", 76, 249, 189], ["Aidan Chiles", "QB", "Northwestern", 76, 225, 195], ["Josh Hoover", "QB", "Indiana", 74, 205, 209], ["Conner Weigman", "QB", "Houston", 75, 210, 210], ["Cam Cook", "RB", "West Virginia", 69, 203, 211], ["Chris Corbo", "TE", "Georgia Tech", 77, 250, 214], ["Keyjuan Brown", "RB", "Louisville", 70, 215, 219], ["Eric Singleton Jr.", "WR", "Florida", 70, 184, 224], ["Jaden Craig", "QB", "TCU", 75, 225, 225], ["Ian Strong", "WR", "California", 76, 215, 226], ["Jeremiah Hasley", "TE", "Duke", 75, 250, 227], ["Rocky Beers", "TE", "Oklahoma", 77, 240, 242], ["CJ Bailey", "QB", "NC State", 78, 218, 245], ["Waymond Jordan", "RB", "USC", 70, 210, 248], ["Cayden Lee", "WR", "Missouri", 71, 180, 249], ["Collin Dixon", "WR", "Illinois", 73, 215, 250], ["QueSean Brown", "WR", "Virginia Tech", 68, 175, 258], ["Patrick Overmyer", "TE", "Houston", 77, 240, 261], ["Kenny Johnson", "WR", "Texas Tech", 73, 200, 262], ["Evan Stewart", "WR", "Oregon", 72, 178, 265], ["Lincoln Kienholz", "QB", "Louisville", 74, 215, 266], ["Quintrevion Wisner", "RB", "Florida State", 72, 203, 267], ["Justin Bowick", "WR", "Oklahoma State", 77, 209, 268], ["Garrett Oakley", "TE", "Kansas State", 77, 249, 273], ["Tony Diaz", "WR", "Iowa", 70, 184, 276], ["Jelani Thurman", "TE", "North Carolina", 78, 245, 278], ["Brody Foley", "TE", "Louisville", 78, 260, 289], ["Alex Honig", "TE", "Northwestern", 78, 275, 290], ["Braylon Staley", "WR", "Tennessee", 72, 190, 295], ["Umari Hatcher", "WR", "Syracuse", 75, 185, 297], ["DJ Lagway", "QB", "Baylor", 75, 237, 298], ["John Mateer", "QB", "Oklahoma", 73, 224, 299], ["Wayne Knight", "RB", "UCLA", 67, 193, 304], ["Demond Williams Jr.", "QB", "Washington", 71, 190, 309], ["Trell Harris", "WR", "Oklahoma", 72, 200, 310], ["Brett Norfleet", "TE", "Missouri", 78, 255, 311], ["Kendrick Raphael", "RB", "SMU", 71, 201, 328], ["Byrum Brown", "QB", "Auburn", 75, 235, 329]].map(([name,pos,school,ht,wt,ov],i)=>({i:i+1,name,pos,school,ht,wt,ov}));

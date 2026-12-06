@@ -65,12 +65,6 @@ td{padding:6px 8px;border-bottom:1px solid #1a2531;vertical-align:top}
 .pcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
 .pcard.live{border-color:var(--good)}
 .pcard .ptext{font-size:18px;font-weight:800;margin:4px 0 10px}
-.pbar{display:grid;grid-template-columns:minmax(90px,170px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;margin:6px 0}
-.pbar .tr{height:10px;background:#1a2531;border-radius:5px;overflow:hidden}.pbar .tr i{display:block;height:100%;background:var(--accent);border-radius:5px}
-.pbar.win .tr i{background:var(--good)}
-.badge{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
-.badge.on{background:rgba(47,158,134,.18);color:var(--good)}.badge.off{background:#1a2531;color:var(--ink3)}
-@media (max-width:640px){#pf-opts{grid-template-columns:1fr 1fr!important}}
 </style>
 </head>
 <body>
@@ -92,7 +86,6 @@ td{padding:6px 8px;border-bottom:1px solid #1a2531;vertical-align:top}
         <button class="btn" id="out">Sign out</button>
       </div>
     </div>
-    <div class="seg" id="sect" style="margin-top:14px"><button data-s="traffic" class="on">📊 Traffic</button><button data-s="pop">📣 Pop-ups</button></div>
     <div id="s-traffic">
     <div class="bar">
       <div class="seg" id="range"><button data-d="1">24 hours</button><button data-d="7" class="on">7 days</button><button data-d="30">30 days</button><button data-d="90">90 days</button></div>
@@ -118,26 +111,6 @@ td{padding:6px 8px;border-bottom:1px solid #1a2531;vertical-align:top}
       <div class="scroll"><table><thead><tr><th>When</th><th>Event</th><th>Detail</th><th class="hide-sm">Device</th><th class="hide-sm">Location</th><th class="hide-sm">Visitor</th></tr></thead><tbody id="recent"></tbody></table></div>
       <div class="note">Visitors are anonymous random IDs stored in each browser. Clearing cookies or switching browsers counts as a new visitor. No IP addresses and nothing typed into the site is recorded. Location comes from Netlify's network and is approximate.</div>
     </div>
-    </div>
-    <div id="s-pop" hidden>
-      <div class="card" style="margin-top:14px">
-        <h3>New pop-up</h3>
-        <form id="pf">
-          <label class="muted" style="font-size:12px">Message<textarea id="pf-text" maxlength="200" rows="2" placeholder="e.g. The Cowboys Fucking Suck" style="width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--line2);border-radius:9px;color:var(--ink);font:inherit;padding:10px 12px;resize:vertical"></textarea></label>
-          <div class="muted" style="font-size:12px;margin-top:10px">Buttons (1–4)</div>
-          <div id="pf-opts" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px">
-            <input class="ti" maxlength="40" placeholder="Button 1" value="I agree"><input class="ti" maxlength="40" placeholder="Button 2" value="Facts"><input class="ti" maxlength="40" placeholder="Button 3 (optional)"><input class="ti" maxlength="40" placeholder="Button 4 (optional)">
-          </div>
-          <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:12px">
-            <div class="seg" id="pf-freq"><button type="button" data-f="every" class="on">Every visit</button><button type="button" data-f="once">Once per visitor</button></div>
-            <label class="muted" style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="pf-live" checked> Turn on now (replaces the current one)</label>
-            <button class="btn primary" type="submit">Create pop-up</button>
-          </div>
-          <div class="err" id="pf-err"></div>
-        </form>
-        <div class="note">Only one pop-up runs at a time. <b>Every visit</b> shows it each time someone opens the site; <b>Once per visitor</b> shows it the first time only (per browser). Counts are unique people; your own devices aren’t counted if you’ve clicked “Stop tracking this device.”</div>
-      </div>
-      <div id="plist" style="margin-top:14px"></div>
     </div>
   </div>
 </div>
@@ -215,29 +188,6 @@ function render(j){LAST=j;
   $('#recent').innerHTML=j.recent.length?j.recent.map(e=>`<tr><td style="white-space:nowrap">${new Date(e.t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</td><td><span class="pill k-${e.k}">${KL[e.k]||e.k}</span></td><td>${e.k==='view'?esc(nm(e.tab)):e.k==='click'?esc((e.tab?nm(e.tab)+' › ':'')+e.x):''}</td><td class="hide-sm">${esc(e.d)}</td><td class="hide-sm">${esc(e.where)}</td><td class="hide-sm muted">#${esc(e.v)}</td></tr>`).join(''):'<tr><td colspan="6" class="muted">No activity in this range yet.</td></tr>';
 }
 
-// ---------- pop-ups ----------
-let PF_FREQ='every';
-$('#sect').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#sect button').forEach(x=>x.classList.toggle('on',x===b));const s=b.dataset.s;$('#s-traffic').hidden=s!=='traffic';$('#s-pop').hidden=s!=='pop';if(s==='pop')loadPops()};
-$('#pf-freq').onclick=e=>{const b=e.target.closest('button');if(!b)return;PF_FREQ=b.dataset.f;$$('#pf-freq button').forEach(x=>x.classList.toggle('on',x===b))};
-async function popApi(body){const r=await fetch('/api/popups',{method:body?'POST':'GET',headers:{'x-tracker-key':KEY,'content-type':'application/json'},body:body?JSON.stringify(body):undefined,cache:'no-store'});const j=await r.json().catch(()=>({error:'Unexpected response.'}));if(r.status===401){signOut('Wrong password.');throw new Error('auth')}if(!r.ok)throw new Error(j.error||'Error');return j}
-async function loadPops(){$('#plist').innerHTML='<div class="muted">Loading pop-ups…</div>';try{renderPops((await popApi()).popups)}catch(e){if(e.message!=='auth')$('#plist').innerHTML=`<div class="err">${esc(e.message)}</div>`}}
-$('#pf').onsubmit=async e=>{e.preventDefault();const text=$('#pf-text').value.trim();const options=$$('#pf-opts input').map(i=>i.value.trim()).filter(Boolean);
-  if(!text||!options.length){$('#pf-err').textContent='Add a message and at least one button.';return}$('#pf-err').textContent='';
-  try{renderPops((await popApi({action:'create',text,options,freq:PF_FREQ,active:$('#pf-live').checked})).popups);$('#pf-text').value=''}catch(err){if(err.message!=='auth')$('#pf-err').textContent=err.message}};
-function renderPops(list){
-  if(!list.length){$('#plist').innerHTML='<div class="muted">No pop-ups yet. Create one above.</div>';return}
-  $('#plist').innerHTML=list.map(p=>{const R=p.results||{counts:[]};const answered=R.counts.reduce((a,b)=>a+b,0);const mx=Math.max(0,...R.counts);
-    return `<div class="pcard ${p.active?'live':''}" data-id="${esc(p.id)}">
-      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><span class="badge ${p.active?'on':'off'}">${p.active?'● LIVE':'Off'}</span> <span class="muted" style="font-size:12px">${p.freq==='once'?'Once per visitor':'Every visit'} · created ${new Date(p.created).toLocaleDateString([], {month:'short',day:'numeric'})}</span></div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" data-act="${p.active?'off':'on'}">${p.active?'Turn off':'Turn on'}</button><button class="btn" data-act="freq">${p.freq==='once'?'Make every visit':'Make once per visitor'}</button><button class="btn" data-act="del">Delete</button></div></div>
-      <div class="ptext">${esc(p.text)}</div>
-      ${p.options.map((o,i)=>{const n=R.counts[i]||0;const pct=answered?Math.round(n/answered*100):0;return `<div class="pbar ${n&&n===mx?'win':''}"><span>${esc(o)}</span><span class="tr"><i style="width:${answered?Math.max(2,n/Math.max(1,answered)*100):0}%"></i></span><span><b>${n}</b> <span class="muted">${answered?pct+'%':''}</span></span></div>`}).join('')}
-      <div class="muted" style="font-size:12px;margin-top:8px">${R.viewers} ${R.viewers===1?'person has':'people have'} seen it · ${answered} answered · ${R.closed} closed it without answering${R.viewers?` · ${Math.round(answered/R.viewers*100)}% answer rate`:''}</div>
-    </div>`}).join('');
-}
-$('#plist').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const id=b.closest('[data-id]').dataset.id;const a=b.dataset.act;
-  if(a==='del'&&b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Delete it and its results?';setTimeout(()=>{b.dataset.arm='';b.textContent='Delete'},3000);return}
-  b.disabled=true;try{const body=a==='on'?{action:'update',id,active:true}:a==='off'?{action:'update',id,active:false}:a==='freq'?{action:'update',id,freq:b.textContent.includes('every')?'every':'once'}:{action:'delete',id};renderPops((await popApi(body)).popups)}catch(err){b.disabled=false;if(err.message!=='auth')b.textContent=err.message}});
 
 meBtn();
 if(KEY)load();
