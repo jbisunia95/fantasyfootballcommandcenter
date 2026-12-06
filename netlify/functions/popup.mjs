@@ -7,7 +7,7 @@
 import { getStore } from "@netlify/blobs";
 
 const CFG = "popups/config";
-const DEFAULT = [{ id: "cowboys", text: "The Cowboys Fucking Suck", options: ["I agree", "Facts"], freq: "every", active: true, created: Date.parse("2026-11-26T23:20:00-05:00") }];
+const DEFAULT = [];
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const str = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n) : "");
 const vid = v => (typeof v === "string" && /^[a-z0-9]{6,24}$/i.test(v) ? v : "");
@@ -18,7 +18,17 @@ function safeEqual(a, b) {
   let r = 0; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return r === 0;
 }
-async function loadCfg(store) { const c = await store.get(CFG, { type: "json" }); return Array.isArray(c) ? c : DEFAULT.map(x => ({ ...x })); }
+async function loadCfg(store) {
+  const c = await store.get(CFG, { type: "json" });
+  if (!Array.isArray(c)) return DEFAULT.map(x => ({ ...x }));
+  // one-time: switch off the original Cowboys popup (its results stay in the tracker; it can be turned back on there)
+  if (!(await store.get("popups/migr-cowboys-off"))) {
+    const cb = c.find(x => x.id === "cowboys");
+    if (cb && cb.active) { cb.active = false; await store.setJSON(CFG, c); }
+    await store.set("popups/migr-cowboys-off", "1");
+  }
+  return c;
+}
 const publicView = p => p ? { id: p.id, text: p.text, options: p.options, freq: p.freq } : null;
 
 async function results(store, p) {

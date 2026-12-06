@@ -73,6 +73,35 @@ input:focus,select:focus{border-color:var(--accent)}
 .btn.sm{padding:4px 9px;font-size:12px}
 .taxi .slot .tx{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--ink2);white-space:nowrap}
 .taxi .slot .tx.last{border-color:var(--warn);color:var(--warn)}.taxi .slot .tx.bad{border-color:var(--bad);color:var(--bad)}
+.lp{margin-top:6px;font-size:12px}.lp summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lp summary::-webkit-details-marker{display:none}
+.lp summary::after{content:'▾';color:var(--ink3);font-size:11px}.lp:not([open]) summary::after{content:'▸'}
+.lpbar{display:flex;gap:2px;width:120px;flex:none}.lpbar i{flex:1;height:6px;border-radius:3px;background:var(--line2)}
+.lpbar .s-won{background:var(--good)}.lpbar .s-lost{background:var(--bad)}.lpbar .s-push{background:var(--ink3)}.lpbar .s-live{background:var(--warn)}.lpbar .s-live.l-up{background:var(--good);opacity:.55}.lpbar .s-live.l-down{background:var(--bad);opacity:.55}
+.lps{color:var(--ink2);font-weight:600}
+.lp ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}.lp li{display:flex;gap:8px;align-items:flex-start;white-space:normal;text-align:left}
+.lpi{flex:none;width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:800;border:1px solid var(--line2);color:var(--ink3)}
+.lp li.s-won .lpi{background:var(--good);border-color:var(--good);color:#06140f}.lp li.s-lost .lpi{background:var(--bad);border-color:var(--bad);color:#1a0705}
+.lp li.s-live .lpi{color:var(--warn);border-color:var(--warn)}.lp li.l-up .lpi{color:var(--good);border-color:var(--good)}.lp li.l-down .lpi{color:var(--bad);border-color:var(--bad)}
+.lpd{min-width:0}.lpd b{font-weight:600;color:var(--ink)}.lpt{display:block;color:var(--ink2);font-size:11.5px}.lp li.s-lost .lpd b{text-decoration:line-through;text-decoration-color:var(--bad)}
+.dash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;grid-auto-flow:dense}
+@media(max-width:560px){.dash-w .list .row>span:not(.nm):not(.num){display:none}}.dash-w.full{grid-column:1/-1}
+@media(max-width:800px){.dash-grid{grid-template-columns:minmax(0,1fr)}}
+.dash-w .dh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.dash-w .dh h3{margin:0;flex:1;min-width:0}
+.dash-w .dh .open{background:none;border:0;color:var(--accent);cursor:pointer;font-size:12px;white-space:nowrap;padding:2px 0}
+.dash-w .ctl{display:none;gap:4px}.dash-edit .dash-w .ctl{display:flex}.dash-edit .dash-w{outline:1px dashed var(--line2);outline-offset:3px}
+.dash-w .ctl button{background:var(--panel2);border:1px solid var(--line2);color:var(--ink2);border-radius:6px;min-width:28px;height:28px;cursor:pointer;font-size:13px}
+.dash-w .db .list>.row:nth-child(n+7),.dash-w .db tbody tr:nth-child(n+7){display:none}.dash-w.full .db .list>.row:nth-child(n+7){display:flex}
+.dash-w .db .scroll{max-height:none}
+#dash-pick{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}#dash-pick h4{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)}
+#dash-pick button{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:8px;padding:8px 10px;margin-bottom:6px;cursor:pointer;font-size:13px}
+#dash-pick button[disabled]{opacity:.45;cursor:default}
+.rostbox{border:1px solid var(--line2);border-radius:10px;background:var(--panel2);margin-bottom:4px}.rostbox>summary{cursor:pointer;list-style:none;padding:11px 14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.rostbox>summary::-webkit-details-marker{display:none}.rostbox>summary::before{content:'▸';color:var(--ink3);width:12px}.rostbox[open]>summary::before{content:'▾'}.rostbox[open]>summary{border-bottom:1px solid var(--line)}
+.rostbox>:not(summary){margin-left:12px;margin-right:12px}.rostbox[open]{padding-bottom:12px}.rostbox[open] .ac{margin-top:12px}
+.drr .drh{cursor:pointer}.drr .drh .nm b{white-space:nowrap}.drr .drd{font-size:12px;color:var(--ink2);padding:0 0 10px 4px;border-bottom:1px solid var(--line);margin-top:-2px}
+.drr.open .drh{border-bottom:0}.lnk{color:var(--accent);cursor:pointer;white-space:nowrap;margin-left:4px}
+.do-t th.on,.do-t td.on{color:var(--accent)}
+.pr-r{cursor:pointer}.pr-r.open td{border-bottom:0}.prd{padding:2px 0 8px;font-size:12.5px;display:grid;gap:3px;white-space:normal;text-align:left}
 .chip .txb{font-size:10px;font-weight:700;letter-spacing:.04em;padding:0 5px;border-radius:4px;border:1px solid var(--line2);color:var(--ink2)}.chip.txc{border-style:dashed}
 .chip .mv{background:none;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);cursor:pointer;font-size:10.5px;padding:0 6px;line-height:16px}
 .x{background:none;border:0;color:var(--ink3);cursor:pointer;font-size:16px;padding:0 4px}
@@ -177,10 +206,6 @@ input:focus,select:focus{border-color:var(--accent)}
 .tf .sides b{font-weight:600}
 .tf .meta{grid-column:1/-1;font-size:12px;color:var(--ink2)}
 
-.cmp td,.cmp th{text-align:center}
-.cmp td.l,.cmp th.l{text-align:left;color:var(--ink2);font-size:12px;white-space:nowrap}
-.cmp td.best{color:var(--good);font-weight:800}
-.cmp .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
 .cmptip{position:absolute;pointer-events:none;background:#0d141c;border:1px solid var(--line2);border-radius:8px;padding:7px 10px;font-size:12px;white-space:nowrap;display:none;z-index:3}
 
 .kpis4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
@@ -263,21 +288,21 @@ input:focus,select:focus{border-color:var(--accent)}
       </div>
     </div>
   </header>
-  <div class="mnav"><label id="tabsel-l">Menu</label><button type="button" id="tabbtn" aria-haspopup="true" aria-expanded="false" aria-labelledby="tabsel-l tabbtn">Overview</button><div id="tabmenu" role="menu" hidden></div><select id="tabsel" hidden tabindex="-1" aria-hidden="true"><option value="overview">Overview</option><option value="players">Player Stats</option><option value="opportunity">Opportunity</option><option value="trends">Trends</option><option value="compare">Compare</option><option value="startsit">Start / Sit</option><option value="trade">Trade</option><option value="waivers">Waivers</option><option value="insights">Insights</option><option value="boombust">Boom/Bust</option><option value="matchups">Matchups</option><option value="betting">Betting</option><option value="draft">Draft Prep</option></select></div>
+  <div class="mnav"><label id="tabsel-l">Menu</label><button type="button" id="tabbtn" aria-haspopup="true" aria-expanded="false" aria-labelledby="tabsel-l tabbtn">Overview</button><div id="tabmenu" role="menu" hidden></div><select id="tabsel" hidden tabindex="-1" aria-hidden="true"><option value="overview">Overview</option><option value="dash">My Dashboard</option><option value="startsit">Start / Sit</option><option value="waivers">Waivers</option><option value="trade">Trade</option><option value="matchups">Matchups</option><option value="players">Player Stats</option><option value="opportunity">Opportunity</option><option value="trends">Trends</option><option value="boombust">Boom/Bust</option><option value="insights">Insights</option><option value="draft">Draft Prep</option><option value="betting">Betting</option></select></div>
   <nav class="tabs" id="tabs">
     <button data-t="overview" class="on">Overview</button>
+    <button data-t="dash">My Dashboard</button>
+    <button data-t="startsit">Start / Sit</button>
+    <button data-t="waivers">Waivers</button>
+    <button data-t="trade">Trade</button>
+    <button data-t="matchups">Matchups</button>
     <button data-t="players">Player Stats</button>
     <button data-t="opportunity">Opportunity</button>
     <button data-t="trends">Trends</button>
-    <button data-t="compare">Compare</button>
-    <button data-t="startsit">Start / Sit</button>
-    <button data-t="trade">Trade</button>
-    <button data-t="waivers">Waivers</button>
-    <button data-t="insights">Insights</button>
     <button data-t="boombust">Boom/Bust</button>
-    <button data-t="matchups">Matchups</button>
-    <button data-t="betting">Betting</button>
+    <button data-t="insights">Insights</button>
     <button data-t="draft">Draft Prep</button>
+    <button data-t="betting">Betting</button>
   </nav>
 
   <!-- OVERVIEW -->
@@ -340,18 +365,16 @@ input:focus,select:focus{border-color:var(--accent)}
     </div>
   </section>
 
-  <!-- COMPARE -->
-  <section class="view" id="v-compare">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-        <h3 style="margin:0">Compare players <small>up to 4, side by side</small></h3>
-        <button class="btn ghost sm" id="cmp-clear">Clear</button>
+  <!-- MY DASHBOARD -->
+  <section class="view" id="v-dash">
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h3 style="margin:0">My Dashboard <small>your favorite sections in one place · saved on this device</small></h3>
+        <div style="display:flex;gap:8px"><button class="btn" id="dash-add" aria-expanded="false">+ Add widget</button><button class="btn ghost" id="dash-edit" aria-pressed="false">Edit layout</button></div>
       </div>
-      <div class="ac"><input type="text" id="cmp-add" placeholder="Add a player to compare…" style="width:100%" autocomplete="off"><div class="acl"></div></div>
-      <div class="chips" id="cmp-chips" style="margin-top:10px"></div>
+      <div id="dash-pick" hidden></div>
     </div>
-    <div class="card" style="margin-top:14px"><h3>Fantasy points by week <small id="cmp-sc"></small></h3><div class="chart" id="cmp-chart" style="position:relative"></div></div>
-    <div class="card" style="margin-top:14px"><h3>Side by side <small>best in each row highlighted</small></h3><div class="scroll"><table id="cmp-table" class="cmp" data-keep="0,1,2,3,4"></table></div></div>
+    <div class="dash-grid" id="dash-grid"></div>
   </section>
 
   <!-- START/SIT -->
@@ -377,12 +400,14 @@ input:focus,select:focus{border-color:var(--accent)}
           </div>
         </div>
         <h3>Roster <small id="rost-note"></small></h3>
+        <details class="rostbox" id="rost-box"><summary><span>View my Roster</span> <span class="muted" id="rost-count"></span></summary>
         <div class="ac" id="rost-add-wrap" style="margin-bottom:10px"><input type="text" id="rost-add" placeholder="Add a player to your roster…" style="width:100%" autocomplete="off"><div class="acl" id="rost-acl"></div></div>
         <div class="chips" id="rost-chips"></div>
         <div id="rost-btns" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center">
           <button class="btn ghost sm" id="rost-clear">Clear roster</button>
           <button class="btn ghost sm" id="rost-sample">Load sample roster</button>
         </div>
+        </details>
         <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px">
           <span class="pill">Lineup</span>
           QB <input type="number" id="s-QB" min="0" max="2" value="1" style="width:52px">
@@ -577,7 +602,7 @@ input:focus,select:focus{border-color:var(--accent)}
       <div class="kpis4" id="bt-kpis" style="margin-top:12px"></div>
       <div class="grid g2" style="margin-top:10px" id="bt-split"></div>
       <div id="bt-chart" style="margin-top:10px"></div>
-      <div class="scroll" style="margin-top:10px;max-height:420px"><table id="bt-table" data-keep="0,2,4,5"></table></div>
+      <div id="bt-live" class="muted" role="status" style="font-size:11.5px;margin-top:10px;min-height:0"></div><div class="scroll" style="margin-top:6px;max-height:560px"><table id="bt-table" data-keep="0,2,4,5"></table></div>
       <div class="note muted" style="margin-top:8px;font-size:12px">Moneylines, spreads, game totals, team totals and receptions props from this site settle automatically once final scores are in. Everything else (yardage props, futures, bets you typed in) you mark Won/Lost/Push yourself. Profit assumes the odds you entered.</div>
     </div>
     <div class="filters">
@@ -621,8 +646,32 @@ input:focus,select:focus{border-color:var(--accent)}
       <div class="card"><h3>Sleepers <small>usage and efficiency point to a bigger 2027</small></h3><div class="list" id="dr-sleep"></div></div>
       <div class="card"><h3>Bust risks <small>this year's points may not repeat</small></h3><div class="list" id="dr-bust"></div></div>
     </div>
-    <div class="card"><h3 id="dr-title">2027 rankings</h3><div class="scroll" style="max-height:720px"><table id="dr-table" data-keep="0,1,6"></table></div>
+    <div class="card"><h3 id="dr-title">2027 rankings</h3><div class="muted" style="font-size:12px;margin:-4px 0 8px">Showing 10 at a time · scroll for more</div><div class="scroll" id="dr-scroll" style="max-height:520px"><table id="dr-table" data-keep="0,1,6"></table></div>
       <div class="note muted" style="margin-top:8px;font-size:12px"><b>2027 pts/g</b> starts from this season's points per game, pulls touchdowns back toward what each player's usage normally produces, adds a little credit for strong usage signals (targets per route, opportunity share, red-zone looks, a rising workload), then applies an age curve for the position. <b>Value</b> = points above a replacement-level starter. <b>Dynasty</b> also rewards years of prime left (roughly RB to 27, WR to 29, TE to 30, QB to 34). Tiers break where value drops off sharply.</div>
+    </div>
+    <div class="card" style="margin-top:14px" id="pr-card">
+      <h3>2027 college prospects <small>top 100 QB / RB / WR / TE · consensus of public big boards</small></h3>
+      <div class="filters" style="margin:4px 0 8px"><div class="seg" id="pr-pos"><button data-v="ALL" class="on">All</button><button data-v="QB">QB</button><button data-v="RB">RB</button><button data-v="WR">WR</button><button data-v="TE">TE</button></div></div>
+      <div class="muted" style="font-size:12px;margin:-2px 0 8px">Showing 10 at a time · scroll for more · tap a player for NFL comparisons</div>
+      <div class="scroll" id="pr-scroll" style="max-height:520px"><table id="pr-table" data-keep="0,1,3,4"></table></div>
+      <div class="note muted" style="margin-top:8px;font-size:12px"><b>Order:</b> consensus of public 2027 big boards (bigboard.cc), as of Dec 5, 2026. NFL.com's own board (Daniel Jeremiah's) usually starts in late January, and this list will switch to it then. <b>Board #</b> is the overall rank among all positions. Heights and weights are school-listed, not combine-measured. <b>Comparisons</b> are the current NFL players at the same position with the closest listed height and weight: a size match, not a scouting judgment. Many underclassmen on this list will return to school.</div>
+    </div>
+    <div class="card" style="margin-top:14px" id="do-card">
+      <h3>Draft order organizer <small>build your league's next draft order from Sleeper</small></h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px">
+        <select id="do-league" aria-label="League"></select>
+        <select id="do-method" aria-label="Order by">
+          <option value="rec">Record (worst record picks 1st)</option>
+          <option value="pf">Points for (fewest picks 1st)</option>
+          <option value="max">Max points for (lowest picks 1st)</option>
+          <option value="maxtx">Max points for, minus taxi squad points</option>
+          <option value="rand">Random lottery</option>
+        </select>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="do-po" checked> Playoff teams pick last</label>
+        <button class="btn" id="do-go">Generate order</button>
+        <button class="btn ghost sm" id="do-copy" hidden>Copy order</button>
+      </div>
+      <div id="do-out" role="status"></div>
     </div>
   </section>
 
@@ -1029,6 +1078,7 @@ function renderStartSit(){
   ['QB','RB','WR','TE','FLEX','SF'].forEach(k=>{$('#s-'+k).disabled=syn});
   const rb=$('#slp-resync');if(rb)rb.onclick=()=>{rb.textContent='Syncing…';T().sl.at=0;resyncAll(true)};
   const txp=(T().taxi||[]).map(n=>PLAYERS.find(p=>p.name===n)).filter(Boolean);
+  {const n=rp.length+(T().taxi||[]).length;$('#rost-count').textContent=n?`· ${n} player${n>1?'s':''}`:'· empty';if(!n)$('#rost-box').open=true}
   $('#rost-chips').innerHTML=(rp.map(p=>`<span class="chip" data-pid="${p.id}">${posTag(p)} ${esc(p.name)}${injTag(p)}${!syn&&taxiOK(p)?`<button class="mv" data-taxi="${esc(p.name)}" title="Move to taxi squad">Taxi</button>`:''}${syn?'':`<button class="x" data-rm="${esc(p.name)}" aria-label="Remove ${esc(p.name)}">×</button>`}</span>`).join('')+txp.map(p=>`<span class="chip txc" data-pid="${p.id}" title="On your taxi squad">${posTag(p)} ${esc(p.name)}${injTag(p)}<span class="txb">TX</span>${syn?'':`<button class="x" data-rm="${esc(p.name)}" aria-label="Remove ${esc(p.name)}">×</button>`}</span>`).join(''))||'<span class="muted">Add players above to get start/sit recommendations.</span>';
   const scored=rp.map(p=>({p,...startScore(p,sWeek)}));
   scored.sort((a,b)=>b.score-a.score);
@@ -1054,6 +1104,7 @@ function renderStartSit(){
   if(typeof renderRisky==='function'&&$('#risky')&&!$('#risky').hidden)renderRisky();
   if(typeof renderSlMatch==='function')renderSlMatch(slots);
   renderTaxi();
+  if(typeof renderDash==='function')renderDash();
 }
 
 // head-to-head
@@ -1300,13 +1351,61 @@ function settleLeg(s){
   if(!s)return null;const F=FIN[s.w]||{};
   if(s.t==='rec'){const p=PLAYERS.find(x=>x.name===s.who);if(!p)return null;const g=p.weeks[s.w-1];
     const done=Object.keys(F).some(k=>k.split('@').includes(p.team));if(!done)return null;if(!g)return 'push';const d=(s.side==='over'?1:-1)*(g.rec-s.line);return d>0?'won':d<0?'lost':'push'}
-  const sc=F[s.a+'@'+s.h];if(!sc)return null;const [as,hs]=sc;let d;
+  const sc=F[s.a+'@'+s.h]||livePost(s);if(!sc)return null;const [as,hs]=sc;let d;
   if(s.t==='ml')d=s.side==='H'?hs-as:as-hs;
   else if(s.t==='sp')d=(s.side==='H'?hs-as:as-hs)+s.line;
   else if(s.t==='tot')d=(s.side==='over'?1:-1)*(as+hs-s.line);
   else if(s.t==='tt'){const pts2=s.team===s.h?hs:as;d=(s.side==='over'?1:-1)*(pts2-s.line)}
   return d>0?'won':d<0?'lost':'push';
 }
+let LIVE=null,liveOff=false;
+const cleanN=n=>String(n||'').replace(/[.'’]/g,'').replace(/\s+(jr|sr|ii|iii|iv|v)$/i,'').trim().toLowerCase();
+function liveG(s,key){return LIVE&&LIVE.w===s.w&&LIVE.g?LIVE.g[key]:null}
+function livePost(s){const g=liveG(s,s.a+'@'+s.h);return g&&g.st==='post'?[g.as,g.hs]:null}
+function legMargin(s,as,hs){if(s.t==='ml')return s.side==='H'?hs-as:as-hs;if(s.t==='sp')return (s.side==='H'?hs-as:as-hs)+s.line;
+  if(s.t==='tot')return (s.side==='over'?1:-1)*(as+hs-s.line);if(s.t==='tt'){const p=s.team===s.h?hs:as;return (s.side==='over'?1:-1)*(p-s.line)}return 0}
+const nfmt=v=>(Math.round(v*10)/10).toString();
+function legText(s,as,hs,fin){const sc=`${s.a} ${as}, ${s.h} ${hs}`;const d=legMargin(s,as,hs);
+  if(s.t==='ml'){const me=s.side==='H'?s.h:s.a;return `${sc} · ${d>0?me+(fin?' won by ':' up ')+d:d<0?me+(fin?' lost by ':' down ')+(-d):'tied'}`}
+  if(s.t==='sp')return `${sc} · ${d>0?'covering by '+nfmt(d):d<0?'short by '+nfmt(-d):'right on the number'}`;
+  if(s.t==='tot')return `${sc} · total ${as+hs} vs ${s.side} ${s.line}`;
+  if(s.t==='tt'){const p=s.team===s.h?hs:as;return `${s.team} has ${p} · needs ${s.side} ${s.line}`}return sc}
+// status of one leg: won / lost / push / live (lean up|down|even) / pend / man
+function legProg(l){const s=l.s;if(!s)return {st:'man',txt:'Mark the result yourself'};
+  if(s.t==='rec'){const p=PLAYERS.find(x=>x.name===s.who);const need=s.side==='over'?`needs ${Math.floor(s.line)+1}+`:`must stay under ${s.line}`;
+    const r=settleLeg(s);if(r){const g=p&&p.weeks[s.w-1];return {st:r,txt:g?`${g.rec} rec · ${s.side} ${s.line}`:'Did not play · push'}}
+    const G=p&&LIVE&&LIVE.w===s.w?Object.entries(LIVE.g||{}).find(([k])=>k.split('@').includes(p.team)):null;
+    if(!G)return {st:'pend',txt:`Not started · ${need}`};const g=G[1];
+    if(g.st==='pre')return {st:'pend',txt:`${g.d} · ${need}`};
+    if(!g.rec)return {st:'live',lean:'even',txt:`${g.d} · receptions not in yet`};
+    const n=LIVE.rec[cleanN(s.who)]??0;const d=(s.side==='over'?1:-1)*(n-s.line);
+    if(g.st==='post')return {st:d>0?'won':d<0?'lost':'push',txt:`${n} rec · ${s.side} ${s.line} · final`};
+    if(s.side==='over'&&d>0)return {st:'won',txt:`${n} rec · already over ${s.line}`};
+    if(s.side==='under'&&d<0)return {st:'lost',txt:`${n} rec · already over ${s.line}`};
+    return {st:'live',lean:s.side==='under'?'up':'down',txt:`${g.d} · ${n} rec so far · ${need}`}}
+  const key=s.a+'@'+s.h;const F=FIN[s.w]&&FIN[s.w][key];
+  if(F){const r=settleLeg(s);return {st:r,txt:`Final · ${legText(s,F[0],F[1],1)}`}}
+  const g=liveG(s,key);if(!g)return {st:'pend',txt:'Not started'};
+  if(g.st==='pre')return {st:'pend',txt:g.d||'Not started'};
+  const d=legMargin(s,g.as,g.hs);
+  if(g.st==='post')return {st:d>0?'won':d<0?'lost':'push',txt:`Final · ${legText(s,g.as,g.hs,1)}`};
+  if((s.t==='tot'||s.t==='tt')&&s.side==='over'&&d>0)return {st:'won',txt:`${g.d} · ${legText(s,g.as,g.hs)} · already over`};
+  if((s.t==='tot'||s.t==='tt')&&s.side==='under'&&d<0)return {st:'lost',txt:`${g.d} · ${legText(s,g.as,g.hs)} · already over`};
+  return {st:'live',lean:d>0?'up':d<0?'down':'even',txt:`${g.d} · ${legText(s,g.as,g.hs)}`}}
+const LPI={won:'✓',lost:'✗',push:'↺',live:'●',pend:'○',man:'–'};
+function legsHTML(b){const legs=b.legs||[];if(!legs.length||(legs.length===1&&!legs[0].s))return '';
+  const ps=legs.map(legProg);const c=k=>ps.filter(p=>p.st===k).length;
+  const sum=legs.length>1?[c('won')&&`${c('won')} of ${legs.length} hit`,c('lost')&&`${c('lost')} lost`,c('push')&&`${c('push')} push`,c('live')&&`${c('live')} live`,(c('pend')+c('man'))&&`${c('pend')+c('man')} to go`].filter(Boolean).join(' · '):'';
+  const bar=legs.length>1?`<div class="lpbar" aria-hidden="true">${ps.map(p=>`<i class="s-${p.st}${p.lean?' l-'+p.lean:''}"></i>`).join('')}</div>`:'';
+  const rows=legs.map((l,i)=>{const p=ps[i];const lab=p.st==='live'?(p.lean==='up'?'Live, winning':p.lean==='down'?'Live, losing':'Live'):({won:'Won',lost:'Lost',push:'Push',pend:'Not started',man:'Manual'})[p.st];
+    return `<li class="s-${p.st}${p.lean?' l-'+p.lean:''}"><span class="lpi" role="img" aria-label="${lab}" title="${lab}">${LPI[p.st]}</span><span class="lpd"><b>${esc(l.desc)}</b>${l.odds?` <span class="muted">${fmtAm(l.odds)}</span>`:''}<span class="lpt">${esc(p.txt)}</span></span></li>`}).join('');
+  const open=b.status==='open';
+  return legs.length>1?`<details class="lp"${open?' open':''}><summary>${bar}<span class="lps">${sum}</span></summary><ul>${rows}</ul></details>`:`<div class="lp"><ul>${rows}</ul></div>`}
+async function pullLive(){if(liveOff||!/^https?:$/.test(location.protocol))return;
+  try{const r=await fetch('/api/live',{cache:'no-store'});if(r.status===404){liveOff=true;return}if(!r.ok)return;const j=await r.json();if(!j||!j.g)return;LIVE=j;
+    const v=document.getElementById('v-betting');if(v&&v.offsetParent!==null)renderTracker()}catch{}}
+function liveWanted(){return BETS.some(b=>b.status==='open'&&(b.legs||[]).some(l=>l.s))}
+setInterval(()=>{const v=document.getElementById('v-betting');if(document.visibilityState==='visible'&&v&&v.offsetParent!==null&&liveWanted())pullLive()},60000);
 function autoSettle(){let ch=false;
   BETS.forEach(b=>{if(b.status!=='open'||b.manual)return;const rs=(b.legs||[]).map(l=>settleLeg(l.s));if(!rs.length)return;
     if(rs.includes('lost')){b.status='lost';b.settledAt=Date.now();ch=true;return}
@@ -1330,6 +1429,8 @@ $('#bt-csv').onclick=()=>{const rows=[['Date','Week','Bet','Type','Odds','Stake'
   const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='bets.csv';a.click()};
 function renderTracker(){
   autoSettle();
+  {const el=$('#bt-live');if(el){const live=LIVE&&Object.values(LIVE.g||{}).some(g=>g.st==='in');
+    el.innerHTML=LIVE&&liveWanted()?`${live?'<span style="color:var(--good)">●</span> Live scores':'Scores'} updated ${new Date(LIVE.at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} · refreshes every minute while this tab is open`:''}}
   const done=BETS.filter(b=>b.status!=='open');const won=done.filter(b=>b.status==='won').length,lost=done.filter(b=>b.status==='lost').length,push=done.filter(b=>b.status==='push').length;
   const staked=done.reduce((a,b)=>a+b.stake,0),profit=done.reduce((a,b)=>a+btProfit(b),0);const openN=BETS.length-done.length,openStake=BETS.filter(b=>b.status==='open').reduce((a,b)=>a+b.stake,0);
   const money=v=>(v<0?'-':'')+'$'+Math.abs(v).toFixed(2);
@@ -1344,7 +1445,7 @@ function renderTracker(){
     const mx=Math.max(1,...pts2),mn=Math.min(0,...pts2);const y=v=>T+ih-(v-mn)/(mx-mn||1)*ih,x=i=>L+iw*i/(pts2.length-1);
     $('#bt-chart').innerHTML=`<h3 style="font-size:12px">Profit over time</h3><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Cumulative profit"><line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="#2c3d52"/><text x="${L-6}" y="${y(mx)+4}" text-anchor="end" font-size="11" fill="#5d7189">${money(mx)}</text><text x="${L-6}" y="${y(mn)+4}" text-anchor="end" font-size="11" fill="#5d7189">${money(mn)}</text><path d="${pts2.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('')}" fill="none" stroke="${profit>=0?'#2f9e86':'#d9604f'}" stroke-width="2"/></svg>`}
   else $('#bt-chart').innerHTML='';
-  $('#bt-table').innerHTML=BETS.length?`<thead><tr><th class="l">Bet</th><th class="l">Type</th><th>Odds</th><th>Stake</th><th>Result</th><th>Profit</th><th></th></tr></thead><tbody>${BETS.map(b=>`<tr style="cursor:default"><td class="l"><b>${esc(b.desc)}</b><div class="muted" style="font-size:11.5px">Wk ${b.wk} · ${new Date(b.at).toLocaleDateString([], {month:'short',day:'numeric'})}${b.legs&&b.legs.length>1?' · '+b.legs.map(l=>{const r=settleLeg(l.s);return (r==='won'?'✓ ':r==='lost'?'✗ ':'')+esc(l.desc)}).join(' · '):''}${!b.manual&&b.status==='open'?' · auto-settles':''}</div></td><td class="l">${esc(b.type)}</td><td>${fmtAm(b.odds)}</td><td>$${b.stake}</td><td><select data-bt="${b.id}" aria-label="Result">${['open','won','lost','push'].map(s=>`<option value="${s}" ${b.status===s?'selected':''}>${s==='open'?'Open':s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></td><td class="${btProfit(b)>0?'up':btProfit(b)<0?'down':''}">${b.status==='open'?'—':money(btProfit(b))}</td><td><button class="btn ghost sm" data-btdel="${b.id}" aria-label="Delete bet">×</button></td></tr>`).join('')}</tbody>`:'';
+  $('#bt-table').innerHTML=BETS.length?`<thead><tr><th class="l">Bet</th><th class="l">Type</th><th>Odds</th><th>Stake</th><th>Result</th><th>Profit</th><th></th></tr></thead><tbody>${BETS.map(b=>`<tr style="cursor:default"><td class="l"><b>${esc(b.desc)}</b><div class="muted" style="font-size:11.5px">Wk ${b.wk} · ${new Date(b.at).toLocaleDateString([], {month:'short',day:'numeric'})}${b.legs&&b.legs.length>1?' · '+b.legs.length+' legs':''}${!b.manual&&b.status==='open'?' · auto-settles':''}</div>${legsHTML(b)}</td><td class="l">${esc(b.type)}</td><td>${fmtAm(b.odds)}</td><td>$${b.stake}</td><td><select data-bt="${b.id}" aria-label="Result">${['open','won','lost','push'].map(s=>`<option value="${s}" ${b.status===s?'selected':''}>${s==='open'?'Open':s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></td><td class="${btProfit(b)>0?'up':btProfit(b)<0?'down':''}">${b.status==='open'?'—':money(btProfit(b))}</td><td><button class="btn ghost sm" data-btdel="${b.id}" aria-label="Delete bet">×</button></td></tr>`).join('')}</tbody>`:'';
 }
 
 // ---------- parlay builder ----------
@@ -1471,7 +1572,7 @@ $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.clos
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 document.addEventListener('click',e=>{
   if(!isMobile())return;
-  const tr=e.target.closest('table[data-keep] tbody tr');if(!tr||e.target.closest('input,button,a,label'))return;
+  const tr=e.target.closest('table[data-keep] tbody tr');if(!tr||tr.classList.contains('pr-r')||tr.classList.contains('pr-d')||e.target.closest('input,button,a,label'))return;
   const t=tr.closest('table');if(tr.dataset.pid&&!t.dataset.sheet)return; // players open the player panel instead
   const heads=[...t.querySelectorAll('thead th')].map(th=>th.textContent.replace(/[↓↑]/g,'').trim());const cells=[...tr.children];
   if(cells.length!==heads.length)return;
@@ -1737,71 +1838,6 @@ function renderHandcuffs(tm){
   $('#hc-free').innerHTML=list.map(x=>row(x.b?x.b.id:null,`<b>${esc(x.bn)}</b> <span class="muted">${x.s.team} · behind ${esc(x.s.name)}</span>`,`~${f1(x.est)} pts/g if needed`,tm.sl&&remaining!==null?`$${Math.max(1,Math.round(remaining*.02))}–$${Math.max(1,Math.round(remaining*.05))}`:x.st.html)).join('')||`<div class="muted">${tm.sl?'No free handcuffs to top-24 RBs in your league right now.':'Sync your league to see which of these are actually available.'}</div>`;
 }
 
-// ---------- compare (2-4 players) ----------
-const CMPC=['#3987e5','#d95926','#199e70','#c98500']; // validated categorical slots 1-4 (dark surface)
-let cmp=store.get('cmp',[]).filter(id=>BYID[id]).slice(0,4);
-autocomplete($('#cmp-add'),(p,inp)=>{inp.value='';if(!cmp.includes(p.id)){if(cmp.length>=4)cmp.shift();cmp.push(p.id);store.set('cmp',cmp);renderCompare()}});
-$('#cmp-clear').onclick=()=>{cmp=[];store.set('cmp',cmp);renderCompare()};
-$('#cmp-chips').addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(b){cmp=cmp.filter(id=>id!==+b.dataset.cx);store.set('cmp',cmp);renderCompare()}});
-function cmpChart(ps){
-  const el=$('#cmp-chart');const W=Math.max(320,el.clientWidth||900),H=W<600?220:260,L=34,R=W<600?10:96,T=12,B=26,iw=W-L-R,ih=H-T-B;
-  const n=Math.max(1,CT);const xs=i=>L+(n===1?iw/2:iw*i/(n-1));
-  const ser=ps.map(p=>Array.from({length:n},(_,i)=>{const g=p.weeks[i];return g?pts(g):null}));
-  const max=Math.max(10,...ser.flat().filter(v=>v!=null));const top=Math.ceil(max/10)*10;const y=v=>T+ih-ih*v/top;
-  let g='';for(let k=0;k<=4;k++){const v=top*k/4,yy=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#1d2a38"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="#5d7189">${v}</text>`}
-  let xl='';const every=Math.ceil(n/(W<600?6:12));for(let i=0;i<n;i++)if(i%every===0||i===n-1)xl+=`<text x="${xs(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#5d7189">Wk ${i+1}</text>`;
-  let lines='',dots='',labels='';
-  ser.forEach((s,si)=>{const c=CMPC[si];let d='';let pen=false;s.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+xs(i).toFixed(1)+','+y(v).toFixed(1);pen=true});
-    lines+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-    s.forEach((v,i)=>{if(v!=null)dots+=`<circle cx="${xs(i)}" cy="${y(v)}" r="4" fill="${c}" stroke="#121a23" stroke-width="2"/>`});
-    if(W>=600){let li=-1;s.forEach((v,i)=>{if(v!=null)li=i});if(li>=0)labels+=`<text x="${xs(li)+8}" y="${y(s[li])+4}" font-size="11.5" fill="#c9d6e4">${esc(ps[si].name.split(' ').slice(-1)[0])}</text>`}});
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Weekly fantasy points">${g}<line x1="${L}" x2="${W-R}" y1="${T+ih}" y2="${T+ih}" stroke="#2c3d52"/>${xl}${lines}${dots}${labels}<line id="cmp-x" x1="0" x2="0" y1="${T}" y2="${T+ih}" stroke="#5d7189" stroke-dasharray="3 3" style="display:none"/><rect x="${L}" y="${T}" width="${iw}" height="${ih}" fill="transparent" id="cmp-hit"/></svg><div class="cmptip"></div>`+
-    `<div class="legend" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:12.5px">${ps.map((p,i)=>`<span><i class="sw" style="background:${CMPC[i]};display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px"></i>${esc(p.name)}</span>`).join('')}</div>`;
-  const svg=el.querySelector('svg'),tip=el.querySelector('.cmptip'),xl2=el.querySelector('#cmp-x');
-  el.querySelector('#cmp-hit').onmousemove=e=>{const r=svg.getBoundingClientRect();const sx=(e.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(n-1,Math.round((sx-L)/(n===1?1:iw/(n-1)))));
-    xl2.setAttribute('x1',xs(i));xl2.setAttribute('x2',xs(i));xl2.style.display='';
-    tip.innerHTML=`<b>Week ${i+1}</b><br>`+ps.map((p,si)=>{const g=p.weeks[i];return `<span style="color:${CMPC[si]}">●</span> ${esc(p.name)}: ${g?f1(pts(g))+(g.vs?' vs '+g.vs:''):'—'}`}).join('<br>');
-    tip.style.display='block';const bx=el.getBoundingClientRect();let lx=e.clientX-bx.left+14;if(lx>bx.width-200)lx-=230;tip.style.left=lx+'px';tip.style.top=(e.clientY-bx.top-10)+'px'};
-  el.querySelector('#cmp-hit').onmouseleave=()=>{tip.style.display='none';xl2.style.display='none'};
-}
-function renderCompare(){
-  const ps=cmp.map(id=>BYID[id]).filter(Boolean);
-  $('#cmp-chips').innerHTML=ps.map((p,i)=>`<span class="chip"><i style="background:${CMPC[i]};display:inline-block;width:10px;height:10px;border-radius:3px"></i> ${posTag(p)} ${esc(p.name)}<button class="x" data-cx="${p.id}" aria-label="Remove ${esc(p.name)}">×</button></span>`).join('')||'<span class="muted">Add 2–4 players to compare them.</span>';
-  $('#cmp-sc').textContent=SC===1?'PPR':SC===.5?'Half PPR':'Standard';
-  if(!ps.length){$('#cmp-chart').innerHTML='<div class="muted" style="padding:20px 0">Your comparison chart appears here.</div>';$('#cmp-table').innerHTML='';return}
-  cmpChart(ps);
-  const savedR=opRange;opRange='season';const os=ps.map(p=>oppStats(p));opRange=savedR;
-  const ins=insightsData();const insBy={};ins.forEach(x=>insBy[x.p.id]=x);
-  const ageOf=p=>AGE[p.name];
-  const rows=[
-    ['Team · age',p=>`${p.team}${ageOf(p)?' · '+ageOf(p):''}`,null],
-    ['Games',p=>String(p.gp),null],
-    ['Season avg',p=>p.avg,1],
-    ['Last 3 avg',p=>p.l3,1],
-    ['Trend',p=>trendArrows(p),null],
-    ['Floor (20th pctl)',p=>{const s=p.weeks.filter(Boolean).map(pts);return s.length?pctl(s,.2):0},1],
-    ['Ceiling (80th pctl)',p=>{const s=p.weeks.filter(Boolean).map(pts);return s.length?pctl(s,.8):0},1],
-    ['Boom rate',p=>p.boom,1,'pct'],
-    ['Bust rate',p=>p.bust,-1,'pct'],
-    ['Touches / game',(p,i)=>os[i].tpg,1],
-    ['Targets / game',(p,i)=>os[i].tgpg,1],
-    ['Targets / route',(p,i)=>os[i].tprr,1,'pct'],
-    ['Red-zone looks / game',(p,i)=>HAS_RZ?os[i].rzpg:null,1],
-    ['TD luck (actual − expected)',p=>insBy[p.id]?insBy[p.id].tdDiff:null,null,'sgn'],
-    ['Rest-of-season pts/g',p=>rosPpg(p),1],
-    [`Week ${sWeek} outlook`,p=>{const s=startScore(p,sWeek);return s.st==='bye'?'BYE':['IR','Out','PUP','Sus','Suspended'].includes(p.inj)?`Out (${p.inj})`:`${f1(s.score)}${p.opp[sWeek]?' vs '+p.opp[sWeek]:''}`},null],
-    ['Playoff schedule',p=>gradeHTML(poGrade(p.team,p.pos)),null],
-    ['Status',p=>p.inj||'Healthy',null],
-  ];
-  const fmt=(v,kind)=>v==null||v===''?'—':typeof v!=='number'?v:kind==='pct'?Math.round(v*100)+'%':kind==='sgn'?sgn(v):f1(v);
-  $('#cmp-table').innerHTML=`<thead><tr><th class="l"></th>${ps.map((p,i)=>`<th><span class="sw" style="background:${CMPC[i]}"></span>${esc(p.name)}<div class="muted" style="font-weight:500;font-size:11px">${p.pos}</div></th>`).join('')}</tr></thead><tbody>${rows.map(([lab,fn,dir,kind])=>{
-    const vals=ps.map((p,i)=>fn(p,i));let best=null;
-    if(dir&&ps.length>1){const nums=vals.map(v=>typeof v==='number'?v:null);const ok=nums.filter(v=>v!=null);if(ok.length>1){const b=dir>0?Math.max(...ok):Math.min(...ok);if(ok.filter(v=>v===b).length===1)best=nums.indexOf(b)}}
-    return `<tr style="cursor:default"><td class="l">${lab}</td>${vals.map((v,i)=>`<td class="${i===best?'best':''}">${fmt(v,kind)}</td>`).join('')}</tr>`}).join('')}</tbody>`;
-}
-addEventListener('resize',()=>{clearTimeout(window.__cmprz);window.__cmprz=setTimeout(()=>{if($('#v-compare').classList.contains('on'))renderCompare()},200)});
-
-
 // ---------- draft prep (next season) ----------
 let drFmt=store.get('drFmt','redraft'),drPos=store.get('drPos','ALL');
 function ageMult(pos,a){if(!a)return 1;
@@ -1836,15 +1872,25 @@ function draftData(){
   return rows;
 }
 function renderDraft(){
+  if(typeof renderProspects==='function')renderProspects();
+  if(typeof renderDoLeagues==='function')renderDoLeagues();
   $$('#dr-fmt button').forEach(b=>b.classList.toggle('on',b.dataset.v===drFmt));
   $$('#dr-pos button').forEach(b=>b.classList.toggle('on',b.dataset.v===drPos));
   const rows=draftData();const f=rows.filter(r=>drPos==='ALL'||r.p.pos===drPos);
   $('#dr-title').textContent=`2027 ${drFmt==='dynasty'?'dynasty / keeper':'redraft'} rankings${drPos==='ALL'?'':' · '+drPos}`;
   const why=r=>{const b=[];if(r.age)b.push('age '+r.age);if(Math.abs(r.tdAdj)>=.8)b.push(`TD ${r.tdAdj>0?'bounce-back':'regression'} ${sgn(r.tdAdj)}/g`);if(r.usage>=.03)b.push('strong usage');if(r.usage<=-.02)b.push('weak usage');if(r.am<=.92)b.push('age decline');if(r.am>=1.04)b.push('still improving');return b.join(' · ')};
-  $('#dr-sleep').innerHTML=f.filter(r=>r.sleeper&&!r.bust&&r.posRank<=48).sort((a,b)=>(b.ppgRank-b.posRank)-(a.ppgRank-a.posRank)).slice(0,8).map(r=>rowHTML(r.p,`${r.p.pos}${r.posRank}`,`<span class="muted" style="font-size:12px">was ${r.p.pos}${r.ppgRank} · ${esc(why(r))}</span>`)).join('')||'<div class="muted">None stand out.</div>';
-  $('#dr-bust').innerHTML=f.filter(r=>r.bust&&r.ppgRank<=36).sort((a,b)=>(b.posRank-b.ppgRank)-(a.posRank-a.ppgRank)).slice(0,8).map(r=>rowHTML(r.p,`${r.p.pos}${r.posRank}`,`<span class="muted" style="font-size:12px">was ${r.p.pos}${r.ppgRank} · ${esc(why(r))}</span>`)).join('')||'<div class="muted">None stand out.</div>';
+  const drRow=r=>`<div class="drr"><div class="row drh" role="button" tabindex="0" aria-expanded="false"><span class="nm">${nameHTML(r.p)}</span><span class="num">${r.p.pos}${r.posRank}</span></div><div class="drd" hidden>Was ${r.p.pos}${r.ppgRank} this season${why(r)?' · '+esc(why(r)):''} <span class="lnk" role="link" tabindex="0" data-pid="${r.p.id}">Player card ›</span></div></div>`;
+  $('#dr-sleep').innerHTML=f.filter(r=>r.sleeper&&!r.bust&&r.posRank<=48).sort((a,b)=>(b.ppgRank-b.posRank)-(a.ppgRank-a.posRank)).slice(0,8).map(drRow).join('')||'<div class="muted">None stand out.</div>';
+  $('#dr-bust').innerHTML=f.filter(r=>r.bust&&r.ppgRank<=36).sort((a,b)=>(b.posRank-b.ppgRank)-(a.posRank-a.ppgRank)).slice(0,8).map(drRow).join('')||'<div class="muted">None stand out.</div>';
   $('#dr-table').innerHTML=`<thead><tr><th class="l">Rank</th><th class="l">Player</th><th>Tier</th><th>Age</th><th>2026 pts/g</th><th>2027 pts/g</th><th>Value</th><th class="l">Why</th></tr></thead><tbody>${f.slice(0,200).map((r,i)=>`<tr data-pid="${r.p.id}"><td class="l"><b>${i+1}</b> <span class="muted" style="font-size:11px">${r.p.pos}${r.posRank}</span></td><td class="l">${nameHTML(r.p)}${r.sleeper&&!r.bust?'<span class="flag s">Sleeper</span>':''}${r.bust?'<span class="flag b">Bust risk</span>':''}</td><td><span class="tier">T${r.tier}</span></td><td>${r.age||'—'}</td><td>${f1(r.p.avg)}</td><td><b>${f1(r.proj)}</b></td><td>${f1(r.val)}</td><td class="l muted" style="font-size:12px">${esc(why(r))}</td></tr>`).join('')}</tbody>`;
+  setTimeout(()=>typeof fitDraft==='function'&&fitDraft(),0);setTimeout(()=>typeof fitDraft==='function'&&fitDraft(),350)
 }
+function fitRows(scroller,n){if(!scroller||!scroller.offsetParent)return;const t=scroller.querySelector('table');if(!t)return;const rs=[...t.querySelectorAll('tbody tr:not(.pr-d)')].slice(0,n);if(!rs.length)return;
+  const th=t.tHead?t.tHead.offsetHeight:0;scroller.style.maxHeight=(th+rs.reduce((a,r)=>a+r.offsetHeight,0)+6)+'px'}
+const fitDraft=()=>{fitRows($('#dr-scroll'),10);fitRows($('#pr-scroll'),10)};addEventListener('resize',()=>{clearTimeout(window.__frz);window.__frz=setTimeout(fitDraft,200)});
+// tap a sleeper / bust row to show its details (works in dashboard copies too)
+document.addEventListener('click',e=>{const r=e.target.closest('.drh');if(!r)return;const d=r.nextElementSibling;const o=d.hidden;d.hidden=!o;r.setAttribute('aria-expanded',String(o));r.parentElement.classList.toggle('open',o)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&(e.target.matches('.drh')||e.target.matches('.lnk[data-pid]'))){e.preventDefault();e.target.click()}});
 segBind('#dr-fmt',v=>{drFmt=v;store.set('drFmt',v);renderDraft()});segBind('#dr-pos',v=>{drPos=v;store.set('drPos',v);renderDraft()});
 $('#dr-sf').checked=!!store.get('drSF',false);$('#dr-sf').addEventListener('change',e=>{store.set('drSF',e.target.checked);renderDraft()});
 
@@ -2120,14 +2166,13 @@ $('#risky-btn').addEventListener('click',()=>{const b=$('#risky');b.hidden=!b.hi
 
 // ---------- pop-up messages (managed from the private tracker page) ----------
 (async()=>{const m=document.getElementById('cowboys');if(!m)return;
-  const FALLBACK={id:'cowboys',text:'The Cowboys Fucking Suck',options:['I agree','Facts'],freq:'every'};
   let p=null,live=false;
   try{const r=await fetch('/api/popup',{cache:'no-store'});if(r.ok&&(r.headers.get('content-type')||'').includes('json')){p=(await r.json()).popup;live=true}}catch(e){}
-  if(!live)p=FALLBACK;if(!p||!p.options||!p.options.length)return;
+  if(!live)return;if(!p||!p.options||!p.options.length)return;
   let v=null,mute=false;try{v=localStorage.getItem('ffcc_vid');if(!v){v=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);localStorage.setItem('ffcc_vid',v)}mute=localStorage.getItem('ffcc_notrack')==='1';if(p.freq==='once'&&localStorage.getItem('ffcc_pop_'+p.id))return;localStorage.setItem('ffcc_pop_'+p.id,'1')}catch(e){}
   const send=opt=>{if(!live||mute||!v)return;const body=JSON.stringify({id:p.id,v,opt});try{if(navigator.sendBeacon&&navigator.sendBeacon('/api/popup',new Blob([body],{type:'application/json'})))return}catch(e){}fetch('/api/popup',{method:'POST',body,headers:{'content-type':'application/json'},keepalive:true}).catch(()=>{})};
   m.querySelector('#cbx-t').textContent=p.text;
-  m.querySelector('.cbx-star').hidden=!/cowboys/i.test(p.text);
+  m.querySelector('.cbx-star').hidden=true;
   const box=m.querySelector('.cbx-btns');box.innerHTML='';
   p.options.forEach((o,i)=>{const b=document.createElement('button');b.className='btn'+(i===p.options.length-1?' primary':'');b.textContent=o;b.dataset.track='Pop-up: '+o;b.onclick=()=>{send(i);close()};box.appendChild(b)});
   const prev=document.activeElement;
@@ -2138,14 +2183,133 @@ $('#risky-btn').addEventListener('click',()=>{const b=$('#risky');b.hidden=!b.hi
 
 // ---------- wiring ----------
 function segBind(sel,fn){$(sel).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(sel+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.v)})}
-function go(t){setTimeout(()=>{if(t==='compare'&&typeof renderCompare==='function')renderCompare();if(t==='betting'&&typeof renderTracker==='function')renderTracker()},0);const ts=document.getElementById('tabsel');if(ts){ts.value=t;const tb=document.getElementById('tabbtn'),o=ts.options[ts.selectedIndex];if(tb&&o)tb.textContent=o.text}$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));try{history.replaceState(null,'','#'+t)}catch(e){}}
+function go(t){setTimeout(()=>{if(t==='draft'&&typeof fitDraft==='function'){fitDraft();setTimeout(fitDraft,350)}if(t==='dash'&&typeof renderDash==='function')renderDash();if(t==='betting'&&typeof renderTracker==='function'){renderTracker();if(typeof pullLive==='function'&&liveWanted())pullLive()}},0);const ts=document.getElementById('tabsel');if(ts){ts.value=t;const tb=document.getElementById('tabbtn'),o=ts.options[ts.selectedIndex];if(tb&&o)tb.textContent=o.text}$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));try{history.replaceState(null,'','#'+t)}catch(e){}}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
 segBind('#scoring',v=>{SC=+v;store.set('sc',SC);renderAll();});
-function renderAll(){compute();renderOverview();renderPlayers();renderTrends();renderStartSit();renderH2H();renderTrade();renderTradeFinder(false);renderWaivers();renderMatchups();renderPlayoffs();renderInsights();renderCompare();renderBoomBust();renderOpportunity();renderBetting();renderDraft();if(LINES.length){parlay=buildParlay();renderParlay()}}
+// ---------- 2027 college prospects ----------
+const PROS=[["Jeremiah Smith", "WR", "Ohio State", 76, 222, 1], ["Charlie Becker", "WR", "Indiana", 76, 208, 5], ["Drew Mestemaker", "QB", "Oklahoma State", 75, 215, 7], ["CJ Carr", "QB", "Notre Dame", 74, 215, 11], ["Jadan Baugh", "RB", "Florida", 73, 225, 14], ["Arch Manning", "QB", "Texas", 76, 222, 16], ["Dante Moore", "QB", "Oregon", 75, 220, 20], ["Nick Marsh", "WR", "Indiana", 75, 210, 24], ["Austin Simmons", "QB", "Missouri", 76, 220, 25], ["Darian Mensah", "QB", "Miami", 75, 205, 27], ["Trey'Dez Green", "TE", "LSU", 79, 237, 29], ["Trinidad Chambliss", "QB", "Ole Miss", 72, 205, 30], ["Cam Coleman", "WR", "Texas", 75, 204, 31], ["Jamari Johnson", "TE", "Oregon", 77, 255, 33], ["Jackson Harris", "WR", "LSU", 74, 202, 34], ["KJ Duff", "WR", "Rutgers", 78, 225, 39], ["Reed Harris", "WR", "Arizona State", 77, 220, 46], ["Luke Reynolds", "TE", "Virginia Tech", 76, 250, 49], ["Kewan Lacy", "RB", "Ole Miss", 71, 205, 53], ["Ahmad Hardy", "RB", "Missouri", 70, 210, 56], ["Wyatt Young", "WR", "Oklahoma State", 72, 199, 65], ["Ryan Coleman-Williams", "WR", "Alabama", 72, 184, 66], ["LaNorris Sellers", "QB", "South Carolina", 75, 238, 67], ["Deuce Alexander", "WR", "Ole Miss", 72, 180, 71], ["Jayden Maiava", "QB", "USC", 76, 230, 76], ["Ryan Wingo", "WR", "Texas", 74, 214, 87], ["LJ Martin", "RB", "BYU", 74, 225, 88], ["Junior Sherrill", "WR", "Vanderbilt", 71, 200, 92], ["Mario Craver", "WR", "Texas A&M", 69, 180, 93], ["Amare Thomas", "WR", "Houston", 72, 205, 98], ["Nate Frazier", "RB", "Georgia", 70, 205, 99], ["Wayshawn Parker", "RB", "Utah", 70, 205, 102], ["Bryant Wesco Jr.", "WR", "Clemson", 74, 195, 106], ["Isaac Brown", "RB", "Louisville", 69, 190, 108], ["Brendan Sorsby", "QB", "Cincinnati", null, null, 114], ["Omarion Miller", "WR", "Arizona State", 74, 215, 115], ["Terrance Carter Jr.", "TE", "Texas Tech", 74, 245, 117], ["Raleek Brown", "RB", "Texas", 69, 193, 119], ["Julian Sayin", "QB", "Ohio State", 73, 214, 122], ["Mark Fletcher Jr.", "RB", "Miami", 74, 225, 126], ["DJ Vonnahme", "TE", "Iowa", 76, 241, 127], ["Jordan Faison", "WR", "Notre Dame", 71, 185, 129], ["Duce Robinson", "WR", "Florida State", 78, 230, 131], ["Cooper Barkate", "WR", "Miami", 73, 195, 132], ["Chris Marshall", "WR", "Arkansas", 75, 213, 137], ["T.J. Moore", "WR", "Clemson", 75, 200, 139], ["DeSean Bishop", "RB", "Tennessee", 70, 215, 144], ["Justice Haynes", "RB", "Georgia Tech", 71, 210, 147], ["Nyck Harbor", "WR", "South Carolina", 77, 239, 148], ["Antwan Raymond", "RB", "Rutgers", 71, 205, 155], ["Peter Clarke", "TE", "Temple", 78, 265, 160], ["Sam Leavitt", "QB", "LSU", 74, 216, 161], ["Andrew Rappleyea", "TE", "Penn State", 76, 242, 164], ["Mike Matthews", "WR", "Tennessee", 73, 198, 168], ["Isaiah Sategna", "WR", "Oklahoma", 70, 185, 169], ["Griffin Wilde", "WR", "Northwestern", 74, 200, 175], ["Hollywood Smothers", "RB", "Texas", 71, 193, 176], ["Dylan Riley", "RB", "Boise State", 70, 192, 177], ["Benjamin Brahmer", "TE", "Penn State", 79, 250, 180], ["Jamal Roberts", "RB", "Missouri", 72, 216, 186], ["J'Koby Williams", "RB", "Texas Tech", 70, 185, 187], ["Nico Iamaleava", "QB", "UCLA", 77, 215, 188], ["Willie Rodriguez", "TE", "Kentucky", 76, 249, 189], ["Aidan Chiles", "QB", "Northwestern", 76, 225, 195], ["Josh Hoover", "QB", "Indiana", 74, 205, 209], ["Conner Weigman", "QB", "Houston", 75, 210, 210], ["Cam Cook", "RB", "West Virginia", 69, 203, 211], ["Chris Corbo", "TE", "Georgia Tech", 77, 250, 214], ["Keyjuan Brown", "RB", "Louisville", 70, 215, 219], ["Eric Singleton Jr.", "WR", "Florida", 70, 184, 224], ["Jaden Craig", "QB", "TCU", 75, 225, 225], ["Ian Strong", "WR", "California", 76, 215, 226], ["Jeremiah Hasley", "TE", "Duke", 75, 250, 227], ["Rocky Beers", "TE", "Oklahoma", 77, 240, 242], ["CJ Bailey", "QB", "NC State", 78, 218, 245], ["Waymond Jordan", "RB", "USC", 70, 210, 248], ["Cayden Lee", "WR", "Missouri", 71, 180, 249], ["Collin Dixon", "WR", "Illinois", 73, 215, 250], ["QueSean Brown", "WR", "Virginia Tech", 68, 175, 258], ["Patrick Overmyer", "TE", "Houston", 77, 240, 261], ["Kenny Johnson", "WR", "Texas Tech", 73, 200, 262], ["Evan Stewart", "WR", "Oregon", 72, 178, 265], ["Lincoln Kienholz", "QB", "Louisville", 74, 215, 266], ["Quintrevion Wisner", "RB", "Florida State", 72, 203, 267], ["Justin Bowick", "WR", "Oklahoma State", 77, 209, 268], ["Garrett Oakley", "TE", "Kansas State", 77, 249, 273], ["Tony Diaz", "WR", "Iowa", 70, 184, 276], ["Jelani Thurman", "TE", "North Carolina", 78, 245, 278], ["Brody Foley", "TE", "Louisville", 78, 260, 289], ["Alex Honig", "TE", "Northwestern", 78, 275, 290], ["Braylon Staley", "WR", "Tennessee", 72, 190, 295], ["Umari Hatcher", "WR", "Syracuse", 75, 185, 297], ["DJ Lagway", "QB", "Baylor", 75, 237, 298], ["John Mateer", "QB", "Oklahoma", 73, 224, 299], ["Wayne Knight", "RB", "UCLA", 67, 193, 304], ["Demond Williams Jr.", "QB", "Washington", 71, 190, 309], ["Trell Harris", "WR", "Oklahoma", 72, 200, 310], ["Brett Norfleet", "TE", "Missouri", 78, 255, 311], ["Kendrick Raphael", "RB", "SMU", 71, 201, 328], ["Byrum Brown", "QB", "Auburn", 75, 235, 329]].map(([name,pos,school,ht,wt,ov],i)=>({i:i+1,name,pos,school,ht,wt,ov}));
+const NFLREF={"QB": [["Patrick Mahomes", 74, 225], ["Josh Allen", 77, 237], ["Lamar Jackson", 74, 205], ["Joe Burrow", 76, 215], ["Justin Herbert", 78, 236], ["Jalen Hurts", 73, 223], ["C.J. Stroud", 75, 218], ["Jayden Daniels", 76, 210], ["Caleb Williams", 73, 215], ["Drake Maye", 76, 225], ["Bo Nix", 74, 214], ["Brock Purdy", 73, 220], ["Jordan Love", 76, 219], ["Trevor Lawrence", 78, 220], ["Kyler Murray", 70, 207], ["Bryce Young", 70, 204], ["Baker Mayfield", 73, 215], ["Tua Tagovailoa", 73, 217], ["Cam Ward", 74, 219], ["Dak Prescott", 74, 238], ["Jared Goff", 76, 217], ["Jaxson Dart", 74, 223], ["J.J. McCarthy", 75, 219], ["Michael Penix Jr.", 75, 216], ["Fernando Mendoza", 77, 225]], "RB": [["Saquon Barkley", 72, 233], ["Bijan Robinson", 71, 215], ["Jahmyr Gibbs", 69, 200], ["Derrick Henry", 74, 247], ["Jonathan Taylor", 70, 226], ["Christian McCaffrey", 71, 210], ["De'Von Achane", 69, 188], ["Josh Jacobs", 70, 223], ["Breece Hall", 71, 217], ["Kyren Williams", 69, 194], ["James Cook", 71, 190], ["Ashton Jeanty", 68, 211], ["Omarion Hampton", 72, 221], ["Bucky Irving", 69, 192], ["Chase Brown", 70, 209], ["Kenneth Walker III", 69, 211], ["Alvin Kamara", 70, 215], ["Travis Etienne", 70, 215], ["TreVeyon Henderson", 70, 202], ["Quinshon Judkins", 72, 219], ["James Conner", 73, 233], ["Kaleb Johnson", 73, 224], ["Jaylen Warren", 68, 215], ["Tony Pollard", 72, 209], ["Jeremiyah Love", 72, 214]], "WR": [["Ja'Marr Chase", 72, 201], ["Justin Jefferson", 73, 195], ["CeeDee Lamb", 74, 198], ["Tee Higgins", 76, 219], ["Mike Evans", 77, 231], ["DK Metcalf", 76, 235], ["A.J. Brown", 73, 226], ["Drake London", 76, 213], ["Puka Nacua", 74, 210], ["Amon-Ra St. Brown", 72, 202], ["Garrett Wilson", 72, 192], ["Chris Olave", 73, 187], ["Jaylen Waddle", 70, 182], ["Tyreek Hill", 70, 191], ["DeVonta Smith", 72, 170], ["Zay Flowers", 69, 182], ["Rashee Rice", 73, 204], ["Nico Collins", 76, 222], ["Malik Nabers", 72, 200], ["Marvin Harrison Jr.", 75, 205], ["Brian Thomas Jr.", 75, 209], ["Ladd McConkey", 72, 186], ["Jaxon Smith-Njigba", 72, 197], ["Davante Adams", 73, 215], ["Tetairoa McMillan", 76, 219], ["Xavier Worthy", 71, 165], ["Rome Odunze", 75, 212], ["George Pickens", 75, 200], ["Courtland Sutton", 76, 216], ["Terry McLaurin", 72, 210]], "TE": [["Travis Kelce", 77, 250], ["George Kittle", 76, 250], ["Mark Andrews", 77, 256], ["Sam LaPorta", 75, 245], ["Trey McBride", 75, 246], ["Brock Bowers", 75, 243], ["Kyle Pitts", 78, 246], ["Dalton Kincaid", 76, 240], ["T.J. Hockenson", 77, 248], ["Tucker Kraft", 77, 255], ["Dallas Goedert", 77, 256], ["Jake Ferguson", 77, 244], ["Colston Loveland", 78, 248], ["Tyler Warren", 78, 256], ["David Njoku", 76, 246], ["Evan Engram", 75, 240]]};
+let prPos=store.get('prPos','ALL');
+const ftIn=x=>x?`${Math.floor(x/12)}'${x%12}"`:'—';
+function prComps(p){if(!p.ht||!p.wt)return [];return (NFLREF[p.pos]||[]).map(([n,h,w])=>({n,d:Math.abs(h-p.ht)+Math.abs(w-p.wt)/7})).sort((a,b)=>a.d-b.d).slice(0,3).map(x=>x.n)}
+function prBuild(p){if(!p.ht||!p.wt)return 'Height and weight not listed yet';const ref=NFLREF[p.pos]||[];const hs=ref.map(r=>r[1]),ws=ref.map(r=>r[2]);
+  const pct=(arr,v)=>Math.round(arr.filter(x=>x<v).length/arr.length*100);const hp=pct(hs,p.ht),wp=pct(ws,p.wt);
+  const word=v=>v>=75?'bigger than most':v>=40?'about average':'smaller than most';
+  return `Height: ${word(hp)} NFL ${p.pos}s · weight: ${word(wp)}`}
+function renderProspects(){$$('#pr-pos button').forEach(b=>b.classList.toggle('on',b.dataset.v===prPos));
+  const pr={};const l=PROS.map(p=>({...p,pr:(pr[p.pos]=(pr[p.pos]||0)+1)})).filter(p=>prPos==='ALL'||p.pos===prPos);
+  $('#pr-table').innerHTML=`<thead><tr><th class="l">#</th><th class="l">Player</th><th>Pos</th><th>Ht</th><th>Wt (lb)</th><th>Board #</th></tr></thead><tbody>${l.map((p,k)=>`<tr class="pr-r" tabindex="0" role="button" aria-expanded="false" data-pr="${p.i}"><td class="l"><b>${k+1}</b></td><td class="l"><span class="pos ${p.pos}">${p.pos}</span> <b>${esc(p.name)}</b> <span class="muted" style="font-size:11.5px">${esc(p.school)}</span></td><td>${p.pos}${p.pr}</td><td>${ftIn(p.ht)}</td><td>${p.wt||'—'}</td><td>${p.ov}</td></tr><tr class="pr-d" hidden><td colspan="6"><div class="prd"><div><b>Closest NFL builds:</b> ${prComps(p).map(esc).join(', ')||'—'}</div><div class="muted">${prBuild(p)} · ${esc(p.school)} · ${ftIn(p.ht)}${p.wt?', '+p.wt+' lb':''}</div></div></td></tr>`).join('')}</tbody>`;
+  if(typeof mobilizeTables==='function')mobilizeTables();setTimeout(()=>typeof fitDraft==='function'&&fitDraft(),0)}
+segBind('#pr-pos',v=>{prPos=v;store.set('prPos',v);renderProspects()});
+$('#pr-table').addEventListener('click',e=>{const r=e.target.closest('.pr-r');if(!r)return;const d=r.nextElementSibling;const o=d.hidden;d.hidden=!o;r.setAttribute('aria-expanded',String(o));r.classList.toggle('open',o)});
+$('#pr-table').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('pr-r')){e.preventDefault();e.target.click()}});
+// ---------- draft order organizer ----------
+const DO_M={rec:'Record',pf:'Points for',max:'Max points for',maxtx:'Max points for, minus taxi squad points',rand:'Random lottery'};
+const doCache={};let doLast=null;
+const SLOT_OK={QB:['QB'],RB:['RB'],WR:['WR'],TE:['TE'],K:['K'],DEF:['DEF'],FLEX:['RB','WR','TE'],WRRB_FLEX:['RB','WR'],REC_FLEX:['WR','TE'],WRT_FLEX:['RB','WR','TE'],SUPER_FLEX:['QB','RB','WR','TE']};
+const SLOT_ORD=['QB','RB','WR','TE','K','DEF','WRRB_FLEX','REC_FLEX','FLEX','WRT_FLEX','SUPER_FLEX'];
+function posOfSid(id,hasK){if(BYSID[id])return BYSID[id].pos;if(/^[A-Z]{2,3}$/.test(id))return 'DEF';return hasK?'K':null}
+// best possible lineup for one week from that week's player scores, leaving out the ids in excl
+function bestWeek(pts,slots,excl,hasK){const pool=Object.entries(pts||{}).filter(([id,v])=>!excl.has(id)&&v!=null).map(([id,v])=>({pos:posOfSid(id,hasK),v:+v})).filter(x=>x.pos).sort((a,b)=>b.v-a.v);
+  const used=new Set();let tot=0;
+  slots.slice().sort((a,b)=>SLOT_ORD.indexOf(a)-SLOT_ORD.indexOf(b)).forEach(s=>{const ok=SLOT_OK[s];const i=pool.findIndex((x,k)=>!used.has(k)&&ok.includes(x.pos));if(i>=0){used.add(i);tot+=pool[i].v}});return tot}
+async function doLoad(lid,onStep){if(doCache[lid])return doCache[lid];
+  const [lg,rosters,users,state]=await Promise.all([SJ('league/'+lid),SJ('league/'+lid+'/rosters'),SJ('league/'+lid+'/users'),SJ('state/nfl').catch(()=>({}))]);
+  const st=lg.settings||{};const pws=st.playoff_week_start||15;
+  const live=state&&String(state.season)===String(lg.season)&&state.season_type==='regular';
+  const lastW=Math.max(0,live?Math.min(pws-1,(state.week||1)-1):pws-1);
+  const slots=(lg.roster_positions||[]).filter(s=>SLOT_OK[s]);const hasK=slots.includes('K');
+  const mus=[];for(let w=1;w<=lastW;w+=4){onStep&&onStep(`Reading week ${w}${w+3<=lastW?'–'+(w+3):''} scores…`);
+    mus.push(...await Promise.all([0,1,2,3].filter(k=>w+k<=lastW).map(k=>SJ(`league/${lid}/matchups/${w+k}`).catch(()=>[]))))}
+  let bracket=[];try{bracket=await SJ(`league/${lid}/winners_bracket`)}catch(e){}
+  const U={};(users||[]).forEach(u=>U[u.user_id]=u);
+  const teams=(rosters||[]).map(r=>{const s=r.settings||{};const u=U[r.owner_id]||{};const tx=new Set((r.taxi||[]).map(String));
+    let all=0,noTx=0,txPts=0;
+    mus.forEach(m=>{const mm=(m||[]).find(x=>x.roster_id===r.roster_id);if(!mm)return;const pts=mm.players_points||{};
+      all+=bestWeek(pts,slots,new Set(),hasK);if(tx.size){noTx+=bestWeek(pts,slots,tx,hasK);tx.forEach(id=>{if(pts[id])txPts+=+pts[id]})}else noTx=all});
+    const max=(s.ppts||0)+(s.ppts_decimal||0)/100,pf=(s.fpts||0)+(s.fpts_decimal||0)/100;
+    return {rid:r.roster_id,name:(u.metadata&&u.metadata.team_name)||u.display_name||('Team '+r.roster_id),w:s.wins||0,l:s.losses||0,t:s.ties||0,pf,max:max||all,txLoss:Math.max(0,all-noTx),txPts,ntx:tx.size}});
+  teams.forEach(t=>t.maxtx=t.max-t.txLoss);
+  const place={},inBr=new Set();(bracket||[]).forEach(m=>{[m.t1,m.t2].forEach(x=>{if(typeof x==='number')inBr.add(x)});if(m.p&&m.w!=null&&m.l!=null){place[m.w]=m.p;place[m.l]=m.p+1}});
+  const d={lg,teams,playoffN:st.playoff_teams||0,place,inBr,weeks:lastW,live,hasTaxi:(st.taxi_slots||0)>0};doCache[lid]=d;return d}
+function doOrder(d,m,po){
+  if(m==='rand')d.teams.forEach(t=>{if(t.rnd==null)t.rnd=Math.random()});
+  const key={rec:t=>[t.w+t.t*.5,t.pf],pf:t=>[t.pf],max:t=>[t.max,t.pf],maxtx:t=>[t.maxtx,t.pf],rand:t=>[t.rnd]}[m];
+  const cmp=(a,b)=>{const x=key(a),y=key(b);for(let i=0;i<x.length;i++)if(x[i]!==y[i])return x[i]-y[i];return 0};
+  if(!po||!(d.inBr.size||d.playoffN))return d.teams.slice().sort(cmp).map(t=>({...t,po:false}));
+  const inPO=d.inBr.size?d.inBr:new Set(d.teams.slice().sort((a,b)=>(b.w+b.t*.5)-(a.w+a.t*.5)||b.pf-a.pf).slice(0,d.playoffN).map(t=>t.rid));
+  const out=d.teams.filter(t=>!inPO.has(t.rid)).sort(cmp);
+  const inn=d.teams.filter(t=>inPO.has(t.rid)).sort((a,b)=>{const pa=d.place[a.rid],pb=d.place[b.rid];if(pa&&pb)return pb-pa;if(pa||pb)return pa?1:-1;return cmp(a,b)});
+  return [...out.map(t=>({...t,po:false})),...inn.map(t=>({...t,po:true}))]}
+function renderDoLeagues(){const sel=$('#do-league');if(!sel)return;const ls=teams.filter(t=>t.sl&&t.sl.lid);const cur=sel.value;
+  sel.innerHTML=ls.length?ls.map(t=>`<option value="${esc(t.sl.lid)}">${esc(t.sl.lname||t.name)}</option>`).join(''):'<option value="">No synced league</option>';
+  if(ls.some(t=>t.sl.lid===cur))sel.value=cur;else if(T().sl&&T().sl.lid)sel.value=T().sl.lid;
+  $('#do-go').disabled=!ls.length;
+  if(!ls.length&&!doLast)$('#do-out').innerHTML='<div class="muted" style="font-size:13px">Sync a Sleeper league on the <a href="#startsit" onclick="return false" data-dgo2="startsit">Start / Sit</a> tab, then come back here to generate its draft order.</div>'}
+function doShow(){if(!doLast)return;const {d,m,po}=doLast;const list=doOrder(d,m,po);const f=v=>v.toFixed(1);
+  const col={rec:'rec',pf:'pf',max:'max',maxtx:'adj',rand:''}[m];const hl=c=>c===col?' class="on"':'';
+  const anyTx=d.teams.some(t=>t.txLoss>0);
+  $('#do-out').innerHTML=`<div class="scroll"><table class="do-t"><thead><tr><th class="l">Pick</th><th class="l">Team</th><th${hl('rec')}>Record</th><th${hl('pf')}>Points for</th><th${hl('max')}>Max PF</th>${m==='maxtx'?`<th>Taxi pts removed</th><th${hl('adj')}>Adjusted max PF</th>`:''}</tr></thead><tbody>
+    ${list.map((t,i)=>`<tr><td class="l"><b>${i+1}</b></td><td class="l">${esc(t.name)}${t.po?' <span class="tag" style="font-size:10.5px">playoffs</span>':''}</td><td${hl('rec')}>${t.w}-${t.l}${t.t?'-'+t.t:''}</td><td${hl('pf')}>${f(t.pf)}</td><td${hl('max')}>${f(t.max)}</td>${m==='maxtx'?`<td>${t.txLoss?'−'+f(t.txLoss):'0'}</td><td${hl('adj')}><b>${f(t.maxtx)}</b></td>`:''}</tr>`).join('')}</tbody></table></div>
+    <div class="note muted" style="margin-top:8px;font-size:12px">Ordered by <b>${esc(DO_M[m])}</b>${m==='rand'?'':', lowest picks first'}${po?'; playoff teams pick last'+(Object.keys(d.place).length?', champion last':''):''}. Ties go to fewer points for. Regular season${d.weeks?` weeks 1–${d.weeks}`:''}${d.live?' so far':''}.
+    ${m==='maxtx'?(anyTx?' Taxi points removed = how much each team\'s best possible lineup drops when its taxi squad players are left out. It uses each team\'s <b>current</b> taxi squad for every week, so a player promoted mid-season counts as taxi all year.':(d.hasTaxi?' No taxi points came off: Sleeper\'s weekly scores don\'t include taxi players, so max points already leave them out.':' This league doesn\'t use a taxi squad, so this matches max points for.')):''}
+    ${m==='rand'?' <button class="btn ghost sm" id="do-redraw">Re-draw</button>':''}</div>`;
+  $('#do-copy').hidden=false}
+$('#do-go').onclick=async()=>{const lid=$('#do-league').value;if(!lid)return;const m=$('#do-method').value,po=$('#do-po').checked;const out=$('#do-out');$('#do-go').disabled=true;
+  out.innerHTML='<div class="muted" style="font-size:13px">Pulling your league from Sleeper…</div>';
+  try{const d=await doLoad(lid,s=>out.innerHTML=`<div class="muted" style="font-size:13px">${s}</div>`);doLast={d,m,po};doShow()}
+  catch(e){out.innerHTML=`<div style="color:var(--bad);font-size:13px">${esc(SLERR(e))}</div>`}
+  $('#do-go').disabled=false};
+['#do-method','#do-po'].forEach(s=>$(s).addEventListener('change',()=>{store.set('doM',$('#do-method').value);store.set('doPO',$('#do-po').checked);if(doLast&&doLast.d.lg.league_id===$('#do-league').value){doLast.m=$('#do-method').value;doLast.po=$('#do-po').checked;doShow()}}));
+$('#do-method').value=store.get('doM','rec');$('#do-po').checked=store.get('doPO',true);
+$('#do-out').addEventListener('click',e=>{if(e.target.closest('#do-redraw')){doLast.d.teams.forEach(t=>t.rnd=null);doShow()}if(e.target.closest('[data-dgo2]')){e.preventDefault();go('startsit')}});
+$('#do-copy').onclick=async()=>{if(!doLast)return;const {d,m,po}=doLast;const list=doOrder(d,m,po);
+  const txt=`${d.lg.name||'League'} draft order (${DO_M[m]}${po?', playoff teams last':''}):\n`+list.map((t,i)=>`${i+1}. ${t.name}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('#do-copy').textContent='Copied ✓'}catch(e){$('#do-copy').textContent="Couldn't copy"}setTimeout(()=>$('#do-copy').textContent='Copy order',1800)};
+// ---------- my dashboard ----------
+const DASH_W=[
+ ['Start / Sit','startsit',[['lineup','My recommended lineup','#lineup',1],['bench','My bench','#bench'],['taxi','My taxi squad','#taxi-list']]],
+ ['Overview','overview',[['leaders','Position leaders','#leaders',1],['ovup','Heating up','#ov-risers'],['ovdn','Cooling off','#ov-fallers']]],
+ ['Waivers','waivers',[['wvbest','Best available','#wv-table',1],['wvneed','My biggest needs','#wv-needs'],['wvdrop','Drop candidates','#wv-drop'],['hcfree','Handcuffs worth grabbing','#hc-free'],['hcmine','My handcuffs','#hc-mine']]],
+ ['Matchups','matchups',[['po','My fantasy playoff schedule','#po-mine']]],
+ ['Opportunity','opportunity',[['optch','Touches per game','#op-touch'],['optgt','Targets per game','#op-tgt'],['oprz','Red-zone looks','#op-rz']]],
+ ['Trends','trends',[['tup','Biggest risers','#t-up'],['tdn','Biggest fallers','#t-down'],['tuse','Usage climbing','#t-uup']]],
+ ['Boom/Bust','boombust',[['boom','Boom machines','#bb-boom'],['floor','Safest floors','#bb-floor']]],
+ ['Insights','insights',[['buy','Buy low','#in-buy'],['sell','Sell high','#in-sell'],['inww','Waiver targets','#in-waiver']]],
+ ['Draft Prep','draft',[['slp','2027 sleepers','#dr-sleep'],['bust','2027 bust risks','#dr-bust']]],
+ ['Betting','betting',[['bets','Top value bets','#bet-top',1]]]];
+const DW={};DASH_W.forEach(([pg,tab,ws])=>ws.forEach(([k,t,sel,full])=>DW[k]={k,t,sel,full:!!full,pg,tab}));
+let DASH=store.get('dash',null);if(!Array.isArray(DASH))DASH=[{k:'lineup'},{k:'ovup'},{k:'inww'},{k:'tup'}];
+DASH=DASH.filter(x=>DW[x.k]);let dashEdit=false;
+function saveDash(){store.set('dash',DASH)}
+function renderDash(){const v=$('#v-dash');if(!v||!v.classList.contains('on'))return;
+  const g=$('#dash-grid');g.classList.toggle('dash-edit',dashEdit);
+  if(!DASH.length){g.innerHTML='<div class="card muted" style="grid-column:1/-1;font-size:13px">Your dashboard is empty. Tap <b>+ Add widget</b> to pin sections from around the site, like your lineup, waiver targets or trending players.</div>';renderDashPick();return}
+  g.innerHTML='';DASH.forEach((x,i)=>{const w=DW[x.k];const full=x.full??w.full;
+    const card=document.createElement('div');card.className='card dash-w'+(full?' full':'');
+    card.innerHTML=`<div class="dh"><h3>${esc(w.t)} <small>${esc(w.pg)}</small></h3><button class="open" data-dgo="${w.tab}">Open ›</button><div class="ctl"><button data-dm="${i}" data-d="-1" aria-label="Move ${esc(w.t)} up" title="Move up">↑</button><button data-dm="${i}" data-d="1" aria-label="Move ${esc(w.t)} down" title="Move down">↓</button><button data-dsz="${i}" aria-label="${full?'Make half width':'Make full width'}" title="${full?'Half width':'Full width'}">${full?'⇥':'⇤'}</button><button data-drm="${i}" aria-label="Remove ${esc(w.t)}" title="Remove">×</button></div></div><div class="db"></div>`;
+    const src=document.querySelector(w.sel);const db=card.querySelector('.db');
+    if(src&&src.innerHTML.trim()){const c=src.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+      c.querySelectorAll('button,input,select,textarea,label[for]').forEach(n=>n.remove());
+      if(src.tagName==='TABLE'){const s=document.createElement('div');s.className='scroll';s.appendChild(c);db.appendChild(s)}else db.appendChild(c)}
+    else db.innerHTML=`<div class="muted" style="font-size:12.5px">Nothing here yet. Open ${esc(w.pg)} to set it up.</div>`;
+    g.appendChild(card)});
+  renderDashPick()}
+function renderDashPick(){const p=$('#dash-pick');if(p.hidden)return;const have=new Set(DASH.map(x=>x.k));
+  p.innerHTML=DASH_W.map(([pg,,ws])=>`<div><h4>${esc(pg)}</h4>${ws.map(([k,t])=>`<button data-dadd="${k}" ${have.has(k)?'disabled':''}>${have.has(k)?'✓ ':'+ '}${esc(t)}</button>`).join('')}</div>`).join('')}
+$('#dash-add').onclick=()=>{const p=$('#dash-pick');p.hidden=!p.hidden;$('#dash-add').setAttribute('aria-expanded',String(!p.hidden));$('#dash-add').textContent=p.hidden?'+ Add widget':'Done adding';renderDashPick()};
+$('#dash-edit').onclick=()=>{dashEdit=!dashEdit;$('#dash-edit').setAttribute('aria-pressed',String(dashEdit));$('#dash-edit').textContent=dashEdit?'Done':'Edit layout';renderDash()};
+$('#dash-pick').addEventListener('click',e=>{const b=e.target.closest('[data-dadd]');if(!b||b.disabled)return;DASH.push({k:b.dataset.dadd});saveDash();renderDash()});
+$('#dash-grid').addEventListener('click',e=>{let b;
+  if((b=e.target.closest('[data-dgo]'))){go(b.dataset.dgo);scrollTo({top:0,behavior:'smooth'});return}
+  if((b=e.target.closest('[data-dm]'))){const i=+b.dataset.dm,j=i+ +b.dataset.d;if(j<0||j>=DASH.length)return;[DASH[i],DASH[j]]=[DASH[j],DASH[i]];saveDash();renderDash();return}
+  if((b=e.target.closest('[data-dsz]'))){const x=DASH[+b.dataset.dsz];const w=DW[x.k];x.full=!(x.full??w.full);saveDash();renderDash();return}
+  if((b=e.target.closest('[data-drm]'))){DASH.splice(+b.dataset.drm,1);saveDash();renderDash()}});
+function renderAll(){compute();renderOverview();renderPlayers();renderTrends();renderStartSit();renderH2H();renderTrade();renderTradeFinder(false);renderWaivers();renderMatchups();renderPlayoffs();renderInsights();renderBoomBust();renderOpportunity();renderBetting();renderDraft();if(LINES.length){parlay=buildParlay();renderParlay()};if(typeof renderDash==='function')renderDash()}
 SC=store.get('sc',1);$$('#scoring button').forEach(b=>b.classList.toggle('on',+b.dataset.v===SC));
 $('#sub').innerHTML=`2026 season · Weeks 1–${META.completeThrough} complete${META.partialTeams.length?` + Week ${CW} games already played (${META.partialTeams.join(', ')})`:''} · ${PLAYERS.length} players · data pulled ${META.pulled}`;
 $('#foot').innerHTML=`Data: Sleeper public stats & projections API (Sportradar feed), pulled ${META.pulled}. Points computed from box scores in your chosen scoring; projections are Sleeper's PPR projections, adjusted for Half/Std by the player's receptions per game. Start/Sit score = 50% projection + 50% recent form (55% last-3, 45% season) scaled by opponent's points allowed to the position, plus a boost (up to +15%) when the opposing defense has starters out — cornerbacks and safeties help QBs/WRs/TEs, edge rushers help QBs, interior linemen and linebackers help RBs; IR/PUP starters count half since their absence is partly baked into recent numbers — then game context, weighted by how much it matters: Vegas expected team points (up to ±10%, with a small extra for RBs on big favorites), usage trend and red-zone role (up to ±6%), and recent play-calling shifts (up to ±4%), capped at ±15% combined; kickoff weather for outdoor games; and a discount for the player's own injury. Trade values = rest-of-season points above replacement (12-team defaults: QB12, RB30, WR36, TE12), discounted for injury, with diminishing weight for extra players in a package. Data refreshes automatically several times a day.`;
-const h=(location.hash||'').slice(1);if(['overview','players','opportunity','trends','compare','startsit','trade','waivers','insights','boombust','matchups','betting','draft'].includes(h))go(h);
+const h=(location.hash||'').slice(1);if(['overview','dash','players','opportunity','trends','startsit','trade','waivers','insights','boombust','matchups','betting','draft'].includes(h))go(h);
 $('#dvp-range').textContent=`Weeks 1–${META.completeThrough}`;
 renderAll();mobilizeTables();
 })();
