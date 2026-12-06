@@ -806,7 +806,7 @@ function ctxAdj(p,w){
 function startScore(p,w){
   const st=weekStatus(p,w);
   if(st==='bye')return {score:0,st,why:'On bye'};
-  if(st==='played'){const g=p.weeks[CW-1];const v=g?pts(g):0;return {score:v,st,why:`Already played Thu (${f1(v)} pts)`}}
+  if(st==='played'){const g=p.weeks[CW-1];const v=g?pts(g):0;return {score:v,st,why:`Already played this week (${f1(v)} pts)`}}
   const opp=p.opp[w];const dv=DVP[opp]?DVP[opp][p.pos]/META.dvpAvg[p.pos]:1;
   const proj=p.projS[w];
   const form=(0.55*p.l3+0.45*p.avg)*(1+(dv-1)*0.6);
@@ -1254,7 +1254,11 @@ $('#hm').addEventListener('click',e=>{const th=e.target.closest('th[data-s]');if
 
 
 // ---------- betting ----------
-const BM=window.FF_BETMETA||{},LINES=window.FF_LINES||[],TPTS=window.FF_TEAMPTS||{},FUT=window.FF_FUTURES||[];
+const BM=window.FF_BETMETA||{},TPTS=window.FF_TEAMPTS||{},FUT=window.FF_FUTURES||[];
+// leave out games that have kicked off or already finished: kickoff time passed, or the data shows the teams already played this week
+function gameDone(a,h,kick){const k=kick?Date.parse(kick):NaN;if(!isNaN(k)&&k<=Date.now())return true;
+  const pt=(BM.week||CW)===CW?(META.partialTeams||[]):[];return pt.includes(a)||pt.includes(h)}
+const LINES=(window.FF_LINES||[]).filter(L=>!gameDone(L[0],L[1],L[2]));
 let betRange='all';
 const amToProb=o=>{o=+o;return o>0?100/(o+100):-o/(-o+100)};
 const probToAm=p=>{if(p<=0)return '—';if(p>=.5)return String(Math.round(-100*p/(1-p)));return '+'+Math.round(100*(1-p)/p)};
@@ -1314,7 +1318,8 @@ function tdRows(){
 function renderBetting(){
   renderTracker();
   if(!LINES.length&&!FUT.length){$('#bet-banner').innerHTML='No betting data loaded yet.';return}
-  $('#bet-banner').innerHTML=`<b>For entertainment — 21+ only.</b> DraftKings odds pulled ${esc(BM.pulled||'')} (${esc(BM.source||'')}). Lines move constantly: always confirm the price in the DraftKings app before betting. Model numbers are rough estimates built from this season's stats, not guarantees — sportsbooks build a margin into every price and most longshot bets lose. Longshots are usually priced worse than favorites (the "favorite–longshot bias"), so the model only flags a bet when it clearly disagrees with DraftKings. Bet only what you can afford to lose. Gambling problem? Call or text <b>1-800-GAMBLER</b>.`;
+  const nDone=(window.FF_LINES||[]).length-LINES.length;
+  $('#bet-banner').innerHTML=`${!LINES.length&&nDone?'<b>Every game this week has kicked off.</b> New picks show up once next week\'s odds are posted. ':nDone?`${nDone} game${nDone>1?'s':''} already started or finished ${nDone>1?'are':'is'} left out. `:''}<b>For entertainment — 21+ only.</b> DraftKings odds pulled ${esc(BM.pulled||'')} (${esc(BM.source||'')}). Lines move constantly: always confirm the price in the DraftKings app before betting. Model numbers are rough estimates built from this season's stats, not guarantees — sportsbooks build a margin into every price and most longshot bets lose. Longshots are usually priced worse than favorites (the "favorite–longshot bias"), so the model only flags a bet when it clearly disagrees with DraftKings. Bet only what you can afford to lose. Gambling problem? Call or text <b>1-800-GAMBLER</b>.`;
   // moneylines
   const ml=[];LINES.forEach(L=>{const g=gameModel(L);const kick=new Date(L[2]);
     [[g.a,g.h,L[5],g.pA,g.nvA,'@',g.sA,g.margin],[g.h,g.a,L[6],g.pH,g.nvH,'vs',g.sH,-g.margin]].forEach(([t,o,odds,pm,nv,at,sp,mm])=>{if(+odds>0)ml.push({t,o,odds,pm,nv,at,sp,mm,edge:pm-nv,kick,line:L[7]})})});
@@ -1480,7 +1485,7 @@ function propIndex(){
   (window.FF_PROPS||'').trim().split('\n').filter(Boolean).forEach(l=>{const [gi,who,code,val]=l.split('|');rows.push({gi:+gi,who,code,val});if(!/m$|TT/.test(code))ou[gi+'|'+who+'|'+code]=+val});
   return propIndex.c={rows,ou};
 }
-function gameCtx(gi){const g=PG[gi];if(!g)return null;const [a,hm,spread,soA,soH,ou,oo,uo]=g;const L=LINES.find(x=>x[0]===a&&x[1]===hm);
+function gameCtx(gi){const g=PG[gi];if(!g)return null;const [a,hm,spread,soA,soH,ou,oo,uo]=g;const L=LINES.find(x=>x[0]===a&&x[1]===hm);if(gameDone(a,hm,L?L[2]:null)||(!L&&(window.FF_LINES||[]).some(x=>x[0]===a&&x[1]===hm)))return null;
   const statM=0.5*(teamNet(hm)-teamNet(a))+1.5; // home margin from stats
   const mktM=-spread;const mM=.8*mktM+.2*statM;
   const ra=TPTS[a],rh=TPTS[hm];const sTot=ra&&rh?((ra[0]/ra[2]+rh[1]/rh[2])/2+(rh[0]/rh[2]+ra[1]/ra[2])/2):ou;const mT=.8*ou+.2*sTot;
@@ -2198,7 +2203,7 @@ function go(t){setTimeout(()=>{if(t==='draft'&&typeof fitDraft==='function'){fit
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
 segBind('#scoring',v=>{SC=+v;store.set('sc',SC);renderAll();});
 // ---------- what's new (bump WN_VER and replace WN_ITEMS with every update) ----------
-const WN_VER='2026-12-05';const WN_DATE='December 5, 2026';
+const WN_VER='2026-12-06b';const WN_DATE='December 6, 2026';
 const WN_ITEMS=[
  ['add','My Dashboard','A new tab where you pin your favorite sections from around the site (your lineup, waiver targets, trending players, sleepers and more). Add, move, resize or remove widgets with Edit layout. Saved on your device.'],
  ['add','Draft order organizer','In Draft Prep: generate your Sleeper league\'s next draft order by record, points for, max points for, max points for minus taxi squad points, or a random lottery. Playoff teams can pick last, and Copy order makes a list for your league chat.'],
@@ -2209,6 +2214,8 @@ const WN_ITEMS=[
  ['chg','View my Roster','In Start/Sit, your roster is tucked into a View my Roster bar. Tap it to see and edit your players.'],
  ['chg','Cleaner Draft Prep lists','Sleepers and Bust risks show just the name and rank. Tap a player to see why. The 2027 rankings show 10 players at a time and scroll for more.'],
  ['chg','One-tap phone menu','On phones, tapping a tab in the menu takes you there right away. No more Done button.'],
+ ['chg','Already-played label fixed','Players whose game is already over now show "Already played this week" with their points. Before, it always said Thursday, even for Saturday and Sunday games.'],
+ ['chg','Betting skips finished games','The Betting tab no longer suggests picks, parlay legs or props from games that have already kicked off or finished, like Thursday or Saturday games on a Sunday.'],
  ['rem','Compare page','The Compare tab is gone. Head-to-head in Start/Sit and the player cards cover the same ground.']];
 function showWN(){const L={add:'Added',chg:'Changed',rem:'Removed'};
   $('#wn-date').textContent=WN_DATE;
