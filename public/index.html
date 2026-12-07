@@ -102,6 +102,13 @@ input:focus,select:focus{border-color:var(--accent)}
 .drr.open .drh{border-bottom:0}.lnk{color:var(--accent);cursor:pointer;white-space:nowrap;margin-left:4px}
 .do-t th.on,.do-t td.on{color:var(--accent)}
 .pr-r{cursor:pointer}.pr-r.open td{border-bottom:0}.prd{padding:2px 0 8px;font-size:12.5px;display:grid;gap:3px;white-space:normal;text-align:left}
+.tf-lean{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}.tf-lean b{font-size:13px;min-width:146px;white-space:nowrap}.tf-lean>label,.tf-lean>b{margin-bottom:20px}
+.tfl-w{position:relative;width:180px;padding-bottom:20px}.tfl-w input{width:100%;margin:0;accent-color:var(--accent);position:relative;z-index:1;cursor:pointer}
+.tfl-ticks{position:absolute;left:8px;right:8px;top:19px;height:5px;display:flex;justify-content:space-between;pointer-events:none}.tfl-ticks i{width:2px;height:5px;background:var(--line2)}
+.tfl-ends{position:absolute;left:0;right:0;bottom:0;height:12px;font-size:10.5px;line-height:12px;color:var(--ink3)}.tfl-ends span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:560px){.tf-lean{width:100%}.tfl-w{flex:1}}
+.hide-sm{}@media(max-width:560px){.hide-sm{display:none}}
+.seg.mini button{padding:4px 10px;font-size:12px}
 .chip .txb{font-size:10px;font-weight:700;letter-spacing:.04em;padding:0 5px;border-radius:4px;border:1px solid var(--line2);color:var(--ink2)}.chip.txc{border-style:dashed}
 .chip .mv{background:none;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);cursor:pointer;font-size:10.5px;padding:0 6px;line-height:16px}
 .x{background:none;border:0;color:var(--ink3);cursor:pointer;font-size:16px;padding:0 4px}
@@ -471,7 +478,7 @@ input:focus,select:focus{border-color:var(--accent)}
   <section class="view" id="v-trade">
     <div class="card" id="tf-card" style="margin-bottom:14px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <h3 style="margin:0">Trade finder <small>deals in your league that help both teams</small></h3>
+        <h3 style="margin:0">Trade finder <small>suggested deals in your league, leaning the way you choose</small></h3>
         <button class="btn sm" id="tf-go">🔍 Find trades</button>
       </div>
       <div id="tf-opts" style="margin-top:10px">
@@ -482,6 +489,7 @@ input:focus,select:focus{border-color:var(--accent)}
           <div class="seg" id="tf-max"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button></div>
           <span class="muted" style="font-size:12px">players per side</span>
           <label id="tf-picks-l" style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="tf-picks"> Include draft picks</label>
+          <div class="tf-lean"><label for="tf-lean" class="muted" style="font-size:12px">Lean</label><div class="tfl-w"><input type="range" id="tf-lean" min="0" max="4" step="1" value="2" aria-describedby="tf-lean-v"><div class="tfl-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="tfl-ends" aria-hidden="true"><span style="left:8px">Me</span><span style="left:50%">Even</span><span style="left:calc(100% - 8px)">Them</span></div></div><b id="tf-lean-v" aria-live="polite">Even Trade</b></div>
         </div>
         <div class="ac" style="max-width:420px;margin-bottom:8px"><input type="text" id="tf-target" placeholder="🎯 Target a player on another team (optional)" autocomplete="off" style="width:100%"><div class="acl"></div></div>
         <div id="tf-tgt" style="margin-bottom:6px"></div>
@@ -518,20 +526,22 @@ input:focus,select:focus{border-color:var(--accent)}
   <section class="view" id="v-waivers">
     <div class="filters">
       <span class="muted" style="font-size:13px" id="wv-team"></span>
-      <div class="seg" id="wv-pos"><button data-v="ALL" class="on">All</button><button data-v="QB">QB</button><button data-v="RB">RB</button><button data-v="WR">WR</button><button data-v="TE">TE</button></div>
-      <label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="wv-start"> Only players who'd start for me</label>
     </div>
     <div id="wv-note"></div>
     <div class="grid g3" style="margin-bottom:14px">
       <div class="card"><h3>Your biggest needs <small>vs. a typical starter</small></h3><div class="list" id="wv-needs"></div></div>
       <div class="card"><h3 id="wv-budget-h">Waiver budget</h3><div id="wv-budget"></div></div>
-      <div class="card"><h3>Drop candidates <small>lowest rest-of-season value on your bench</small></h3><div class="list" id="wv-drop"></div></div>
+      <div class="card"><h3>Drop candidates <small id="wv-drop-sub">lowest rest-of-season value on your bench</small></h3><div class="seg mini" id="wv-dfmt" role="group" aria-label="League type for drop candidates" style="margin:-2px 0 8px"><button data-v="redraft">Redraft</button><button data-v="dyn">Keeper / Dynasty</button></div><div class="list" id="wv-drop"></div></div>
     </div>
     <div class="grid g2" style="margin-bottom:14px">
       <div class="card"><h3>Your handcuffs <small>the backup behind each of your RBs</small></h3><div id="hc-mine"></div></div>
       <div class="card"><h3>Handcuffs worth grabbing <small>backups to top RBs who are free right now</small></h3><div id="hc-free"></div></div>
     </div>
     <div class="card"><h3>Best available <small id="wv-sub"></small></h3>
+      <div class="filters" style="margin:4px 0 10px">
+        <div class="seg" id="wv-pos"><button data-v="ALL" class="on">All</button><button data-v="QB">QB</button><button data-v="RB">RB</button><button data-v="WR">WR</button><button data-v="TE">TE</button></div>
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" id="wv-start"> Only players who'd start for me</label>
+      </div>
       <div class="scroll"><table id="wv-table" data-keep="0,1,2"></table></div>
       <div class="note muted" style="margin-top:8px;font-size:12px"><b>Fit</b> = how much he'd add to your best starting lineup each week for the rest of the season (or "Depth" if he'd sit). <b>Playoffs</b> = his schedule grade for your fantasy playoff weeks. <b>Bid</b> = suggested share of your remaining FAAB, based on fit, rest-of-season value and how many leagues are adding him right now. Ranked by a blend of all of these.</div>
     </div>
@@ -1145,6 +1155,7 @@ $('#tr-clear').onclick=()=>{trade={a:[],b:[]};saveTrade()};
 $('#tr-teams').onchange=renderTrade;$('#tr-sf').onchange=renderTrade;
 ['#tr-a-list','#tr-b-list'].forEach(s=>$(s).addEventListener('click',e=>{const b=e.target.closest('[data-trm]');if(b){const [side,id]=b.dataset.trm.split(':');trade[side]=trade[side].filter(x=>x!==+id);saveTrade()}}));
 const REMAIN=Math.max(1,17.5-CW); // approx fantasy games left through Week 17, less a bye
+function wvDropFmt(tm){const s=store.get('wvDrop',null);if(s==='redraft'||s==='dyn')return s;return tm&&tm.sl&&(tm.sl.ltype===1||tm.sl.ltype===2)?'dyn':'redraft'}
 function rosPpg(p){
   const pr=p.projS[NW]||p.projS[CW];
   let v=pr>0?0.4*p.l3+0.35*p.avg+0.25*pr:0.55*p.l3+0.45*p.avg;
@@ -1810,12 +1821,18 @@ function renderWaivers(){
   $('#wv-budget-h').textContent=remaining!==null?'FAAB budget':'Waivers';
   $('#wv-budget').innerHTML=sl?(remaining!==null?`<div style="font-size:30px;font-weight:800">$${remaining}<span class="muted" style="font-size:14px;font-weight:600"> of $${sl.budget} left</span></div><div class="track" style="height:6px;background:#1a2531;border-radius:3px;margin:8px 0"><i style="display:block;height:100%;width:${sl.budget?remaining/sl.budget*100:0}%;background:var(--accent);border-radius:3px"></i></div><div class="muted" style="font-size:12px">Weeks left until your playoffs: ${Math.max(0,(sl.playoffStart||15)-CW)}. Bids scale with what you have left.</div>`:`<div class="note">This league uses ${['rolling','reverse-standings'][sl.waiverType]||'standard'} waivers, not FAAB. Bid column shows a priority instead: save your top claim for a <b>High</b>.</div>`):'<div class="note muted">Sync a Sleeper league to see your budget and get dollar bids.</div>';
   // drops
-  const benchP=mine.filter(p=>!base.L.slots.some(s=>s.p&&s.p.id===p.id)).map(p=>({p,v:rosPpg(p)*injDiscount(p)*(poMult(p.team,p.pos,tm)||1)})).sort((a,b)=>a.v-b.v).slice(0,3);
-  $('#wv-drop').innerHTML=benchP.map(x=>rowHTML(x.p,f1(x.v),`<span class="muted" style="font-size:12px;white-space:nowrap">playoffs ${poGrade(x.p.team,x.p.pos,tm)?poGrade(x.p.team,x.p.pos,tm).g:'—'}</span>`)).join('')||'<div class="muted">No bench players yet.</div>';
+  // drop candidates: redraft = rest of this season (injuries count against them); keeper/dynasty = long-term value (injuries don't, youth helps)
+  const dfmt=wvDropFmt(tm);$$('#wv-dfmt button').forEach(b=>{b.classList.toggle('on',b.dataset.v===dfmt);b.setAttribute('aria-pressed',String(b.dataset.v===dfmt))});
+  $('#wv-drop-sub').textContent=dfmt==='dyn'?'lowest long-term value on your bench (injured players aren\'t penalized)':'lowest rest-of-season value on your bench';
+  const bench=mine.filter(p=>!base.L.slots.some(s=>s.p&&s.p.id===p.id));
+  const benchP=(dfmt==='dyn'?bench.map(p=>{const age=AGE[p.name]||null;const yrs=age?Math.max(.5,Math.min(6,PRIME_END[p.pos]-age+1)):3;return {p,age,v:Math.max(p.avg,rosPpg(p))*ageMult(p.pos,age)*(.55+.13*Math.min(yrs,5))}})
+    :bench.map(p=>({p,v:rosPpg(p)*injDiscount(p)*(poMult(p.team,p.pos,tm)||1)}))).sort((a,b)=>a.v-b.v).slice(0,3);
+  $('#wv-drop').innerHTML=benchP.map(x=>rowHTML(x.p,f1(x.v),dfmt==='dyn'?`<span class="muted" style="font-size:12px;white-space:nowrap">${x.age?'age '+x.age:'age n/a'}${x.p.inj?`<span class="hide-sm"> · ${esc(x.p.inj)} (injury not counted)</span>`:''}</span>`:`<span class="muted" style="font-size:12px;white-space:nowrap">playoffs ${poGrade(x.p.team,x.p.pos,tm)?poGrade(x.p.team,x.p.pos,tm).g:'—'}</span>`)).join('')||'<div class="muted">No bench players yet.</div>';
   renderHandcuffs(tm);
   if(sl)loadTrending();
 }
 segBind('#wv-pos',v=>{wvPos=v;renderWaivers()});
+segBind('#wv-dfmt',v=>{store.set('wvDrop',v);renderWaivers()});
 $('#wv-start').addEventListener('change',renderWaivers);
 
 
@@ -1915,6 +1932,8 @@ segBind('#dr-fmt',v=>{drFmt=v;store.set('drFmt',v);renderDraft()});segBind('#dr-
 $('#dr-sf').checked=!!store.get('drSF',false);$('#dr-sf').addEventListener('change',e=>{store.set('drSF',e.target.checked);renderDraft()});
 
 // ---------- trade finder ----------
+const TF_LEAN=[{t:'Heavily Favors Me',lo:.18,hi:.5},{t:'Favors Me',lo:.06,hi:.22},{t:'Even Trade',lo:-.08,hi:.08},{t:'Favors Them',lo:-.22,hi:-.06},{t:'Heavily Favors Them',lo:-.5,hi:-.18}];
+let tfLean=Math.min(4,Math.max(0,+store.get('tfLean',2)||0));
 let tfPos='ANY',tfMax=+store.get('tfMax',3),tfPicks=store.get('tfPicks',false),tfTarget=null,tfRun=0;
 function tfFlags(){const t=T();const k='tfFlags:'+(t.sl?t.sl.lid:t.name);return {k,f:store.get(k,{})}}
 function pickLabel(pk,sl){const own=pk.orig===sl.rid?'':((sl.league.find(t=>t.rid===pk.orig)||{}).name||'');return `${pk.s} Rd ${pk.r}${own?` (${own})`:''}`}
@@ -1966,14 +1985,16 @@ async function findTrades(onProgress){
         const myG=tot([...mine.filter(p=>!gi.has(p.id)),...get])-myBase;if(myG<.4)continue;
         const thG=tot([...theirs.filter(p=>!gIds.has(p.id)),...giveP])-thBase;
         let addMine=null,addTheirs=null;
-        if(usePicks&&bal>.22){addMine=myPicks.find(pk=>!give.includes(pk)&&(getV-(giveV+pk.v))/Math.max(getV,giveV+pk.v)<=.15);if(addMine){give=[...give,addMine];giveV=pkgVal(give);bal=(getV-giveV)/Math.max(getV,giveV,1)}}
-        if(usePicks&&bal<-.35){addTheirs=theirPicks.find(pk=>(getV+pk.v-giveV)/Math.max(getV+pk.v,giveV)>=-.25);}
+        const {lo,hi}=TF_LEAN[tfLean];const inR=b=>b>=lo&&b<=hi;
+        // picks can top up a deal so it lands where the slider is set
+        if(usePicks&&bal>hi){addMine=myPicks.find(pk=>!give.includes(pk)&&inR((getV-(giveV+pk.v))/Math.max(getV,giveV+pk.v)));if(addMine){give=[...give,addMine];giveV=pkgVal(give);bal=(getV-giveV)/Math.max(getV,giveV,1)}}
+        if(usePicks&&bal<lo){addTheirs=theirPicks.find(pk=>inR((getV+pk.v-giveV)/Math.max(getV+pk.v,giveV)));}
         const getF=addTheirs?[...get,addTheirs]:get;const getVF=addTheirs?pkgVal(getF):getV;bal=(getVF-giveV)/Math.max(getVF,giveV,1);
-        if(bal>.22)continue; // too lopsided toward you: they'd say no
-        const theyWant=thG>=.1||(give.some(x=>x.pick)&&bal<=0);if(!theyWant)continue;
+        if(bal<lo||bal>hi)continue; // outside the lean the slider asks for
+        const theyWant=tfLean<2||thG>=.1||(give.some(x=>x.pick)&&bal<=0);if(!theyWant)continue; // lopsided-for-you offers skip this check
         const blk=giveP.some(p=>flags[p.id]==='blk');
         const n=giveP.length+get.length;
-        out.push({team,give,get:getF,myG,thG,bal,score:myG+Math.min(Math.max(thG,0),myG)*.6-Math.max(0,bal)*4-(n-2)*.15+(blk?2:0)+(tfTarget?1:0),blk});
+        out.push({team,give,get:getF,myG,thG,bal,score:myG+Math.min(Math.max(thG,0),myG)*.6-Math.abs(bal-(TF_LEAN[tfLean].lo+TF_LEAN[tfLean].hi)/2)*3-(n-2)*.15+(blk?2:0)+(tfTarget?1:0),blk});
       }
     }
   }
@@ -2011,7 +2032,7 @@ function renderTradeFinder(run){
     box.innerHTML=res.length?res.map((o,i)=>`<div class="tf"><div><div style="font-size:12px;margin-bottom:4px"><span class="muted">with</span> <b>${esc(o.team.name)}</b> <span class="muted">${o.team.rec?'('+o.team.rec+')':''}</span> <span class="muted">· ${o.give.length}-for-${o.get.length}</span>${o.blk?' <span class="flag s" style="background:rgba(232,182,73,.18);color:var(--warn)">moves a trade-block player</span>':''}</div>
       <div class="sides"><div><span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.06em">You give</span><br>${nm(o.give)}</div><div><span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.06em">You get</span><br>${nm(o.get)}</div></div></div>
       <div style="text-align:right">${o.give.some(x=>x.pick)||o.get.some(x=>x.pick)?'<span class="muted" style="font-size:11px">picks aren’t graded in the grader</span><br>':''}<button class="btn sm" data-tf="${i}">Open in grader</button></div>
-      <div class="meta"><span class="up" style="font-weight:700">+${f1(o.myG)} pts/wk for you</span> · <span>${o.thG>=.05?'+'+f1(o.thG)+' pts/wk for them':'they gain future value'}</span> · ${Math.abs(o.bal)<.06?'even value':o.bal>0?'slightly in your favor':'you pay a bit more in value'}${o.get.filter(x=>!x.pick).length>o.give.filter(x=>!x.pick).length?' · you’ll need to drop someone':''}</div></div>`).join(''):`<div class="note muted">No deals found that clearly help both teams${tfTarget?' for your target':tfPos!=='ANY'?' for a '+tfPos:''}. Try allowing more players per side${tm.sl.picks?', adding draft picks':''}, or unlocking someone.</div>`;
+      <div class="meta"><span class="up" style="font-weight:700">+${f1(o.myG)} pts/wk for you</span> · <span>${o.thG>=.05?'+'+f1(o.thG)+' pts/wk for them':'they gain future value'}</span> · ${Math.abs(o.bal)<.06?'even value':o.bal>0?`you get ~${Math.round(o.bal*100)}% more value`:`you give ~${Math.round(-o.bal*100)}% more value`}${o.get.filter(x=>!x.pick).length>o.give.filter(x=>!x.pick).length?' · you’ll need to drop someone':''}</div></div>`).join(''):`<div class="note muted">No ${TF_LEAN[tfLean].t.toLowerCase()} deals found${tfLean>=2?' that clearly help both teams':''}${tfTarget?' for your target':tfPos!=='ANY'?' for a '+tfPos:''}. Try moving the slider, allowing more players per side${tm.sl.picks?', adding draft picks':''}, or unlocking someone.</div>`;
     box.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{const o=res[+b.dataset.tf];trade={a:o.give.filter(x=>!x.pick).map(p=>p.id),b:o.get.filter(x=>!x.pick).map(p=>p.id)};saveTrade();$('#tr-out').scrollIntoView({behavior:'smooth',block:'start'})});
     console.log('trade finder',Math.round(performance.now()-t0),'ms');
   });
@@ -2019,6 +2040,8 @@ function renderTradeFinder(run){
 segBind('#tf-pos',v=>{tfPos=v;renderTradeFinder(false)});
 segBind('#tf-max',v=>{tfMax=+v;store.set('tfMax',tfMax);renderTradeFinder(false)});
 $('#tf-picks').addEventListener('change',e=>{tfPicks=e.target.checked;store.set('tfPicks',tfPicks);renderTradeFinder(false)});
+{const r=$('#tf-lean');const show=()=>{$('#tf-lean-v').textContent=TF_LEAN[tfLean].t;r.setAttribute('aria-valuetext',TF_LEAN[tfLean].t);r.style.setProperty('--p',(tfLean*25)+'%')};
+  r.value=tfLean;show();r.addEventListener('input',()=>{tfLean=+r.value;show()});r.addEventListener('change',()=>{tfLean=+r.value;store.set('tfLean',tfLean);show();renderTradeFinder(false)})}
 $('#tf-mine').addEventListener('click',e=>{const c=e.target.closest('[data-tf-p]');if(!c)return;const {k,f}=tfFlags();const id=c.dataset.tfP;f[id]=!f[id]?'lock':f[id]==='lock'?'blk':undefined;if(!f[id])delete f[id];store.set(k,f);renderTfOpts()});
 $('#tf-mine').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}});
 autocomplete($('#tf-target'),(p,inp)=>{inp.value='';const tm=T();
@@ -2214,6 +2237,9 @@ const WN_ITEMS=[
  ['add','2027 College Prospects','In Draft Prep: the top 100 QB/RB/WR/TE prospects with school, height and weight. Tap a player to see the current NFL players with the most similar build.','2026-12-06T04:30:00Z'],
  ['add','Taxi Squad','In Start/Sit: rookies and 2nd-year players only (through their 2nd season). Taxi players are left out of your recommended lineup, and synced Sleeper taxi squads come in automatically.','2026-12-06T04:30:00Z'],
  ['add','Live Bet Tracking','In Betting: each leg of a tracked bet now shows its progress: won, lost, live (winning or losing) or not started, with the score, the margin or catches so far. Live scores refresh every minute during games.','2026-12-06T04:30:00Z'],
+ ['add','Trade Fairness Slider','In Trade: a Lean slider next to Include draft picks sets how the suggested deals should lean, from Heavily Favors Me through Even Trade to Heavily Favors Them. Each deal also shows roughly how much more value one side gets.','2026-12-07T05:58:00Z'],
+ ['chg','Waivers Filters Moved','The position filter and Only players who\'d start for me now sit right above the Best Available list they control.','2026-12-07T06:10:00Z'],
+ ['add','Keeper / Dynasty Drop Candidates','Drop Candidates on Waivers has a Redraft / Keeper / Dynasty toggle. Keeper and dynasty mode ranks your bench on long-term value, so injured players and young players aren\'t flagged just for missing time. It starts on the right setting for synced keeper and dynasty leagues.','2026-12-07T06:10:00Z'],
  ['chg','New Tab Order','Overview, My Dashboard and Start/Sit come first, then Waivers, Trade and Matchups, then the research tabs. Betting is now last.','2026-12-06T04:30:00Z'],
  ['chg','View My Roster','In Start/Sit, your roster is tucked into a View My Roster bar. Tap it to see and edit your players.','2026-12-06T04:30:00Z'],
  ['chg','Cleaner Draft Prep Lists','Sleepers and Bust risks show just the name and rank. Tap a player to see why. The 2027 rankings show 10 players at a time and scroll for more.','2026-12-06T04:30:00Z'],
