@@ -109,6 +109,7 @@ input:focus,select:focus{border-color:var(--accent)}
 @media(max-width:560px){.tf-lean{width:100%}.tfl-w{flex:1}}
 .hide-sm{}@media(max-width:560px){.hide-sm{display:none}}
 .seg.mini button{padding:4px 10px;font-size:12px}
+.pick-sel{width:100%;margin-top:10px}.pos.pk{background:rgba(184,140,255,.16);color:#c7a6ff;border:1px solid rgba(184,140,255,.35)}
 .chip .txb{font-size:10px;font-weight:700;letter-spacing:.04em;padding:0 5px;border-radius:4px;border:1px solid var(--line2);color:var(--ink2)}.chip.txc{border-style:dashed}
 .chip .mv{background:none;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);cursor:pointer;font-size:10.5px;padding:0 6px;line-height:16px}
 .x{background:none;border:0;color:var(--ink3);cursor:pointer;font-size:16px;padding:0 4px}
@@ -310,7 +311,7 @@ input:focus,select:focus{border-color:var(--accent)}
       </div>
     </div>
   </header>
-  <div class="mnav"><label id="tabsel-l">Menu</label><button type="button" id="tabbtn" aria-haspopup="true" aria-expanded="false" aria-labelledby="tabsel-l tabbtn">Overview</button><div id="tabmenu" role="menu" hidden></div><select id="tabsel" hidden tabindex="-1" aria-hidden="true"><option value="overview">Overview</option><option value="dash">My Dashboard</option><option value="startsit">Start / Sit</option><option value="waivers">Waivers</option><option value="trade">Trade</option><option value="matchups">Matchups</option><option value="players">Player Stats</option><option value="opportunity">Opportunity</option><option value="trends">Trends</option><option value="boombust">Boom/Bust</option><option value="insights">Insights</option><option value="draft">Draft Prep</option><option value="betting">Betting</option></select></div>
+  <div class="mnav"><label id="tabsel-l">Menu</label><button type="button" id="tabbtn" aria-haspopup="true" aria-expanded="false" aria-labelledby="tabsel-l tabbtn">Overview</button><div id="tabmenu" role="menu" hidden></div><select id="tabsel" hidden tabindex="-1" aria-hidden="true"><option value="overview">Overview</option><option value="dash">My Dashboard</option><option value="startsit">Start / Sit</option><option value="waivers">Waivers</option><option value="trade">Trade</option><option value="matchups">Matchups</option><option value="players">Player Stats</option><option value="opportunity">Opportunity</option><option value="trends">Trends</option><option value="boombust">Boom / Bust</option><option value="insights">Insights</option><option value="draft">Draft Prep</option><option value="betting">Betting</option></select></div>
   <nav class="tabs" id="tabs">
     <button data-t="overview" class="on">Overview</button>
     <button data-t="dash">My Dashboard</button>
@@ -321,7 +322,7 @@ input:focus,select:focus{border-color:var(--accent)}
     <button data-t="players">Player Stats</button>
     <button data-t="opportunity">Opportunity</button>
     <button data-t="trends">Trends</button>
-    <button data-t="boombust">Boom/Bust</button>
+    <button data-t="boombust">Boom / Bust</button>
     <button data-t="insights">Insights</button>
     <button data-t="draft">Draft Prep</button>
     <button data-t="betting">Betting</button>
@@ -476,6 +477,11 @@ input:focus,select:focus{border-color:var(--accent)}
 
   <!-- TRADE -->
   <section class="view" id="v-trade">
+    <div class="filters" style="margin-bottom:12px">
+      <span class="pill">Value</span>
+      <div class="seg" id="tr-mode" role="group" aria-label="How to value players and picks"><button data-v="ros">Rest of Season</button><button data-v="dyn">Keeper / Dynasty</button></div>
+      <span class="muted" id="tr-mode-note" style="font-size:12px"></span>
+    </div>
     <div class="card" id="tf-card" style="margin-bottom:14px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <h3 style="margin:0">Trade finder <small>suggested deals in your league, leaning the way you choose</small></h3>
@@ -503,11 +509,13 @@ input:focus,select:focus{border-color:var(--accent)}
         <h3>You give</h3>
         <div class="ac" style="margin-bottom:10px"><input type="text" id="tr-a" placeholder="Add player you're sending…" style="width:100%" autocomplete="off"><div class="acl"></div></div>
         <div id="tr-a-list"></div>
+        <select id="tr-ap" class="pick-sel" aria-label="Add a draft pick you're sending"></select>
       </div>
       <div class="card side">
         <h3>You get</h3>
         <div class="ac" style="margin-bottom:10px"><input type="text" id="tr-b" placeholder="Add player you're receiving…" style="width:100%" autocomplete="off"><div class="acl"></div></div>
         <div id="tr-b-list"></div>
+        <select id="tr-bp" class="pick-sel" aria-label="Add a draft pick you're receiving"></select>
       </div>
     </div>
     <div style="margin:12px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px">
@@ -1147,13 +1155,17 @@ function renderH2H(){
 }
 
 // ---------- trade grader ----------
-let trade=store.get('trade',{a:[],b:[]});
+let trade=store.get('trade',{a:[],b:[]});trade.ap=trade.ap||[];trade.bp=trade.bp||[];
 function saveTrade(){store.set('trade',trade);renderTrade()}
 autocomplete($('#tr-a'),(p,i)=>{if(!trade.a.includes(p.id))trade.a.push(p.id);i.value='';saveTrade()});
 autocomplete($('#tr-b'),(p,i)=>{if(!trade.b.includes(p.id))trade.b.push(p.id);i.value='';saveTrade()});
-$('#tr-clear').onclick=()=>{trade={a:[],b:[]};saveTrade()};
+$('#tr-clear').onclick=()=>{trade={a:[],b:[],ap:[],bp:[]};saveTrade()};
 $('#tr-teams').onchange=renderTrade;$('#tr-sf').onchange=renderTrade;
-['#tr-a-list','#tr-b-list'].forEach(s=>$(s).addEventListener('click',e=>{const b=e.target.closest('[data-trm]');if(b){const [side,id]=b.dataset.trm.split(':');trade[side]=trade[side].filter(x=>x!==+id);saveTrade()}}));
+['#tr-a-list','#tr-b-list'].forEach(s=>$(s).addEventListener('click',e=>{const b=e.target.closest('[data-trm]');if(b){const [side,id]=b.dataset.trm.split(':');
+  if(side==='ap'||side==='bp')trade[side].splice(+id,1);else trade[side]=trade[side].filter(x=>x!==+id);saveTrade()}}));
+['ap','bp'].forEach(k=>$('#tr-'+k).addEventListener('change',e=>{const v=e.target.value;if(!v)return;const pk=JSON.parse(v);
+  if(!trade[k].some(x=>JSON.stringify(x)===JSON.stringify(pk)))trade[k].push(pk);e.target.value='';saveTrade()}));
+segBind('#tr-mode',v=>{store.set('trMode',v);renderTrade();if(typeof renderTradeFinder==='function')renderTradeFinder(false)});
 const REMAIN=Math.max(1,17.5-CW); // approx fantasy games left through Week 17, less a bye
 function wvDropFmt(tm){const s=store.get('wvDrop',null);if(s==='redraft'||s==='dyn')return s;return tm&&tm.sl&&(tm.sl.ltype===1||tm.sl.ltype===2)?'dyn':'redraft'}
 function rosPpg(p){
@@ -1163,21 +1175,33 @@ function rosPpg(p){
   return v;
 }
 function injDiscount(p){return {IR:.35,Out:.72,Doubtful:.85,Questionable:.96}[p.inj]??1}
+// ---------- trade value lens: rest of season (redraft) vs long-term (keeper / dynasty) ----------
+function trMode(){const s=store.get('trMode',null);if(s==='ros'||s==='dyn')return s;const t=T();return t&&t.sl&&(t.sl.ltype===1||t.sl.ltype===2)?'dyn':'ros'}
+// long-term lens: start from this season's scoring (half season average, half recent form), injuries ignored
+function dynBase(p){return .5*p.avg+.5*rosPpg(p)}
+// project the next 5 seasons, aging him a year at a time (same age curves as Draft Prep), worth less the further out it is
+const DYN_DISC=[1,.8,.62,.48,.36];
+function dynProj(p){const age=AGE[p.name]||26;let ppg=dynBase(p);const out=[];for(let y=0;y<5;y++){ppg*=ageMult(p.pos,age+y);out.push(ppg)}return out}
+function dynPpg(p){return dynProj(p)[0]}
+const REPC={};
 function replacement(pos){
-  const T=+$('#tr-teams').value;const sf=$('#tr-sf').checked;
+  const T=+$('#tr-teams').value;const sf=$('#tr-sf').checked;const m=trMode();const key=pos+T+sf+m;if(key in REPC)return REPC[key];
   const n={QB:sf?T*2:T,RB:Math.round(T*2.5),WR:T*3,TE:T}[pos];
-  const l=PLAYERS.filter(p=>p.pos===pos&&p.gp>=3).map(rosPpg).sort((a,b)=>b-a);
-  return l[Math.min(n,l.length-1)]||0;
+  const l=PLAYERS.filter(p=>p.pos===pos&&p.gp>=3).map(m==='dyn'?dynBase:rosPpg).sort((a,b)=>b-a);
+  return REPC[key]=l[Math.min(n,l.length-1)]||0;
 }
 function tradeValue(p){
+  if(trMode()==='dyn'){const pr=dynProj(p);const rep=replacement(p.pos);
+    const val=pr.reduce((a,ppg,y)=>a+(Math.max(0,ppg-.75*rep)+.15*ppg)*DYN_DISC[y],0)*17;
+    return {val,ppg:pr[0],rep,dyn:1,age:AGE[p.name]||null}}
   const ppg=rosPpg(p);const rep=replacement(p.pos);
   const vor=Math.max(0,ppg-rep)*REMAIN;const depth=0.12*ppg*REMAIN;
   return {val:(vor+depth)*injDiscount(p),ppg,rep};
 }
-function pkg(ids){
-  const items=ids.map(id=>({p:BYID[id],...tradeValue(BYID[id])})).sort((a,b)=>b.val-a.val);
+function pkg(ids,picks){
+  const items=[...ids.filter(id=>BYID[id]).map(id=>({p:BYID[id],...tradeValue(BYID[id])})),...(picks||[]).map((pk,i)=>({pick:pk,pi:i,val:anyPickValue(pk),lbl:anyPickLabel(pk)}))].sort((a,b)=>b.val-a.val);
   const w=[1,.8,.62,.48,.38,.3];let total=0;items.forEach((it,i)=>{it.w=w[Math.min(i,w.length-1)];total+=it.val*it.w});
-  return {items,total};
+  return {items,total,players:items.filter(i=>i.p)};
 }
 function letter(pct){return pct>=.25?'A+':pct>=.15?'A':pct>=.08?'A-':pct>=.03?'B+':pct>-.03?'B':pct>-.08?'B-':pct>-.15?'C':pct>-.25?'D':'F'}
 function gradeColor(g){return g[0]==='A'?'var(--good)':g[0]==='B'?'var(--accent)':g[0]==='C'?'var(--warn)':'var(--bad)'}
@@ -1193,9 +1217,9 @@ function bestLineup(players,slots,val){
 function rosterFit(A,B){
   const k=store.get('trUse',true)?ti:-1;if(k<0||!teams[k])return null;const tm=teams[k];
   const mine=tm.roster.map(n=>PLAYERS.find(p=>p.name===n)).filter(Boolean);
-  const giveIds=new Set(A.items.map(i=>i.p.id));
-  const notOwned=A.items.filter(i=>!mine.some(p=>p.id===i.p.id)).map(i=>i.p.name);
-  const after=[...mine.filter(p=>!giveIds.has(p.id)),...B.items.map(i=>i.p).filter(p=>!mine.some(m=>m.id===p.id))];
+  const giveIds=new Set(A.players.map(i=>i.p.id));
+  const notOwned=A.players.filter(i=>!mine.some(p=>p.id===i.p.id)).map(i=>i.p.name);
+  const after=[...mine.filter(p=>!giveIds.has(p.id)),...B.players.map(i=>i.p).filter(p=>!mine.some(m=>m.id===p.id))];
   const L0=bestLineup(mine,tm.slots),L1=bestLineup(after,tm.slots);
   // weakest starting spot vs. a typical league starter at that position
   const T=+$('#tr-teams').value;const startN={QB:T,RB:T*2,WR:T*2.5,TE:T};
@@ -1204,27 +1228,41 @@ function rosterFit(A,B){
   const changes=L0.slots.map((s,i)=>({lab:s.lab,from:s,to:L1.slots[i]})).filter(c=>(c.from.p&&c.from.p.id)!==(c.to.p&&c.to.p.id));
   return {tm,delta:L1.total-L0.total,L0,L1,changes,weak:gaps[0],notOwned,empty:!mine.length};
 }
+function renderPickSel(){const sl=T().sl;const season=(sl&&+sl.season)||(new Date().getMonth()<6?new Date().getFullYear()-1:new Date().getFullYear());
+  const gen=[];for(let y=season+1;y<=season+3;y++){['early','mid','late'].forEach(sz=>gen.push({s:y,r:1,slot:sz}));[2,3,4].forEach(r=>gen.push({s:y,r,slot:'mid'}))}
+  const opt=pk=>`<option value='${esc(JSON.stringify(pk))}'>${esc(anyPickLabel(pk))}</option>`;
+  ['ap','bp'].forEach(k=>{let list=gen,head='Generic picks';
+    if(sl&&sl.picks&&sl.picks.length){list=sl.picks.filter(p=>k==='ap'?p.own===sl.rid:p.own!==sl.rid).map(p=>({s:+p.s,r:p.r,orig:p.orig,own:p.own}));head=k==='ap'?'Your picks':'Picks other teams own'}
+    list=list.filter(pk=>!trade[k].some(x=>JSON.stringify(x)===JSON.stringify(pk)));
+    $('#tr-'+k).innerHTML=`<option value="">＋ Add a draft pick</option><optgroup label="${head}">${list.map(opt).join('')}</optgroup>${sl&&sl.picks&&sl.picks.length?`<optgroup label="Generic picks">${gen.map(opt).join('')}</optgroup>`:''}`})}
 function renderTrade(){
   const sel=$('#tr-team');const use=store.get('trUse',true);
   sel.innerHTML=`<option value="1" ${use?'selected':''}>Use ${esc(T().name)}</option><option value="0" ${use?'':'selected'}>Don't use a roster</option>`;
-  const A=pkg(trade.a),B=pkg(trade.b);
+  const mode=trMode();$$('#tr-mode button').forEach(b=>{b.classList.toggle('on',b.dataset.v===mode);b.setAttribute('aria-pressed',String(b.dataset.v===mode))});
+  const tl=T().sl;$('#tr-mode-note').textContent=mode==='dyn'?'Long-term value: the next 5 seasons with aging, injuries ignored, picks priced as future players'+(tl&&(tl.ltype===1||tl.ltype===2)&&store.get('trMode',null)===null?' · set from your league':''):'Value for the rest of this season only: best for redraft leagues';
+  renderPickSel();
+  const A=pkg(trade.a,trade.ap),B=pkg(trade.b,trade.bp);
   const maxV=Math.max(1,...A.items.map(i=>i.val),...B.items.map(i=>i.val));
-  const list=(P,side)=>P.items.map(it=>`<div class="slot" style="grid-template-columns:1fr auto auto" data-pid="${it.p.id}"><div>${nameHTML(it.p)}<div class="why">ROS ${f1(it.ppg)} pts/g vs ${f1(it.rep)} replacement · L3 ${f1(it.p.l3)}${it.p.inj?' · '+it.p.inj:''}</div><div class="vbar" style="width:${Math.max(3,it.val/maxV*100)}%;margin-top:6px;opacity:${.55+.45*it.w}"></div></div><div class="score" style="font-size:18px">${Math.round(it.val)}</div><button class="x" data-trm="${side}:${it.p.id}" aria-label="Remove">×</button></div>`).join('')||'<div class="muted">No players yet.</div>';
+  const list=(P,side)=>P.items.map(it=>it.pick?`<div class="slot" style="grid-template-columns:1fr auto auto"><div><span class="pos pk">PICK</span> <b>${esc(it.lbl)}</b><div class="why">${mode==='dyn'?'Priced as the player a pick in that range usually becomes':'Rest-of-season lens: picks count for little here. Switch Value to Keeper / Dynasty for long-term worth'}</div><div class="vbar" style="width:${Math.max(3,it.val/maxV*100)}%;margin-top:6px;opacity:${.55+.45*it.w}"></div></div><div class="score" style="font-size:18px">${Math.round(it.val)}</div><button class="x" data-trm="${side}p:${it.pi}" aria-label="Remove ${esc(it.lbl)}">×</button></div>`:
+    `<div class="slot" style="grid-template-columns:1fr auto auto" data-pid="${it.p.id}"><div>${nameHTML(it.p)}<div class="why">${it.dyn?`Next season ~${f1(it.ppg)} pts/g (replacement ${f1(it.rep)}) · ${it.age?'age '+it.age:'age n/a'}${it.p.inj?' · '+it.p.inj+' (not counted)':''}`:`ROS ${f1(it.ppg)} pts/g vs ${f1(it.rep)} replacement · L3 ${f1(it.p.l3)}${it.p.inj?' · '+it.p.inj:''}`}</div><div class="vbar" style="width:${Math.max(3,it.val/maxV*100)}%;margin-top:6px;opacity:${.55+.45*it.w}"></div></div><div class="score" style="font-size:18px">${Math.round(it.val)}</div><button class="x" data-trm="${side}:${it.p.id}" aria-label="Remove">×</button></div>`).join('')||'<div class="muted">No players yet.</div>';
   $('#tr-a-list').innerHTML=list(A,'a');$('#tr-b-list').innerHTML=list(B,'b');
-  if(!A.items.length||!B.items.length){$('#tr-out').innerHTML='<h3>Trade grade</h3><div class="muted">Add at least one player to each side. Values are rest-of-season points above a replacement-level starter, discounted for injuries; extra players in a package count for less (roster spots matter).</div>';return}
+  if(!A.items.length||!B.items.length){$('#tr-out').innerHTML=`<h3>Trade grade</h3><div class="muted">Add at least one player or pick to each side. ${mode==='dyn'?'Values add up each player\'s next 5 seasons, aged a year at a time and counting less the further out they are; picks are priced as the player they usually become.':'Values are rest-of-season points above a replacement-level starter, discounted for injuries.'} Extra pieces in a package count for less (roster spots matter).</div>`;return}
   const valPct=(B.total-A.total)/Math.max(A.total,B.total,1);
   const fit=rosterFit(A,B);
   const fitPct=fit&&!fit.empty?Math.max(-.5,Math.min(.5,fit.delta*REMAIN/Math.max(A.total,B.total,1))):null;
-  const pct=fitPct===null?valPct:.5*valPct+.5*fitPct;
+  const wFit=mode==='dyn'?.25:.5;const pct=fitPct===null?valPct:(1-wFit)*valPct+wFit*fitPct;
   const gYou=letter(pct),gThem=letter(-valPct);
   const notes=[];
-  const best=[...A.items,...B.items].sort((a,b)=>b.val-a.val)[0];
-  notes.push(`Best asset in the deal: <b>${esc(best.p.name)}</b> (${trade.a.includes(best.p.id)?'you give':'you get'}).`);
-  if(A.items.length!==B.items.length){const more=A.items.length>B.items.length?'You send':'You receive';notes.push(`${more} more bodies (${A.items.length}-for-${B.items.length}). Depth pieces are discounted — make sure the extra roster spot ${A.items.length>B.items.length?'is worth what you consolidate into':"doesn't force you to cut someone useful"}.`)}
-  [...A.items,...B.items].forEach(it=>{if(it.p.inj==='IR'||it.p.inj==='Out')notes.push(`${esc(it.p.name)} is listed <b>${it.p.inj}</b> — value heavily discounted.`);
+  const best=[...A.items.map(i=>({...i,side:'you give'})),...B.items.map(i=>({...i,side:'you get'}))].sort((a,b)=>b.val-a.val)[0];
+  notes.push(`Best asset in the deal: <b>${esc(best.p?best.p.name:best.lbl)}</b> (${best.side}).`);
+  const pkA=A.items.filter(i=>i.pick),pkB=B.items.filter(i=>i.pick);
+  if(pkA.length||pkB.length)notes.push(mode==='dyn'?`Draft picks are priced as future players: ${[...pkA.map(i=>'you give '+esc(i.lbl)+' ('+Math.round(i.val)+')'),...pkB.map(i=>'you get '+esc(i.lbl)+' ('+Math.round(i.val)+')')].join(', ')}.`:'Picks barely count when valuing the rest of this season. In a keeper or dynasty league, switch <b>Value</b> to Keeper / Dynasty at the top.');
+  if(mode==='dyn'){const old=[...A.players,...B.players].filter(i=>i.age&&i.age>=PRIME_END[i.p.pos]+1);old.forEach(i=>notes.push(`${esc(i.p.name)} is ${i.age}, past his prime for a ${i.p.pos}, so his long-term value is well below his current scoring.`))}
+  if(A.players.length!==B.players.length&&A.players.length&&B.players.length){const more=A.players.length>B.players.length?'You send':'You receive';notes.push(`${more} more players (${A.players.length}-for-${B.players.length}). Depth pieces are discounted — make sure the extra roster spot ${A.players.length>B.players.length?'is worth what you consolidate into':"doesn't force you to cut someone useful"}.`)}
+  [...A.players,...B.players].forEach(it=>{if(it.p.inj==='IR'||it.p.inj==='Out')notes.push(mode==='dyn'?`${esc(it.p.name)} is listed <b>${it.p.inj}</b>. Not counted against his long-term value, but he won't help you right now.`:`${esc(it.p.name)} is listed <b>${it.p.inj}</b> — value heavily discounted.`);
     else if(it.p.trend>=4)notes.push(`${esc(it.p.name)} is trending up (+${f1(it.p.trend)} pts/g over the last 3).`);
     else if(it.p.trend<=-4)notes.push(`${esc(it.p.name)} is cooling off (${f1(it.p.trend)} pts/g over the last 3).`)});
-  const posA={},posB={};A.items.forEach(i=>posA[i.p.pos]=(posA[i.p.pos]||0)+1);B.items.forEach(i=>posB[i.p.pos]=(posB[i.p.pos]||0)+1);
+  const posA={},posB={};A.players.forEach(i=>posA[i.p.pos]=(posA[i.p.pos]||0)+1);B.players.forEach(i=>posB[i.p.pos]=(posB[i.p.pos]||0)+1);
   const verdict=pct>=.08?'You win this trade':pct>=.03?'Slight edge to you':pct>-.03?'Fair trade':pct>-.08?'Slight edge to them':'They win this trade';
   $('#tr-out').innerHTML=`<div style="display:flex;gap:30px;align-items:center;flex-wrap:wrap">
     <div style="text-align:center"><div class="k muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.08em">Your grade</div><div class="grade" style="color:${gradeColor(gYou)}">${gYou}</div></div>
@@ -1235,7 +1273,7 @@ function renderTrade(){
       <div class="legend" style="margin-top:6px"><span><i style="background:#3b5f8f"></i>You give</span><span><i style="background:var(--accent)"></i>You get</span></div></div></div>
     <div style="margin-top:14px">${notes.map(n=>`<div class="note" style="margin-top:4px">• ${n}</div>`).join('')}</div>
     ${fitHTML(fit)}
-    <div class="note muted" style="margin-top:10px;font-size:11.5px">${fitPct!==null?`Your grade is half pure player value and half how much it improves <b>${esc(fit.tm.name)}</b>'s best starting lineup for the rest of the season, so trading RB depth into a WR hole gets credit. Their grade is value only, since their roster isn't known.`:'Grades value production only. Pick one of your teams under Roster fit to factor in your positional needs.'}</div>`;
+    <div class="note muted" style="margin-top:10px;font-size:11.5px">${fitPct!==null?(mode==='dyn'?`Your grade is three-quarters long-term value and one-quarter how much it improves <b>${esc(fit.tm.name)}</b>'s starting lineup this season. Their grade is value only, since their roster isn't known.`:`Your grade is half pure player value and half how much it improves <b>${esc(fit.tm.name)}</b>'s best starting lineup for the rest of the season, so trading RB depth into a WR hole gets credit. Their grade is value only, since their roster isn't known.`):'Grades value production only. Pick one of your teams under Roster fit to factor in your positional needs.'}</div>`;
 }
 
 function fitHTML(fit){
@@ -1937,10 +1975,21 @@ let tfLean=Math.min(4,Math.max(0,+store.get('tfLean',2)||0));
 let tfPos='ANY',tfMax=+store.get('tfMax',3),tfPicks=store.get('tfPicks',false),tfTarget=null,tfRun=0;
 function tfFlags(){const t=T();const k='tfFlags:'+(t.sl?t.sl.lid:t.name);return {k,f:store.get(k,{})}}
 function pickLabel(pk,sl){const own=pk.orig===sl.rid?'':((sl.league.find(t=>t.rid===pk.orig)||{}).name||'');return `${pk.s} Rd ${pk.r}${own?` (${own})`:''}`}
+// a pick is priced off a reference player: rest of season = ~24th-best RB/WR; keeper/dynasty = a mid 1st is worth about the 30th-best RB/WR long-term
+const PREF={};
+function pickRef(){const k=trMode()+$('#tr-teams').value+$('#tr-sf').checked;if(k in PREF)return PREF[k];
+  const l=PLAYERS.filter(p=>p.pos==='RB'||p.pos==='WR').map(p=>tradeValue(p).val).sort((a,b)=>b-a);
+  return PREF[k]=trMode()==='dyn'?(l[29]||10):.25*(l[23]||l[l.length-1]||10)} // rest of season: a pick scores nothing this year, so it only counts a little
+function pickSlot(pk,sl){if(pk.slot)return pk.slot;if(!sl||!sl.stand)return 'mid';const rows=Object.entries(sl.stand).map(([rid,o])=>({rid:+rid,sc:o.w*1000+o.pf})).sort((a,b)=>a.sc-b.sc);const n=rows.length||12;const i=rows.findIndex(x=>x.rid===pk.orig);const q=i<0?.5:i/(n-1||1);return q<.34?'early':q<.67?'mid':'late'}
+function anyPickValue(pk){const sl=T().sl;const ref=pickRef();
+  if(sl&&sl.stand&&pk.orig!=null&&!pk.slot)return pickValue(pk,sl,ref);
+  const base={1:1,2:.35,3:.15}[pk.r]||.06;const season=(sl&&+sl.season)||(new Date().getMonth()<6?new Date().getFullYear()-1:new Date().getFullYear());
+  return ref*base*(pk.r===1?{early:1.3,mid:1,late:.75}[pk.slot||'mid']:1)*Math.pow(.85,Math.max(0,+pk.s-(season+1)))}
+function anyPickLabel(pk){const sl=T().sl;const lbl=sl&&sl.league&&pk.orig!=null&&!pk.slot?pickLabel(pk,sl):`${pk.s} Rd ${pk.r}`;const sz=pk.r===1?pickSlot(pk,sl):'';return lbl+(sz?` · ${sz}`:'')}
 function pickValue(pk,sl,ref){
   const st=sl.stand||{};const rows=Object.entries(st).map(([rid,o])=>({rid:+rid,sc:o.w*1000+o.pf})).sort((a,b)=>a.sc-b.sc);const n=rows.length||12;const i=rows.findIndex(x=>x.rid===pk.orig);
   const q=i<0?.5:i/(n-1||1);const slot=q<.34?1.3:q<.67?1:.75; // worse teams pick earlier
-  const base={1:1,2:.35,3:.15}[pk.r]||.06;const yr=Math.pow(.85,pk.s-(sl.season+1));
+  const base={1:1,2:.35,3:.15}[pk.r]||.06;const yr=Math.pow(.85,Math.max(0,+pk.s-(+sl.season+1)));
   return ref*base*(pk.r===1?slot:1)*yr;
 }
 function combos(arr,k){const out=[];const rec=(st,acc)=>{if(acc.length===k){out.push(acc.slice());return}for(let i=st;i<arr.length;i++){acc.push(arr[i]);rec(i+1,acc);acc.pop()}};rec(0,[]);return out}
@@ -1953,7 +2002,7 @@ async function findTrades(onProgress){
   const byName=n=>PLAYERS.find(p=>p.name===n);
   const mine=tm.roster.map(byName).filter(Boolean);const slots=tm.slots;
   const tot=ps=>bestLineup(ps,slots,val).total;const myBase=tot(mine);
-  const ref=(()=>{const l=PLAYERS.filter(p=>p.pos==='RB'||p.pos==='WR').map(tv).sort((a,b)=>b-a);return l[23]||l[l.length-1]||10})();
+  const ref=pickRef();
   const usePicks=tfPicks&&sl.picks&&sl.picks.length;
   const myPicks=usePicks?sl.picks.filter(p=>p.own===sl.rid).map(p=>({pick:p,v:pickValue(p,sl,ref)})).sort((a,b)=>a.v-b.v):[];
   const giveable=mine.filter(p=>flags[p.id]!=='lock').sort((a,b)=>tv(b)-tv(a));
@@ -2031,9 +2080,9 @@ function renderTradeFinder(run){
     const sl=tm.sl;const nm=xs=>xs.map(x=>x.pick?`<span class="pk">PICK</span> <b>${esc(pickLabel(x.pick,sl))}</b>`:`${posTag(x)} <b>${esc(x.name)}</b>`).join('<br>');
     box.innerHTML=res.length?res.map((o,i)=>`<div class="tf"><div><div style="font-size:12px;margin-bottom:4px"><span class="muted">with</span> <b>${esc(o.team.name)}</b> <span class="muted">${o.team.rec?'('+o.team.rec+')':''}</span> <span class="muted">· ${o.give.length}-for-${o.get.length}</span>${o.blk?' <span class="flag s" style="background:rgba(232,182,73,.18);color:var(--warn)">moves a trade-block player</span>':''}</div>
       <div class="sides"><div><span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.06em">You give</span><br>${nm(o.give)}</div><div><span class="muted" style="font-size:11px;text-transform:uppercase;letter-spacing:.06em">You get</span><br>${nm(o.get)}</div></div></div>
-      <div style="text-align:right">${o.give.some(x=>x.pick)||o.get.some(x=>x.pick)?'<span class="muted" style="font-size:11px">picks aren’t graded in the grader</span><br>':''}<button class="btn sm" data-tf="${i}">Open in grader</button></div>
+      <div style="text-align:right"><button class="btn sm" data-tf="${i}">Open in grader</button></div>
       <div class="meta"><span class="up" style="font-weight:700">+${f1(o.myG)} pts/wk for you</span> · <span>${o.thG>=.05?'+'+f1(o.thG)+' pts/wk for them':'they gain future value'}</span> · ${Math.abs(o.bal)<.06?'even value':o.bal>0?`you get ~${Math.round(o.bal*100)}% more value`:`you give ~${Math.round(-o.bal*100)}% more value`}${o.get.filter(x=>!x.pick).length>o.give.filter(x=>!x.pick).length?' · you’ll need to drop someone':''}</div></div>`).join(''):`<div class="note muted">No ${TF_LEAN[tfLean].t.toLowerCase()} deals found${tfLean>=2?' that clearly help both teams':''}${tfTarget?' for your target':tfPos!=='ANY'?' for a '+tfPos:''}. Try moving the slider, allowing more players per side${tm.sl.picks?', adding draft picks':''}, or unlocking someone.</div>`;
-    box.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{const o=res[+b.dataset.tf];trade={a:o.give.filter(x=>!x.pick).map(p=>p.id),b:o.get.filter(x=>!x.pick).map(p=>p.id)};saveTrade();$('#tr-out').scrollIntoView({behavior:'smooth',block:'start'})});
+    box.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{const o=res[+b.dataset.tf];const pk=x=>({s:+x.pick.s,r:x.pick.r,orig:x.pick.orig,own:x.pick.own});trade={a:o.give.filter(x=>!x.pick).map(p=>p.id),b:o.get.filter(x=>!x.pick).map(p=>p.id),ap:o.give.filter(x=>x.pick).map(pk),bp:o.get.filter(x=>x.pick).map(pk)};saveTrade();$('#tr-out').scrollIntoView({behavior:'smooth',block:'start'})});
     console.log('trade finder',Math.round(performance.now()-t0),'ms');
   });
 }
@@ -2237,6 +2286,8 @@ const WN_ITEMS=[
  ['add','2027 College Prospects','In Draft Prep: the top 100 QB/RB/WR/TE prospects with school, height and weight. Tap a player to see the current NFL players with the most similar build.','2026-12-06T04:30:00Z'],
  ['add','Taxi Squad','In Start/Sit: rookies and 2nd-year players only (through their 2nd season). Taxi players are left out of your recommended lineup, and synced Sleeper taxi squads come in automatically.','2026-12-06T04:30:00Z'],
  ['add','Live Bet Tracking','In Betting: each leg of a tracked bet now shows its progress: won, lost, live (winning or losing) or not started, with the score, the margin or catches so far. Live scores refresh every minute during games.','2026-12-06T04:30:00Z'],
+ ['chg','Draft Picks Valued Properly','Trade now has a Value switch: Rest of Season (redraft) or Keeper / Dynasty. Keeper / Dynasty adds up each player\'s next 5 seasons with aging and prices picks as the player they usually become, so two 1sts for aging veterans now grades as the loss it is. It starts on Keeper / Dynasty for synced keeper and dynasty leagues.','2026-12-07T06:20:00Z'],
+ ['add','Draft Picks in the Grader','Add draft picks to either side of the trade grader. Synced leagues list the real picks each team owns; otherwise pick a generic early, mid or late pick. Open in grader from the trade finder now brings the picks along.','2026-12-07T06:20:00Z'],
  ['add','Trade Fairness Slider','In Trade: a Lean slider next to Include draft picks sets how the suggested deals should lean, from Heavily Favors Me through Even Trade to Heavily Favors Them. Each deal also shows roughly how much more value one side gets.','2026-12-07T05:58:00Z'],
  ['chg','Waivers Filters Moved','The position filter and Only players who\'d start for me now sit right above the Best Available list they control.','2026-12-07T06:10:00Z'],
  ['add','Keeper / Dynasty Drop Candidates','Drop Candidates on Waivers has a Redraft / Keeper / Dynasty toggle. Keeper and dynasty mode ranks your bench on long-term value, so injured players and young players aren\'t flagged just for missing time. It starts on the right setting for synced keeper and dynasty leagues.','2026-12-07T06:10:00Z'],
@@ -2371,7 +2422,7 @@ const DASH_W=[
  ['Matchups','matchups',[['po','My fantasy playoff schedule','#po-mine']]],
  ['Opportunity','opportunity',[['optch','Touches per game','#op-touch'],['optgt','Targets per game','#op-tgt'],['oprz','Red-zone looks','#op-rz']]],
  ['Trends','trends',[['tup','Biggest risers','#t-up'],['tdn','Biggest fallers','#t-down'],['tuse','Usage climbing','#t-uup']]],
- ['Boom/Bust','boombust',[['boom','Boom machines','#bb-boom'],['floor','Safest floors','#bb-floor']]],
+ ['Boom / Bust','boombust',[['boom','Boom machines','#bb-boom'],['floor','Safest floors','#bb-floor']]],
  ['Insights','insights',[['buy','Buy low','#in-buy'],['sell','Sell high','#in-sell'],['inww','Waiver targets','#in-waiver']]],
  ['Draft Prep','draft',[['slp','2027 sleepers','#dr-sleep'],['bust','2027 bust risks','#dr-bust']]],
  ['Betting','betting',[['bets','Top value bets','#bet-top',1]]]];

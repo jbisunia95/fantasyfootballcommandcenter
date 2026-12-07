@@ -117,7 +117,7 @@ td{padding:6px 8px;border-bottom:1px solid #1a2531;vertical-align:top}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TABN={overview:'Overview',dash:'My Dashboard',players:'Player Stats',opportunity:'Opportunity',trends:'Trends',startsit:'Start/Sit',trade:'Trade',waivers:'Waivers',compare:'Compare',draft:'Draft Prep',insights:'Insights',boombust:'Boom/Bust',matchups:'Matchups',betting:'Betting'};
+const TABN={overview:'Overview',dash:'My Dashboard',players:'Player Stats',opportunity:'Opportunity',trends:'Trends',startsit:'Start / Sit',trade:'Trade',waivers:'Waivers',compare:'Compare',draft:'Draft Prep',insights:'Insights',boombust:'Boom / Bust',matchups:'Matchups',betting:'Betting'};
 const nm=t=>TABN[t]||t;
 let KEY=null,DAYS=7;
 try{KEY=localStorage.getItem('ffcc_tracker_key')||sessionStorage.getItem('ffcc_tracker_key')}catch(e){}
