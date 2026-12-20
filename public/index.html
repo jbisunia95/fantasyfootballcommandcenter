@@ -110,6 +110,29 @@ input:focus,select:focus{border-color:var(--accent)}
 .hide-sm{}@media(max-width:560px){.hide-sm{display:none}}
 .seg.mini button{padding:4px 10px;font-size:12px}
 .pick-sel{width:100%;margin-top:10px}.pos.pk{background:rgba(184,140,255,.16);color:#c7a6ff;border:1px solid rgba(184,140,255,.35)}
+.bs{margin-top:12px;border:1px solid var(--line2);border-radius:12px;padding:14px;background:var(--panel2)}.bs-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.bs-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}@media(max-width:860px){.bs-grid{grid-template-columns:minmax(0,1fr)}}
+#bs-q{width:100%;font-size:15px;padding:10px 12px;margin-bottom:8px}.bs-find .seg{flex-wrap:wrap;margin-bottom:8px}
+.bs-res{max-height:420px;overflow:auto;display:grid;gap:6px}.bsr{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--panel)}.bsr-t{font-size:13px;margin-bottom:6px}.bsr-t .muted{font-size:11.5px}
+.bsr-s{display:flex;gap:6px;flex-wrap:wrap}.bsr-s .btn.on{background:var(--accent);color:#06101f}
+.bs-cust{margin-top:10px;font-size:13px}.bs-cust summary{cursor:pointer;color:var(--accent)}.bs-cf{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px}.bs-cf [hidden]{display:none!important}.bs-cf label{display:grid;gap:3px;font-size:11.5px;color:var(--ink2)}.bs-cf input,.bs-cf select{min-width:0;width:130px}
+.bs-slip{display:grid;gap:10px;align-content:start}.bsl{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--panel);display:grid;gap:6px}.bsl-d{font-size:13px}
+.bsl-f{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;font-size:11.5px;color:var(--ink2)}.bsl-f label{display:grid;gap:2px}.bsl-f input{width:84px}
+.bs-tot{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}.bs-tot [hidden]{display:none!important}.bs-tot label{display:grid;gap:3px;font-size:12px;color:var(--ink2)}.bs-row{display:flex;justify-content:space-between;font-size:14px}
+.bc{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--panel2)}.bc.st-live{border-color:rgba(245,166,35,.55)}.bc.st-won{border-color:rgba(63,191,143,.55)}.bc.st-lost{opacity:.8}
+.bch{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.bch-r{display:flex;gap:10px;font-size:13px}
+.bpill{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;border:1px solid var(--line2);color:var(--ink2)}.bpill.live{color:var(--warn);border-color:var(--warn)}.bpill.won{color:var(--good);border-color:var(--good)}.bpill.lost{color:var(--bad);border-color:var(--bad)}
+.bprog{display:flex;gap:3px;margin-bottom:6px}.bprog i{flex:1;height:5px;border-radius:3px;background:var(--line2)}.bprog .s-won{background:var(--good)}.bprog .s-lost{background:var(--bad)}.bprog .s-live{background:var(--warn)}.bprog .s-live.l-up{background:var(--good);opacity:.6}.bprog .s-live.l-down{background:var(--warn);opacity:.75}
+.bleg{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.bleg-b{flex:1;min-width:0}.bleg-t{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}.bleg-s{font-size:11.5px;color:var(--ink2);margin:2px 0 6px}
+.bleg.s-won .lpi{background:var(--good);border-color:var(--good);color:#06140f}.bleg.s-lost .lpi{background:var(--bad);border-color:var(--bad);color:#1a0705}.bleg.s-live .lpi{color:var(--warn);border-color:var(--warn)}.bleg.l-up .lpi{color:var(--good);border-color:var(--good)}.bleg.l-down .lpi{color:var(--warn);border-color:var(--warn)}.bleg.s-lost .bleg-t b{text-decoration:line-through;text-decoration-color:var(--bad)}
+.sbar,.mgbar{position:relative;height:12px;border-radius:6px;background:var(--line);overflow:visible;margin-top:2px}
+.sbar .sf{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--accent);opacity:.85}.sbar.good .sf{background:var(--good)}.sbar.bad .sf{background:var(--bad)}
+.sbar .sl{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.7}
+.sbar .mk,.mgbar .mk{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ink);border:2px solid var(--panel2);box-shadow:0 0 0 1px var(--line2)}
+.mgbar .mz{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.6}.mgbar .mf{position:absolute;top:0;bottom:0}.mgbar .mf.pos{background:var(--good);opacity:.8}.mgbar .mf.neg{background:var(--bad);opacity:.8}
+.bt-cap{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink2);margin-top:5px}
+.bcf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px;margin-top:4px;font-size:12px}.bcf span:last-child{display:flex;gap:6px;flex-wrap:wrap}
+.bt-stats>summary{cursor:pointer;font-weight:700;font-size:13px}
 .chip .txb{font-size:10px;font-weight:700;letter-spacing:.04em;padding:0 5px;border-radius:4px;border:1px solid var(--line2);color:var(--ink2)}.chip.txc{border-style:dashed}
 .chip .mv{background:none;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);cursor:pointer;font-size:10.5px;padding:0 6px;line-height:16px}
 .x{background:none;border:0;color:var(--ink3);cursor:pointer;font-size:16px;padding:0 4px}
@@ -249,7 +272,7 @@ input:focus,select:focus{border-color:var(--accent)}
 .cbx-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .cbx-btns .btn{min-width:120px;padding:10px 16px;font-size:15px}
 @keyframes cbxIn{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
-@media (max-width:700px){.kpis4{grid-template-columns:repeat(2,minmax(0,1fr))} #bt-form{grid-template-columns:1fr 1fr!important} #bt-form label:first-child{grid-column:1/-1}}
+@media (max-width:700px){.kpis4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.tf{grid-template-columns:1fr}.tf .sides{grid-template-columns:1fr}}
 @media (max-width:700px){
   header.top .controls{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center;width:100%} header.top .controls select{max-width:none!important;width:100%} header.top .controls .seg{justify-self:start}
@@ -618,25 +641,57 @@ input:focus,select:focus{border-color:var(--accent)}
   <section class="view" id="v-betting">
     <div class="card" style="margin-bottom:14px;border-color:#5a4a1f;background:#1b1810">
       <div class="note" id="bet-banner"></div>
+      <div class="filters" id="bt-slots-row" style="margin:10px 0 4px"><span class="pill" id="bt-slots-l">Games</span><div class="chips" id="bt-slots" role="group" aria-labelledby="bt-slots-l"></div><span class="muted" id="bt-slots-note" style="font-size:12px"></span></div>
     </div>
     <div class="card" style="margin-bottom:14px" id="bt-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <h3 style="margin:0">📒 My bet tracker <small>saved in this browser</small></h3>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" id="bt-new">+ Add a bet</button><button class="btn ghost sm" id="bt-csv">Download CSV</button></div>
+        <h3 style="margin:0">📒 My Bet Tracker <small>saved in this browser</small></h3>
+        <button class="btn ghost sm" id="bt-csv">Download CSV</button>
       </div>
-      <form id="bt-form" hidden style="margin-top:12px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;align-items:end">
-        <label style="font-size:12px" class="muted">Bet<input type="text" id="bt-desc" placeholder="e.g. Bears +3.5" style="width:100%"></label>
-        <label style="font-size:12px" class="muted">Type<select id="bt-type" style="width:100%"><option>Moneyline</option><option>Spread</option><option>Total</option><option>Team total</option><option>Player prop</option><option>Parlay</option><option>Future</option><option>Other</option></select></label>
-        <label style="font-size:12px" class="muted">Odds (American)<input type="number" id="bt-odds" placeholder="+250" style="width:100%"></label>
-        <label style="font-size:12px" class="muted">Stake ($)<input type="number" id="bt-stake" placeholder="10" min="0" step="0.5" style="width:100%"></label>
-        <div style="display:flex;gap:6px"><button class="btn sm" type="submit">Save</button><button class="btn ghost sm" type="button" id="bt-cancel">Cancel</button></div>
-        <div id="bt-legs" class="muted" style="grid-column:1/-1;font-size:12px"></div>
-      </form>
-      <div class="kpis4" id="bt-kpis" style="margin-top:12px"></div>
-      <div class="grid g2" style="margin-top:10px" id="bt-split"></div>
-      <div id="bt-chart" style="margin-top:10px"></div>
-      <div id="bt-live" class="muted" role="status" style="font-size:11.5px;margin-top:10px;min-height:0"></div><div class="scroll" style="margin-top:6px;max-height:560px"><table id="bt-table" data-keep="0,2,4,5"></table></div>
-      <div class="note muted" style="margin-top:8px;font-size:12px">Moneylines, spreads, game totals, team totals and receptions props from this site settle automatically once final scores are in. Everything else (yardage props, futures, bets you typed in) you mark Won/Lost/Push yourself. Profit assumes the odds you entered.</div>
+      <div id="bt-start-row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="bt-par">＋ Start a Parlay</button><button class="btn ghost" id="bt-sgl">＋ Single Bet</button></div>
+      <div id="bs" class="bs" hidden>
+        <div class="bs-h"><h3 id="bs-title" style="margin:0">Parlay</h3><button class="btn ghost sm" id="bs-cancel">Cancel</button></div>
+        <div class="bs-grid">
+          <div class="bs-find">
+            <input type="search" id="bs-q" placeholder="Search a player, team or game (e.g. Henry, BAL)" aria-label="Search DraftKings lines" autocomplete="off">
+            <div class="seg mini" id="bs-cats" role="group" aria-label="Kind of line"><button data-v="all">All</button><button data-v="game">Game lines</button><button data-v="player">Player props</button><button data-v="team">Team totals</button><button data-v="period">Quarters / halves</button></div>
+            <div id="bs-res" class="bs-res" aria-live="polite"></div>
+            <details class="bs-cust"><summary>Can't find it? Add a custom leg</summary>
+              <div class="bs-cf">
+                <label>Bet<select id="bc-kind"><option value="ry">Rush yds</option><option value="cy">Rec yds</option><option value="ryc">Rush + rec yds</option><option value="rc">Receptions</option><option value="py">Pass yds</option><option value="pt">Pass TDs</option><option value="pc">Completions</option><option value="pa">Pass attempts</option><option value="pi">Interceptions</option><option value="ra">Rush attempts</option><option value="td">Anytime TD</option><option value="other">Something else (mark it yourself)</option></select></label>
+                <label class="bc-p">Player<input type="text" id="bc-who" list="bc-players" placeholder="Player name" autocomplete="off"></label>
+                <label class="bc-p bc-ou">Side<select id="bc-side"><option value="over">Over</option><option value="under">Under</option></select></label>
+                <label class="bc-p bc-ou">Line<input type="number" id="bc-line" step="0.5" placeholder="49.5"></label>
+                <label class="bc-o" hidden>Describe it<input type="text" id="bc-desc" placeholder="e.g. Chiefs to score first"></label>
+                <label>Odds<input type="number" id="bc-odds" placeholder="-110"></label>
+                <button class="btn sm" id="bc-add" type="button">Add leg</button>
+              </div><div id="bc-msg" class="muted" style="font-size:12px;color:var(--warn)"></div>
+              <datalist id="bc-players"></datalist>
+            </details>
+          </div>
+          <div class="bs-slip">
+            <div id="bs-legs"></div>
+            <div class="bs-tot">
+              <div class="bs-row"><span id="bs-calc-l">Combined odds</span><b id="bs-calc">—</b></div>
+              <label id="bs-price-l">DraftKings price <span class="muted">(optional: type the odds DK shows for your parlay)</span><input type="number" id="bs-price" placeholder="e.g. +650"></label>
+              <label>Stake ($)<input type="number" id="bs-stake" min="0" step="0.5" placeholder="10"></label>
+              <div id="bs-win" class="muted" style="font-size:12.5px"></div>
+              <button class="btn" id="bs-track" disabled>Track Bet</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <div class="seg" id="bt-tabs" role="group" aria-label="Which bets"><button data-v="open">Open <span class="muted"></span></button><button data-v="done">Settled <span class="muted"></span></button></div>
+        <div id="bt-live" class="muted" role="status" style="font-size:11.5px"></div>
+      </div>
+      <div id="bt-list" style="margin-top:10px"></div>
+      <details class="bt-stats" style="margin-top:12px"><summary>My betting stats</summary>
+        <div class="kpis4" id="bt-kpis" style="margin-top:12px"></div>
+        <div class="grid g2" style="margin-top:10px" id="bt-split"></div>
+        <div id="bt-chart" style="margin-top:10px"></div>
+      </details>
+      <div class="note muted" style="margin-top:10px;font-size:12px">Lines come from DraftKings through ESPN's odds feed and refresh every few hours. DraftKings doesn't publish prop prices in that feed, so prop legs start at −110: change them, or type the price DK shows for the whole parlay. Live progress uses the official NFL box score (via ESPN) and refreshes every minute while this tab is open. Game lines, player stats, quarters and halves settle by themselves; anything you add by hand, you mark Won, Lost or Push.</div>
     </div>
     <div class="filters">
       <span class="pill">Odds range</span>
@@ -1312,6 +1367,23 @@ const BM=window.FF_BETMETA||{},TPTS=window.FF_TEAMPTS||{},FUT=window.FF_FUTURES|
 function gameDone(a,h,kick){const k=kick?Date.parse(kick):NaN;if(!isNaN(k)&&k<=Date.now())return true;
   const pt=(BM.week||CW)===CW?(META.partialTeams||[]):[];return pt.includes(a)||pt.includes(h)}
 const LINES=(window.FF_LINES||[]).filter(L=>!gameDone(L[0],L[1],L[2]));
+// ---------- game-time filter: regular season = 1 PM / 4 PM / primetime (Eastern); playoffs = by day; Super Bowl = none ----------
+const ETF=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'});
+function etParts(iso){const o={};ETF.formatToParts(new Date(iso)).forEach(p=>o[p.type]=p.value);return {wd:o.weekday,min:(+o.hour%24)*60+ +o.minute}}
+function slotOf(iso){const {wd,min}=etParts(iso);if(BM.round)return wd;
+  if(wd!=='Sun')return 'prime'; // Thursday, Monday and special Wednesday / Friday / Saturday / holiday games
+  return min<15*60?'early':min<19*60?'late':'prime'} // morning international games count with the 1 PM window; SNF is primetime
+const ROUND_NAME={wc:'Wild Card round',div:'Divisional round',conf:'Conference Championships',sb:'Super Bowl'};
+function slotOpts(){const r=BM.round;if(!r)return [['early','1 PM'],['late','4 PM'],['prime','Primetime']];
+  if(r==='wc')return [['Sat','Saturday'],['Sun','Sunday'],['Mon','Monday']];if(r==='div'||r==='conf')return [['Sat','Saturday'],['Sun','Sunday']];return []}
+const SLOT_KEY='btSlots'+(BM.round||'');let btSlots=store.get(SLOT_KEY,{});
+function slotOK(iso){const o=slotOpts();if(!o.length||!iso)return true;const s=slotOf(iso);if(!o.some(x=>x[0]===s))return true;return btSlots[s]!==false}
+const LV=()=>LINES.filter(L=>slotOK(L[2]));
+function renderSlots(){const o=slotOpts();const row=$('#bt-slots-row');if(!o.length||!LINES.length){row.hidden=true;return}row.hidden=false;
+  const n={};LINES.forEach(L=>{const s=slotOf(L[2]);n[s]=(n[s]||0)+1});
+  $('#bt-slots').innerHTML=o.map(([k,l])=>`<label class="chip" style="padding:4px 10px${n[k]?'':';opacity:.45'}"><input type="checkbox" data-slot="${k}" ${btSlots[k]!==false?'checked':''} ${n[k]?'':'disabled'}> ${l} <span class="muted">${n[k]?'('+n[k]+')':'· no games'}</span></label>`).join('');
+  const shown=LV().length;$('#bt-slots-note').textContent=(BM.round?ROUND_NAME[BM.round]+' · ':'')+(shown===LINES.length?'all games':`${shown} of ${LINES.length} games`)}
+$('#bt-slots').addEventListener('change',e=>{const c=e.target.closest('[data-slot]');if(!c)return;btSlots[c.dataset.slot]=c.checked;store.set(SLOT_KEY,btSlots);renderBetting();if(typeof buildParlay==='function'){parlay=buildParlay();renderParlay()}});
 let betRange='all';
 const amToProb=o=>{o=+o;return o>0?100/(o+100):-o/(-o+100)};
 const probToAm=p=>{if(p<=0)return '—';if(p>=.5)return String(Math.round(-100*p/(1-p)));return '+'+Math.round(100*(1-p)/p)};
@@ -1358,7 +1430,7 @@ function futureRows(){
 }
 function tdRows(){
   const out=[];const prior={RB:.32,WR:.25,TE:.18,QB:.12};
-  const games={};LINES.forEach(L=>{const g=gameModel(L);games[g.a]={opp:g.h,imp:g.impA,kick:L[2]};games[g.h]={opp:g.a,imp:g.impH,kick:L[2]}});
+  const games={};LV().forEach(L=>{const g=gameModel(L);games[g.a]={opp:g.h,imp:g.impA,kick:L[2]};games[g.h]={opp:g.a,imp:g.impH,kick:L[2]}});
   for(const p of PLAYERS){const g=games[p.team];if(!g||!prior[p.pos])continue;if(['Out','IR','Doubtful','PUP'].includes(p.inj))continue;
     if((p.projS[CW]||0)<4||p.gp<2)continue;
     const td=p.tot.rushTD+p.tot.recTD;const k=2;let lam=(td+prior[p.pos]*k)/(p.gp+k);
@@ -1369,15 +1441,15 @@ function tdRows(){
   return out.sort((a,b)=>b.prob-a.prob);
 }
 function renderBetting(){
-  renderTracker();
+  renderTracker();renderSlots();
   if(!LINES.length&&!FUT.length){$('#bet-banner').innerHTML='No betting data loaded yet.';return}
   const nDone=(window.FF_LINES||[]).length-LINES.length;
   $('#bet-banner').innerHTML=`${!LINES.length&&nDone?'<b>Every game this week has kicked off.</b> New picks show up once next week\'s odds are posted. ':nDone?`${nDone} game${nDone>1?'s':''} already started or finished ${nDone>1?'are':'is'} left out. `:''}<b>For entertainment — 21+ only.</b> DraftKings odds pulled ${esc(BM.pulled||'')} (${esc(BM.source||'')}). Lines move constantly: always confirm the price in the DraftKings app before betting. Model numbers are rough estimates built from this season's stats, not guarantees — sportsbooks build a margin into every price and most longshot bets lose. Longshots are usually priced worse than favorites (the "favorite–longshot bias"), so the model only flags a bet when it clearly disagrees with DraftKings. Bet only what you can afford to lose. Gambling problem? Call or text <b>1-800-GAMBLER</b>.`;
   // moneylines
-  const ml=[];LINES.forEach(L=>{const g=gameModel(L);const kick=new Date(L[2]);
+  const ml=[];LV().forEach(L=>{const g=gameModel(L);const kick=new Date(L[2]);
     [[g.a,g.h,L[5],g.pA,g.nvA,'@',g.sA,g.margin],[g.h,g.a,L[6],g.pH,g.nvH,'vs',g.sH,-g.margin]].forEach(([t,o,odds,pm,nv,at,sp,mm])=>{if(+odds>0)ml.push({t,o,odds,pm,nv,at,sp,mm,edge:pm-nv,kick,line:L[7]})})});
   const mlF=ml.filter(x=>inRange(x.odds)).sort((a,b)=>b.edge-a.edge);
-  $('#bet-ml-sub').textContent=`Week ${BM.week||CW} · DraftKings · model = 80% DK price + 20% season point differential & home field`;
+  $('#bet-ml-sub').textContent=`${BM.round?ROUND_NAME[BM.round]:'Week '+(BM.week||CW)} · DraftKings · model = 80% DK price + 20% season point differential & home field`;
   $('#bet-ml').innerHTML=`<thead><tr><th class="l">Bet</th><th class="l">Kickoff</th><th>DK odds</th><th>DK chance</th><th>Stats-only</th><th>Stats line</th><th>Model</th><th>Edge</th><th>EV / $10</th><th class="l"></th></tr></thead><tbody>${mlF.map(x=>`<tr style="cursor:default"><td class="l"><b>${x.t}</b> ML <span class="muted">${x.at} ${x.o} · ${esc(x.line)}</span></td><td class="l muted">${x.kick.toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})}</td><td><b>${fmtAm(x.odds)}</b></td><td>${(x.nv*100).toFixed(1)}%</td><td class="muted">${(x.sp*100).toFixed(1)}%</td><td class="muted">${x.t} ${x.mm>=0?'-':'+'}${Math.abs(x.mm).toFixed(1)}</td><td>${(x.pm*100).toFixed(1)}%</td><td class="${x.edge>0?'up':'down'}">${x.edge>0?'+':''}${(x.edge*100).toFixed(1)}</td><td class="${evPer10(x.pm,x.odds)>0?'up':'down'}">${evPer10(x.pm,x.odds)>=0?'+':'-'}$${Math.abs(evPer10(x.pm,x.odds)).toFixed(2)}</td><td class="l">${x.edge>=.035?confTag(x.edge):''} <button class="btn ghost sm trk" data-ml="${esc(JSON.stringify({t:x.t,o:x.o,at:x.at,odds:+x.odds}))}">📒</button></td></tr>`).join('')||'<tr><td class="l muted" colspan="10">No underdog moneylines in this odds range this week.</td></tr>'}</tbody>`;
   // TD
   const td=tdRows().filter(x=>{const f=+x.fair;return f>0&&inRange(f)}).slice(0,60);
@@ -1475,31 +1547,203 @@ async function pullLive(){if(liveOff||!/^https?:$/.test(location.protocol))retur
     const v=document.getElementById('v-betting');if(v&&v.offsetParent!==null)renderTracker()}catch{}}
 function liveWanted(){return BETS.some(b=>b.status==='open'&&(b.legs||[]).some(l=>l.s))}
 setInterval(()=>{const v=document.getElementById('v-betting');if(document.visibilityState==='visible'&&v&&v.offsetParent!==null&&liveWanted())pullLive()},60000);
-function autoSettle(){let ch=false;
-  BETS.forEach(b=>{if(b.status!=='open'||b.manual)return;const rs=(b.legs||[]).map(l=>settleLeg(l.s));if(!rs.length)return;
+function autoSettle(){let ch=false;if(typeof lockLegs==='function')lockLegs();
+  BETS.forEach(b=>{if(b.status!=='open'||b.manual)return;const rs=(b.legs||[]).map(l=>!l.s?null:l.s.res||(['ps','per','ot'].includes(l.s.t)?null:settleLeg(l.s)));if(!rs.length)return;
     if(rs.includes('lost')){b.status='lost';b.settledAt=Date.now();ch=true;return}
     if(rs.every(r=>r==='won'||r==='push')){if(rs.every(r=>r==='push'))b.status='push';else{b.status='won';const dec=(b.legs||[]).reduce((a,l,i)=>a*(rs[i]==='push'?1:amDec(l.odds)),1);b.payDec=b.legs.length>1?dec:amDec(b.odds)}b.settledAt=Date.now();ch=true}});
   if(ch)store.set('bets',BETS)}
 const btProfit=b=>b.status==='won'?b.stake*((b.payDec||amDec(b.odds))-1):b.status==='lost'?-b.stake:0;
 const oddsBucket=o=>o<250?'Under +250':o<500?'+250 to +500':o<750?'+500 to +750':o<1000?'+750 to +1000':'+1000 & up';
-function btOpen(d){btDraft=d||null;const f=$('#bt-form');f.hidden=false;f.style.display='grid';
-  $('#bt-desc').value=d?d.desc:'';$('#bt-odds').value=d?d.odds:'';$('#bt-type').value=d?d.type:'Moneyline';$('#bt-stake').value='';
-  $('#bt-legs').innerHTML=d&&d.legs&&d.legs.length>1?'Legs: '+d.legs.map(l=>esc(l.desc)+' ('+fmtAm(l.odds)+')').join(' · '):(d&&d.legs&&d.legs.some(l=>l.s)?'This bet will settle automatically.':'');
-  $('#bt-card').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#bt-stake').focus(),300)}
-function btClose(){$('#bt-form').hidden=true;$('#bt-form').style.display='none';btDraft=null}
-$('#bt-new').onclick=()=>btOpen(null);$('#bt-cancel').onclick=btClose;
-$('#bt-form').onsubmit=e=>{e.preventDefault();const odds=Math.round(+$('#bt-odds').value),stake=+$('#bt-stake').value;const desc=$('#bt-desc').value.trim();
-  if(!desc||!odds||Math.abs(odds)<100||!(stake>0)){$('#bt-legs').innerHTML='<span style="color:var(--bad)">Enter a description, American odds (like +250 or -110) and a stake.</span>';return}
-  const d=btDraft;BETS.unshift({id:Date.now().toString(36),at:Date.now(),wk:BM.week||CW,desc,type:$('#bt-type').value,odds,stake,status:'open',legs:d&&d.legs?d.legs:[{desc,odds,s:null}],manual:!(d&&d.legs&&d.legs.some(l=>l.s))});
-  store.set('bets',BETS);btClose();renderTracker()};
-$('#bt-table').addEventListener('change',e=>{const s=e.target.closest('select[data-bt]');if(!s)return;const b=BETS.find(x=>x.id===s.dataset.bt);if(!b)return;b.status=s.value;b.manual=true;b.settledAt=Date.now();if(s.value==='won')b.payDec=null;store.set('bets',BETS);renderTracker()});
-$('#bt-table').addEventListener('click',e=>{const d=e.target.closest('[data-btdel]');if(!d)return;if(d.dataset.arm!=='1'){d.dataset.arm='1';d.textContent='Sure?';setTimeout(()=>{d.dataset.arm='';d.textContent='×'},2500);return}BETS=BETS.filter(x=>x.id!==d.dataset.btdel);store.set('bets',BETS);renderTracker()});
+function btOpen(d){const legs=d&&d.legs&&d.legs.length?d.legs:[{desc:d?d.desc:'',odds:d?d.odds:-110,s:d&&d.s||null}];
+  SLIP={type:legs.length>1?'parlay':'single',legs:legs.map(l=>({desc:l.desc||legDesc(l.s),odds:+l.odds||-110,est:false,s:l.s||null})),price:legs.length>1&&d&&d.odds?String(d.odds):'',stake:''};saveSlip();renderSlip();
+  $('#bt-card').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('#bs-stake').focus(),300)}
+$('#bt-par').onclick=()=>slipStart('parlay');$('#bt-sgl').onclick=()=>slipStart('single');
+$('#bs-cancel').onclick=()=>{SLIP=null;saveSlip();renderSlip()};
+$('#bs-q').addEventListener('input',()=>renderSlipResults());
+segBind('#bs-cats',v=>{bsCat=v;renderSlip()});
+$('#bs-res').addEventListener('click',e=>{const b=e.target.closest('[data-bsadd]');if(!b)return;const [mi,si]=b.dataset.bsadd.split(':').map(Number);const m=markets()[mi];if(m)slipAdd(m.sides[si]);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),400)});
+$('#bs-legs').addEventListener('click',e=>{const b=e.target.closest('[data-bsrm]');if(!b)return;SLIP.legs.splice(+b.dataset.bsrm,1);saveSlip();renderSlip()});
+$('#bs-legs').addEventListener('change',e=>{const o=e.target.closest('[data-bsodds]'),ln=e.target.closest('[data-bsline]');
+  if(o){const v=Math.round(+o.value);const l=SLIP.legs[+o.dataset.bsodds];if(Math.abs(v)>=100){l.odds=v;l.est=false}saveSlip();renderSlip()}
+  if(ln){const l=SLIP.legs[+ln.dataset.bsline];const v=+ln.value;if(!isNaN(v)){l.s.line=v;l.desc=legDesc(l.s)}saveSlip();renderSlip()}});
+$('#bs-price').addEventListener('input',e=>{const v=e.target.value.trim();SLIP.price=v&&Math.abs(+v)>=100?String(Math.round(+v)):'';saveSlip();
+  const am=slipOdds(),st=+SLIP.stake||0;$('#bs-win').textContent=am&&st?`To win $${(st*(amDec(am)-1)).toFixed(2)} · payout $${(st*amDec(am)).toFixed(2)}`:'Enter a stake to see the payout'});
+$('#bs-stake').addEventListener('input',e=>{SLIP.stake=e.target.value;saveSlip();const am=slipOdds(),st=+SLIP.stake||0;
+  $('#bs-win').textContent=am&&st?`To win $${(st*(amDec(am)-1)).toFixed(2)} · payout $${(st*amDec(am)).toFixed(2)}`:'Enter a stake to see the payout';$('#bs-track').disabled=!(SLIP.legs.length&&st>0)});
+$('#bs-track').onclick=slipTrack;
+$('#bc-kind').addEventListener('change',e=>{const k=e.target.value;$$('.bc-p').forEach(x=>x.hidden=k==='other');$$('.bc-ou').forEach(x=>x.hidden=k==='other'||k==='td');$('.bc-o').hidden=k!=='other'});
+$('#bc-add').onclick=customLeg;
+$('#bc-players').innerHTML=PLAYERS.filter(p=>p.gp>0).map(p=>`<option value="${esc(p.name)}">${p.pos} · ${p.team}</option>`).join('');
+segBind('#bt-tabs',v=>{btView=v;renderBetCards()});
+$('#bt-list').addEventListener('click',e=>{const m=e.target.closest('[data-btmark]');if(m){const [id,st]=m.dataset.btmark.split(':');const b=BETS.find(x=>x.id===id);if(!b)return;b.status=st;b.manual=st!=='open';b.settledAt=st==='open'?null:Date.now();if(st==='won'&&!b.payDec)b.payDec=amDec(b.odds);store.set('bets',BETS);renderTracker();return}
+  const d=e.target.closest('[data-btdel]');if(!d)return;if(d.dataset.arm!=='1'){d.dataset.arm='1';d.textContent='Sure?';setTimeout(()=>{d.dataset.arm='';d.textContent='Delete'},2500);return}
+  BETS=BETS.filter(x=>x.id!==d.dataset.btdel);store.set('bets',BETS);renderTracker()});
 $('#bt-csv').onclick=()=>{const rows=[['Date','Week','Bet','Type','Odds','Stake','Status','Profit']].concat(BETS.map(b=>[new Date(b.at).toLocaleDateString(),b.wk,b.desc,b.type,b.odds,b.stake,b.status,btProfit(b).toFixed(2)]));
   const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='bets.csv';a.click()};
+// ---------- bet tracker v2: searchable DraftKings markets, bet slip, live bet cards ----------
+const PSTAT={py:'pass yds',pt:'pass TDs',pc:'completions',pa:'pass attempts',pi:'interceptions',ry:'rush yds',ra:'rush attempts',rt:'rush TDs',cy:'rec yds',rc:'receptions',ct:'rec TDs',ryc:'rush + rec yds',td:'TDs (rush + rec)'};
+const PCODE={PY:'py',RY:'ry',CY:'cy',RC:'rc',PT:'pt'};
+const PER_N={Q1:'1st Quarter',Q2:'2nd Quarter',Q3:'3rd Quarter',Q4:'4th Quarter',H1:'1st Half'};
+function statFromName(n){n=n.toLowerCase();if(/milestone|longest|first|last|quarter|half|team|game|alt/.test(n))return null;
+  if(/rushing \+ receiving yards|rush \+ rec/.test(n))return 'ryc';
+  if(/anytime touchdown|anytime td/.test(n))return 'td';
+  if(/passing yards/.test(n))return 'py';if(/passing touchdowns/.test(n))return 'pt';if(/pass(ing)? completions|completions/.test(n))return 'pc';if(/pass(ing)? attempts/.test(n))return 'pa';if(/interceptions? thrown|interceptions/.test(n))return 'pi';
+  if(/rushing yards/.test(n))return 'ry';if(/rushing attempts|carries/.test(n))return 'ra';if(/receiving yards/.test(n))return 'cy';if(/receptions/.test(n))return 'rc';return null}
+function perFromName(n){let m=n.match(/^(1st|2nd|3rd|4th) Quarter (Total|Spread|Moneyline)$/i);if(m)return {per:'Q'+m[1][0],m:{total:'tot',spread:'sp',moneyline:'ml'}[m[2].toLowerCase()]};
+  m=n.match(/^1st Half (Total|Spread|Moneyline)$/i);if(m)return {per:'H1',m:{total:'tot',spread:'sp',moneyline:'ml'}[m[1].toLowerCase()]};return null}
+const fmtLn=v=>(v>0?'+':'')+v;
+function teamOfName(n){const c=cleanN(n);const p=PLAYERS.find(x=>cleanN(x.name)===c);return p?p.team:null}
+// a short readable description of any leg
+function legDesc(s){if(!s)return '';const OU=s.side==='over'?'Over':'Under';
+  if(s.t==='ml')return `${s.side==='H'?s.h:s.a} Moneyline`;
+  if(s.t==='sp')return `${s.side==='H'?s.h:s.a} ${fmtLn(s.line)}`;
+  if(s.t==='tot')return `${s.a} @ ${s.h} ${OU} ${s.line}`;
+  if(s.t==='tt')return `${s.team} team total ${OU} ${s.line}`;
+  if(s.t==='rec')return `${s.who} ${OU} ${s.line} receptions`;
+  if(s.t==='ps')return s.k==='td'?`${s.who} anytime TD`:`${s.who} ${OU} ${s.line} ${PSTAT[s.k]}`;
+  if(s.t==='per'){const pn=PER_N[s.per];if(s.m==='tot')return `${s.a} @ ${s.h} ${pn} ${OU} ${s.line}`;if(s.m==='ml')return `${s.team} ${pn} moneyline`;return `${s.team} ${fmtLn(s.line)} (${pn})`}
+  if(s.t==='ot')return `Overtime: ${s.side==='yes'?'Yes':'No'}`;return ''}
+let MKC=null;
+function markets(){if(MKC)return MKC;const out=[];const PT=window.FF_PROPTYPES||{};const w=BM.week||CW;
+  const kickOf=(a,h)=>{const L=(window.FF_LINES||[]).find(x=>x[0]===a&&x[1]===h);return L?L[2]:null};
+  (window.FF_LINES||[]).forEach(L=>{const [a,h,kick,sp,ou,mlA,mlH]=L;if(gameDone(a,h,kick))return;const pg=PG.find(x=>x[0]===a&&x[1]===h)||[];const g={a,h,kick};
+    out.push({cat:'game',g,who:'',mk:'Moneyline',sides:[{lab:`${a}`,odds:+mlA,s:{t:'ml',w,a,h,side:'A'}},{lab:`${h}`,odds:+mlH,s:{t:'ml',w,a,h,side:'H'}}]});
+    if(sp!=null)out.push({cat:'game',g,who:'',mk:'Spread',sides:[{lab:`${a} ${fmtLn(-sp)}`,odds:pg[3]!=null?+pg[3]:null,s:{t:'sp',w,a,h,side:'A',line:-sp}},{lab:`${h} ${fmtLn(+sp)}`,odds:pg[4]!=null?+pg[4]:null,s:{t:'sp',w,a,h,side:'H',line:+sp}}]});
+    if(ou!=null)out.push({cat:'game',g,who:'',mk:'Total points',sides:[{lab:`Over ${ou}`,odds:pg[6]!=null?+pg[6]:null,s:{t:'tot',w,a,h,side:'over',line:+ou}},{lab:`Under ${ou}`,odds:pg[7]!=null?+pg[7]:null,s:{t:'tot',w,a,h,side:'under',line:+ou}}]})});
+  const ouPair=(base,line)=>[{lab:`Over ${line}`,odds:null,s:{...base,side:'over',line}},{lab:`Under ${line}`,odds:null,s:{...base,side:'under',line}}];
+  (window.FF_PROPS||'').trim().split('\n').filter(Boolean).forEach(l=>{const [gi,who,code,val]=l.split('|');const pg=PG[+gi];if(!pg)return;const a=pg[0],h=pg[1];const kick=kickOf(a,h);if(gameDone(a,h,kick))return;const g={a,h,kick};
+    const v=parseFloat(String(val).split(',')[0]);if(isNaN(v))return;
+    if(PCODE[code]){out.push({cat:'player',g,who,mk:PSTAT[PCODE[code]],sides:ouPair({t:'ps',w,a,h,who,team:teamOfName(who),k:PCODE[code]},v)});return}
+    if(code==='TT'){const vs=String(val).split('-').map(Number).filter(x=>!isNaN(x));const mid=vs.length>1?Math.round((vs[0]+vs[vs.length-1]))/2:vs[0];out.push({cat:'team',g,who,mk:'Team total points',alt:1,sides:ouPair({t:'tt',w,a,h,team:who},mid)});return}
+    if(/m$/.test(code))return; // milestone ladders are covered by over/under with an editable line
+    const nm=PT[code];if(!nm)return;const k=statFromName(nm),pr=perFromName(nm);
+    if(k&&who!=='GAME'&&who.length>3){if(k==='td')out.push({cat:'player',g,who,mk:'Anytime TD',sides:[{lab:'Yes',odds:null,s:{t:'ps',w,a,h,who,team:teamOfName(who),k:'td',side:'over',line:.5}}]});else out.push({cat:'player',g,who,mk:PSTAT[k],sides:ouPair({t:'ps',w,a,h,who,team:teamOfName(who),k},v)});return}
+    if(pr){if(pr.m==='tot'&&who==='GAME')out.push({cat:'period',g,who:'',mk:`${PER_N[pr.per]} total`,sides:ouPair({t:'per',w,a,h,per:pr.per,m:'tot'},v)});
+      else if(pr.m==='sp'&&who!=='GAME')out.push({cat:'period',g,who,mk:`${PER_N[pr.per]} spread`,sides:[{lab:`${who} ${fmtLn(v)}`,odds:null,s:{t:'per',w,a,h,per:pr.per,m:'sp',team:who,line:v}}]});return}
+    if(/overtime/i.test(nm))out.push({cat:'game',g,who:'',mk:'Overtime?',sides:[{lab:'Yes',odds:null,s:{t:'ot',w,a,h,side:'yes'}},{lab:'No',odds:null,s:{t:'ot',w,a,h,side:'no'}}]})});
+  // merge period spreads per game into one market
+  const merged=[],seen={};out.forEach(m=>{if(m.cat==='period'&&m.mk.endsWith('spread')){const k=m.g.a+m.g.h+m.mk;if(seen[k]){seen[k].sides.push(...m.sides);return}seen[k]=m;m.who=''}merged.push(m)});
+  merged.forEach(m=>m.q=[m.who,m.mk,m.g.a,m.g.h,m.who&&teamOfName(m.who)||'',m.cat==='game'?'game line':m.cat==='period'?'quarter half':m.cat==='team'?'team':'player prop'].join(' ').toLowerCase());
+  return MKC=merged}
+// ---------- slip ----------
+let SLIP=store.get('slip',null);
+const saveSlip=()=>store.set('slip',SLIP);
+const legDec=l=>amDec(+l.odds||-110);
+function slipOdds(){if(!SLIP||!SLIP.legs.length)return null;if(SLIP.price)return +SLIP.price;const d=SLIP.legs.reduce((a,l)=>a*legDec(l),1);return decToAm(d)}
+function slipStart(type){SLIP={type,legs:[],price:'',stake:SLIP&&SLIP.stake||''};saveSlip();renderSlip();setTimeout(()=>$('#bs-q')&&$('#bs-q').focus(),50)}
+function slipAdd(side){if(!SLIP)SLIP={type:'parlay',legs:[],price:'',stake:''};const s=JSON.parse(JSON.stringify(side.s));
+  if(SLIP.legs.some(l=>JSON.stringify(l.s)===JSON.stringify(s)))return;
+  if(SLIP.type==='single')SLIP.legs=[];SLIP.legs.push({desc:legDesc(s),odds:side.odds!=null?side.odds:-110,est:side.odds==null,s});saveSlip();renderSlip()}
+let bsCat='all';
+function renderSlip(){const box=$('#bs');if(!box)return;$('#bt-start-row').hidden=!!SLIP;
+  if(!SLIP){box.hidden=true;return}box.hidden=false;
+  $('#bs-title').textContent=SLIP.type==='single'?'Single bet':'Parlay'+(SLIP.legs.length?` · ${SLIP.legs.length} leg${SLIP.legs.length>1?'s':''}`:'');
+  $$('#bs-cats button').forEach(b=>b.classList.toggle('on',b.dataset.v===bsCat));
+  renderSlipResults();
+  $('#bs-legs').innerHTML=SLIP.legs.length?SLIP.legs.map((l,i)=>{const s=l.s;const lineEd=s&&s.line!=null&&!(s.t==='ps'&&s.k==='td')&&s.t!=='ml';
+    return `<div class="bsl"><div class="bsl-d"><b>${esc(l.desc)}</b>${s&&s.a?`<span class="muted"> · ${esc(s.a)} @ ${esc(s.h)}</span>`:''}</div>
+      <div class="bsl-f">${lineEd?`<label>Line<input type="number" step="0.5" value="${s.line}" data-bsline="${i}" aria-label="Line for ${esc(l.desc)}"></label>`:''}<label>Odds<input type="number" value="${l.odds}" data-bsodds="${i}" aria-label="Odds for ${esc(l.desc)}"></label>${l.est?'<span class="muted" title="DraftKings prop prices aren\'t in the data feed, so this starts at -110. Change it to match your DK slip.">est.</span>':''}<button class="x" data-bsrm="${i}" aria-label="Remove ${esc(l.desc)}">×</button></div></div>`}).join('')
+    :`<div class="muted" style="font-size:13px;padding:8px 0">Search above and tap a line to add ${SLIP.type==='single'?'your bet':'legs'}.</div>`;
+  const am=slipOdds(),stake=+SLIP.stake||0;const one=SLIP.legs.length<=1;$('#bs-price-l').hidden=one;$('#bs-calc-l').textContent=one?'Odds':'Combined odds';if(one&&SLIP.price){SLIP.price='';saveSlip()}
+  $('#bs-calc').textContent=SLIP.legs.length&&!SLIP.price?fmtAm(decToAm(SLIP.legs.reduce((a,l)=>a*legDec(l),1))):'—';
+  $('#bs-price').value=SLIP.price||'';$('#bs-stake').value=SLIP.stake||'';
+  $('#bs-win').textContent=am&&stake?`To win $${(stake*(amDec(am)-1)).toFixed(2)} · payout $${(stake*amDec(am)).toFixed(2)}`:'Enter a stake to see the payout';
+  $('#bs-track').disabled=!(SLIP.legs.length&&stake>0)}
+function renderSlipResults(){const q=($('#bs-q').value||'').trim().toLowerCase();const el=$('#bs-res');
+  const all=markets();if(!all.length){el.innerHTML='<div class="muted" style="font-size:13px">No DraftKings lines are loaded for upcoming games right now. You can still build a custom leg below.</div>';return}
+  const toks=q.split(/\s+/).filter(Boolean);
+  let list=all.filter(m=>(bsCat==='all'||m.cat===bsCat)&&toks.every(t=>m.q.includes(t)));
+  if(!q&&bsCat==='all')list=list.filter(m=>m.cat==='game');
+  const n=list.length;list=list.slice(0,40);
+  el.innerHTML=(list.map((m,i)=>`<div class="bsr"><div class="bsr-t"><b>${m.who?esc(m.who):esc(m.g.a+' @ '+m.g.h)}</b> <span class="muted">${esc(m.mk)}${m.who?` · ${esc(m.g.a)} @ ${esc(m.g.h)}`:''}${m.g.kick?' · '+new Date(m.g.kick).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}):''}</span></div>
+     <div class="bsr-s">${m.sides.map((sd,j)=>`<button class="btn ghost sm" data-bsadd="${all.indexOf(m)}:${j}">${esc(sd.lab)}${sd.odds!=null?` <span class="muted">${fmtAm(sd.odds)}</span>`:''}</button>`).join('')}</div></div>`).join('')||`<div class="muted" style="font-size:13px">Nothing matches “${esc(q)}”. Try a last name or team (like “Henry” or “BAL”), or build a custom leg below.</div>`)
+    +(n>40?`<div class="muted" style="font-size:12px;margin-top:6px">Showing 40 of ${n}. Keep typing to narrow it down.</div>`:'')
+    +(!q&&bsCat==='all'?'<div class="muted" style="font-size:12px;margin-top:6px">Showing game lines. Type a player or team to find props.</div>':'')}
+function slipTrack(){if(!SLIP||!SLIP.legs.length)return;const stake=+SLIP.stake;if(!(stake>0))return;const am=slipOdds();
+  const legs=SLIP.legs.map(l=>({desc:l.desc,odds:+l.odds,s:l.s}));const single=legs.length===1;
+  const type=single?({ml:'Moneyline',sp:'Spread',tot:'Total',tt:'Team total',ps:'Player prop',rec:'Player prop',per:'Quarter / half',ot:'Game prop'}[legs[0].s&&legs[0].s.t]||'Other'):'Parlay';
+  BETS.unshift({id:Date.now().toString(36),at:Date.now(),wk:BM.week||CW,desc:single?legs[0].desc:`${legs.length}-leg parlay`,type,odds:am,stake,status:'open',legs,manual:false,v:2});
+  store.set('bets',BETS);SLIP=null;saveSlip();btView='open';renderSlip();renderTracker();if(liveWanted())pullLive();
+  $('#bt-list').scrollIntoView({behavior:'smooth',block:'start'})}
+// custom leg (anything not in the feed)
+function customLeg(){const kind=$('#bc-kind').value;const odds=+$('#bc-odds').value||-110;
+  if(kind==='other'){const d=$('#bc-desc').value.trim();if(!d)return;if(!SLIP)SLIP={type:'parlay',legs:[],price:'',stake:''};SLIP.legs.push({desc:d,odds,est:false,s:null});saveSlip();renderSlip();$('#bc-desc').value='';return}
+  const name=$('#bc-who').value.trim();const p=PLAYERS.find(x=>x.name.toLowerCase()===name.toLowerCase());const line=+$('#bc-line').value;
+  if(!p||(kind!=='td'&&!(line>=0))){$('#bc-msg').textContent=!p?'Pick a player from the list.':'Enter a line, like 49.5.';return}$('#bc-msg').textContent='';
+  const L=(window.FF_LINES||[]).find(x=>x[0]===p.team||x[1]===p.team);const w=BM.week||CW;
+  const s={t:'ps',w,a:L?L[0]:p.team,h:L?L[1]:p.team,who:p.name,team:p.team,k:kind==='td'?'td':kind,side:kind==='td'?'over':$('#bc-side').value,line:kind==='td'?.5:line};
+  if(!SLIP)SLIP={type:'parlay',legs:[],price:'',stake:''};if(SLIP.type==='single')SLIP.legs=[];SLIP.legs.push({desc:legDesc(s),odds,est:false,s});saveSlip();renderSlip()}
+// ---------- live progress for any leg ----------
+const BAR_STAT=s=>s.t==='ps'||s.t==='rec'||s.t==='tot'||s.t==='tt'||(s.t==='per'&&s.m==='tot');
+// share of regulation played, from a status like "2nd 6:41" or "Half"
+function gameFrac(g){if(!g)return 0;if(g.st==='post')return 1;if(g.st==='pre')return 0;const d=String(g.d||'');if(/half/i.test(d))return .5;if(/end of 1st/i.test(d))return .25;if(/end of 3rd/i.test(d))return .75;
+  const m=d.match(/(\d)(?:st|nd|rd|th)\s+(\d+):(\d+)/);if(m){const q=+m[1],left=+m[2]+ +m[3]/60;return Math.min(1,((q-1)*15+(15-left))/60)}if(/OT/.test(d))return 1;return Math.min(1,((g.per||1)-.5)/4)}
+function liveGame(s){if(!LIVE||!LIVE.g||LIVE.w!==s.w)return null;let g=LIVE.g[s.a+'@'+s.h];
+  if(!g&&s.team)for(const [k,v] of Object.entries(LIVE.g))if(k.split('@').includes(s.team)){g=v;break}return g||null}
+function psVal(s){const o=LIVE&&LIVE.ps&&LIVE.ps[cleanN(s.who)];if(!o)return null;const k=s.t==='rec'?'rc':s.k;
+  if(k==='td')return (o.rt||0)+(o.ct||0);if(k==='ryc')return (o.ry||0)+(o.cy||0);return o[k]||0}
+function perScore(s,g){const n=s.per==='H1'?[0,1]:[+s.per[1]-1];const sum=arr=>n.reduce((a,i)=>a+(arr&&arr[i]||0),0);const [la,lh]=g.lq||[[],[]];
+  const last=n[n.length-1];const done=(g.per||0)>last+1||g.st==='post';const started=(g.per||0)>=n[0]+1||g.st==='post';return {as:sum(la),hs:sum(lh),done,started}}
+// returns {st:'won'|'lost'|'push'|'live'|'pend'|'man', lean, txt, bar}
+function legLive(l){const s=l.s;if(!s)return {st:l.res||'man',txt:l.res?'Marked by you':'Mark the result yourself'};
+  if(s.res)return {st:s.res,txt:s.rtxt||'Final',bar:s.rbar||null};
+  const OU=s.side==='over'?1:-1;
+  if(s.t==='ps'||s.t==='rec'){const g=liveGame(s);const cur=psVal(s);const nm=s.t==='rec'?'receptions':PSTAT[s.k];
+    if(s.t==='rec'){const r=settleLeg(s);if(r)return {st:r,txt:'Final'}}
+    if(!g)return {st:'pend',txt:'Not started',bar:{cur:0,line:s.line,side:s.side,unit:nm}};
+    if(g.st==='pre')return {st:'pend',txt:g.d||'Not started',bar:{cur:0,line:s.line,side:s.side,unit:nm}};
+    if(!g.box)return {st:'live',lean:'even',txt:`${g.d} · stats not in yet`,bar:{cur:0,line:s.line,side:s.side,unit:nm}};
+    const v=cur??0;const d=OU*(v-s.line);const bar={cur:v,line:s.line,side:s.side,unit:nm,td:s.k==='td'};
+    if(g.st==='post')return {st:d>0?'won':d<0?'lost':'push',txt:`Final · ${v} ${nm}`,bar,final:1};
+    if(s.side==='over'&&d>0)return {st:'won',txt:`${g.d} · already over`,bar};if(s.side==='under'&&d<0)return {st:'lost',txt:`${g.d} · already over the line`,bar};
+    const fr=gameFrac(g),pace=fr>.05?v/fr:null;const proj=pace!=null?Math.round(pace*10)/10:null;
+    const lean=s.k==='td'?'even':proj==null?'even':(s.side==='over'?(proj>=s.line?'up':'down'):(proj<=s.line?'up':'down'));
+    return {st:'live',lean,txt:`${g.d}${proj!=null&&s.k!=='td'?` · on pace for ${Math.round(proj)}`:''}`,bar}}
+  if(s.t==='per'){const g=liveGame(s);if(!g||g.st==='pre')return {st:'pend',txt:g?g.d:'Not started',bar:s.m==='tot'?{cur:0,line:s.line,side:s.side,unit:'pts'}:null};
+    const p=perScore(s,g);if(!p.started)return {st:'pend',txt:`${g.d} · ${PER_N[s.per]} not started`,bar:s.m==='tot'?{cur:0,line:s.line,side:s.side,unit:'pts'}:null};
+    let d,bar,txt=`${PER_N[s.per]}: ${s.a} ${p.as}, ${s.h} ${p.hs}`;
+    if(s.m==='tot'){d=OU*(p.as+p.hs-s.line);bar={cur:p.as+p.hs,line:s.line,side:s.side,unit:'pts'}}
+    else{const mine=s.team===s.h?p.hs-p.as:p.as-p.hs;d=mine+(s.m==='sp'?s.line:0);bar={margin:d,ml:s.m==='ml'}}
+    if(p.done)return {st:d>0?'won':d<0?'lost':'push',txt:'Final · '+txt,bar,final:1};
+    return {st:'live',lean:d>0?'up':d<0?'down':'even',txt:`${g.d} · ${txt}`,bar}}
+  if(s.t==='ot'){const g=liveGame(s);if(!g||g.st==='pre')return {st:'pend',txt:g?g.d:'Not started'};const ot=(g.per||0)>4||((g.lq&&g.lq[0]||[]).length>4);
+    if(g.st==='post')return {st:(s.side==='yes')===ot?'won':'lost',txt:ot?'Went to overtime':'No overtime',final:1};
+    if(ot)return {st:s.side==='yes'?'won':'lost',txt:'In overtime'};return {st:'live',lean:s.side==='no'?'up':'down',txt:g.d}}
+  // game lines: reuse the existing scoring
+  const p=legProg(l);let bar=null;const key=s.a+'@'+s.h;const F=FIN[s.w]&&FIN[s.w][key];const g=liveGame(s);const sc=F?[F[0],F[1]]:g&&g.st!=='pre'?[g.as,g.hs]:null;
+  if(sc){if(s.t==='tot')bar={cur:sc[0]+sc[1],line:s.line,side:s.side,unit:'pts'};else if(s.t==='tt')bar={cur:s.team===s.h?sc[1]:sc[0],line:s.line,side:s.side,unit:'pts'};else bar={margin:legMargin(s,sc[0],sc[1]),ml:s.t==='ml'}}
+  else if(s.t==='tot'||s.t==='tt')bar={cur:0,line:s.line,side:s.side,unit:'pts'};
+  return {...p,bar,final:!!F||(g&&g.st==='post')}}
+// lock in finished legs so they stay settled after the week's live data rolls over
+function lockLegs(){let ch=false;BETS.forEach(b=>{if(b.status!=='open')return;(b.legs||[]).forEach(l=>{const s=l.s;if(!s||s.res)return;
+  const r=legLive(l);if(r.final&&['won','lost','push'].includes(r.st)){s.res=r.st;s.rtxt=r.txt;s.rbar=r.bar||null;ch=true}})});if(ch)store.set('bets',BETS)}
+function barHTML(b,st){if(!b)return '';
+  if(b.margin!=null){const span=Math.max(14,Math.abs(b.margin)+3);const pos=50+b.margin/span*50;const L=Math.min(50,pos),W=Math.abs(pos-50);
+    return `<div class="mgbar" role="img" aria-label="${b.ml?(b.margin>0?'Up by ':'Down by ')+nfmt(Math.abs(b.margin)):b.margin>0?'Covering by '+nfmt(b.margin):b.margin<0?'Short by '+nfmt(-b.margin):'Right on the number'}"><i class="mz"></i><i class="mf ${b.margin>=0?'pos':'neg'}" style="left:${L}%;width:${W}%"></i><i class="mk" style="left:${pos}%"></i></div><div class="bt-cap"><span>Losing</span><span>${b.ml?(b.margin>0?'up by '+nfmt(b.margin):b.margin<0?'down by '+nfmt(-b.margin):'tied'):(b.margin>0?'covering by '+nfmt(b.margin):b.margin<0?'short by '+nfmt(-b.margin):'right on the number')}</span><span>Winning</span></div>`}
+  const line=b.line,cur=b.cur||0;const scale=Math.max(line,cur*1.04,0.5);const lp=line/scale*100,cp=Math.min(100,cur/scale*100);
+  const bad=b.side==='under'&&cur>line;const good=b.side==='over'&&cur>line;
+  return `<div class="sbar${good?' good':''}${bad?' bad':''}" role="img" aria-label="${cur} of ${line} ${esc(b.unit)}"><i class="sf" style="width:${cp}%"></i>${cur>line?`<i class="sl" style="left:${lp}%"></i>`:''}<i class="mk" style="left:${cp}%"></i></div>
+    <div class="bt-cap"><span><b>${nfmt(cur)}</b> ${b.td?'TD'+(cur===1?'':'s'):esc(b.unit)}</span><span>${b.side==='under'?'stay under':b.td?'need 1':'need'} ${b.td?'':nfmt(line)}${cur>line&&b.side==='over'?` · over by ${nfmt(cur-line)}`:''}${b.side==='under'&&cur<=line?` · ${nfmt(line-cur)} to spare`:''}</span></div>`}
+let btView='open';
+function renderBetCards(){const el=$('#bt-list');if(!el)return;lockLegs();
+  const open=BETS.filter(b=>b.status==='open'),done=BETS.filter(b=>b.status!=='open');
+  $$('#bt-tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.v===btView);b.querySelector('span').textContent=b.dataset.v==='open'?open.length:done.length});
+  const list=btView==='open'?open:done;
+  if(!list.length){el.innerHTML=`<div class="muted" style="font-size:13px;padding:10px 0">${btView==='open'?'No open bets. Tap <b>Start a Parlay</b> or <b>Single Bet</b> to track one.':'No settled bets yet.'}</div>`;return}
+  el.innerHTML=list.map(b=>{const ls=(b.legs&&b.legs.length?b.legs:[{desc:b.desc,odds:b.odds,s:null}]).map(l=>({l,r:!l.s&&b.status!=='open'?{st:b.status,txt:'Marked by you'}:legLive(l)}));
+    const anyLive=ls.some(x=>x.r.st==='live');const st=b.status!=='open'?b.status:anyLive?'live':ls.some(x=>x.r.st==='lost')?'lost':'open';
+    const hit=ls.filter(x=>x.r.st==='won').length;const toWin=b.stake*((b.payDec||amDec(b.odds))-1);
+    const pill={open:'Open',live:'Live',won:'Won',lost:'Lost',push:'Push'}[st];
+    return `<div class="bc st-${st}"><div class="bch"><div><b>${b.legs&&b.legs.length>1?`Parlay · ${b.legs.length} legs`:esc(b.type||'Bet')}</b> <span class="bpill ${st}">${st==='live'?'● ':''}${pill}</span></div>
+      <div class="bch-r"><span>${fmtAm(b.odds)}</span><span class="muted">$${(+b.stake).toFixed(2)} → ${b.status==='lost'?'<s>':''}$${toWin.toFixed(2)}${b.status==='lost'?'</s>':''}</span></div></div>
+      ${ls.length>1?`<div class="bprog" aria-label="${hit} of ${ls.length} legs hit">${ls.map(x=>`<i class="s-${x.r.st}${x.r.lean?' l-'+x.r.lean:''}"></i>`).join('')}</div><div class="muted" style="font-size:11.5px;margin:-2px 0 6px">${hit} of ${ls.length} hit${ls.filter(x=>x.r.st==='live').length?` · ${ls.filter(x=>x.r.st==='live').length} live`:''}</div>`:''}
+      ${ls.map(({l,r})=>`<div class="bleg s-${r.st}${r.lean?' l-'+r.lean:''}"><span class="lpi" role="img" aria-label="${({won:'Won',lost:'Lost',push:'Push',live:'Live',pend:'Not started',man:'Manual'})[r.st]}">${LPI[r.st]||'○'}</span><div class="bleg-b"><div class="bleg-t"><b>${esc(l.desc)}</b><span class="muted">${l.odds?fmtAm(l.odds):''}</span></div><div class="bleg-s">${esc(r.txt||'')}</div>${barHTML(r.bar,r.st)}</div></div>`).join('')}
+      <div class="bcf"><span class="muted">${new Date(b.at).toLocaleDateString([], {month:'short',day:'numeric'})} · Week ${b.wk}${b.manual&&b.status!=='open'?' · marked by you':''}</span><span>${b.status==='open'?`<button class="btn ghost sm" data-btmark="${b.id}:won">Won</button><button class="btn ghost sm" data-btmark="${b.id}:lost">Lost</button><button class="btn ghost sm" data-btmark="${b.id}:push">Push</button>`:`<button class="btn ghost sm" data-btmark="${b.id}:open">Reopen</button>`}<button class="btn ghost sm" data-btdel="${b.id}">Delete</button></span></div></div>`}).join('')}
+
 function renderTracker(){
   autoSettle();
   {const el=$('#bt-live');if(el){const live=LIVE&&Object.values(LIVE.g||{}).some(g=>g.st==='in');
-    el.innerHTML=LIVE&&liveWanted()?`${live?'<span style="color:var(--good)">●</span> Live scores':'Scores'} updated ${new Date(LIVE.at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} · refreshes every minute while this tab is open`:''}}
+    el.innerHTML=LIVE&&liveWanted()?`${live?'<span style="color:var(--good)">●</span> Live scores':'Scores'} updated ${new Date(LIVE.at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})} · refreshes every minute`:''}}
   const done=BETS.filter(b=>b.status!=='open');const won=done.filter(b=>b.status==='won').length,lost=done.filter(b=>b.status==='lost').length,push=done.filter(b=>b.status==='push').length;
   const staked=done.reduce((a,b)=>a+b.stake,0),profit=done.reduce((a,b)=>a+btProfit(b),0);const openN=BETS.length-done.length,openStake=BETS.filter(b=>b.status==='open').reduce((a,b)=>a+b.stake,0);
   const money=v=>(v<0?'-':'')+'$'+Math.abs(v).toFixed(2);
@@ -1514,7 +1758,7 @@ function renderTracker(){
     const mx=Math.max(1,...pts2),mn=Math.min(0,...pts2);const y=v=>T+ih-(v-mn)/(mx-mn||1)*ih,x=i=>L+iw*i/(pts2.length-1);
     $('#bt-chart').innerHTML=`<h3 style="font-size:12px">Profit over time</h3><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Cumulative profit"><line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="#2c3d52"/><text x="${L-6}" y="${y(mx)+4}" text-anchor="end" font-size="11" fill="#5d7189">${money(mx)}</text><text x="${L-6}" y="${y(mn)+4}" text-anchor="end" font-size="11" fill="#5d7189">${money(mn)}</text><path d="${pts2.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('')}" fill="none" stroke="${profit>=0?'#2f9e86':'#d9604f'}" stroke-width="2"/></svg>`}
   else $('#bt-chart').innerHTML='';
-  $('#bt-table').innerHTML=BETS.length?`<thead><tr><th class="l">Bet</th><th class="l">Type</th><th>Odds</th><th>Stake</th><th>Result</th><th>Profit</th><th></th></tr></thead><tbody>${BETS.map(b=>`<tr style="cursor:default"><td class="l"><b>${esc(b.desc)}</b><div class="muted" style="font-size:11.5px">Wk ${b.wk} · ${new Date(b.at).toLocaleDateString([], {month:'short',day:'numeric'})}${b.legs&&b.legs.length>1?' · '+b.legs.length+' legs':''}${!b.manual&&b.status==='open'?' · auto-settles':''}</div>${legsHTML(b)}</td><td class="l">${esc(b.type)}</td><td>${fmtAm(b.odds)}</td><td>$${b.stake}</td><td><select data-bt="${b.id}" aria-label="Result">${['open','won','lost','push'].map(s=>`<option value="${s}" ${b.status===s?'selected':''}>${s==='open'?'Open':s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></td><td class="${btProfit(b)>0?'up':btProfit(b)<0?'down':''}">${b.status==='open'?'—':money(btProfit(b))}</td><td><button class="btn ghost sm" data-btdel="${b.id}" aria-label="Delete bet">×</button></td></tr>`).join('')}</tbody>`:'';
+  renderBetCards();renderSlip();
 }
 
 // ---------- parlay builder ----------
@@ -1535,10 +1779,10 @@ function ladder(code,lo,hi){const out=[];if(code==='PYm'){for(let v=Math.ceil(lo
   const std=[5,10,15,20,25,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200];if(lo<10&&!std.includes(lo))out.push(lo);std.forEach(v=>{if(v>=lo&&v<=hi)out.push(v)});return out}
 function propIndex(){
   if(propIndex.c)return propIndex.c;const ou={},rows=[];
-  (window.FF_PROPS||'').trim().split('\n').filter(Boolean).forEach(l=>{const [gi,who,code,val]=l.split('|');rows.push({gi:+gi,who,code,val});if(!/m$|TT/.test(code))ou[gi+'|'+who+'|'+code]=+val});
+  (window.FF_PROPS||'').trim().split('\n').filter(Boolean).forEach(l=>{const [gi,who,code,val]=l.split('|');rows.push({gi:+gi,who,code,val});if(/^(PY|RY|CY|RC|PT)$/.test(code))ou[gi+'|'+who+'|'+code]=+val});
   return propIndex.c={rows,ou};
 }
-function gameCtx(gi){const g=PG[gi];if(!g)return null;const [a,hm,spread,soA,soH,ou,oo,uo]=g;const L=LINES.find(x=>x[0]===a&&x[1]===hm);if(gameDone(a,hm,L?L[2]:null)||(!L&&(window.FF_LINES||[]).some(x=>x[0]===a&&x[1]===hm)))return null;
+function gameCtx(gi){const g=PG[gi];if(!g)return null;const [a,hm,spread,soA,soH,ou,oo,uo]=g;const L=LINES.find(x=>x[0]===a&&x[1]===hm);if(L&&!slotOK(L[2]))return null;if(gameDone(a,hm,L?L[2]:null)||(!L&&(window.FF_LINES||[]).some(x=>x[0]===a&&x[1]===hm)))return null;
   const statM=0.5*(teamNet(hm)-teamNet(a))+1.5; // home margin from stats
   const mktM=-spread;const mM=.8*mktM+.2*statM;
   const ra=TPTS[a],rh=TPTS[hm];const sTot=ra&&rh?((ra[0]/ra[2]+rh[1]/rh[2])/2+(rh[0]/rh[2]+ra[1]/ra[2])/2):ou;const mT=.8*ou+.2*sTot;
@@ -1618,7 +1862,13 @@ function renderParlay(){
 $('#pl-out').addEventListener('click',e=>{if(!e.target.closest('#pl-track')||!parlay||!parlay.legs)return;const legs=parlay.legs.map(l=>({desc:l.label,odds:l.odds,s:legFromPool(l)}));btOpen({desc:`${legs.length}-leg parlay`,odds:decToAm(comboDec(parlay.legs)),type:'Parlay',legs})});
 $('#pl-out').addEventListener('change',e=>{const c=e.target.closest('[data-lock]');if(c){c.checked?plLocks.add(c.dataset.lock):plLocks.delete(c.dataset.lock)}});
 $('#pl-refresh').onclick=()=>{parlay=buildParlay();renderParlay()};
-['#pl-n','#pl-smart','#pl-types'].forEach(s=>$(s).addEventListener('change',()=>{parlay=buildParlay();renderParlay()}));
+// remember the parlay builder's choices on this device
+{const pt=store.get('plTypes',null);if(pt)$$('#pl-types [data-pt]').forEach(c=>{if(c.dataset.pt in pt)c.checked=!!pt[c.dataset.pt]});
+  const pn=store.get('plN',null);if(pn&&$(`#pl-n option[value="${pn}"]`))$('#pl-n').value=String(pn);
+  const ps=store.get('plSmart',null);if(ps!==null)$('#pl-smart').checked=!!ps}
+['#pl-n','#pl-smart','#pl-types'].forEach(s=>$(s).addEventListener('change',()=>{
+  const pt={};$$('#pl-types [data-pt]').forEach(c=>pt[c.dataset.pt]=c.checked);store.set('plTypes',pt);store.set('plN',+$('#pl-n').value);store.set('plSmart',$('#pl-smart').checked);
+  parlay=buildParlay();renderParlay()}));
 
 
 
@@ -2286,6 +2536,9 @@ const WN_ITEMS=[
  ['add','2027 College Prospects','In Draft Prep: the top 100 QB/RB/WR/TE prospects with school, height and weight. Tap a player to see the current NFL players with the most similar build.','2026-12-06T04:30:00Z'],
  ['add','Taxi Squad','In Start/Sit: rookies and 2nd-year players only (through their 2nd season). Taxi players are left out of your recommended lineup, and synced Sleeper taxi squads come in automatically.','2026-12-06T04:30:00Z'],
  ['add','Live Bet Tracking','In Betting: each leg of a tracked bet now shows its progress: won, lost, live (winning or losing) or not started, with the score, the margin or catches so far. Live scores refresh every minute during games.','2026-12-06T04:30:00Z'],
+ ['add','New Bet Tracker','In Betting: tap Start a Parlay or Single Bet, search any DraftKings line (game lines, player props, team totals, quarters and halves), add legs, enter your stake and track it. Each leg gets a live progress bar during games, like rushing yards against the line, and bets settle by themselves.','2026-12-20T07:00:00Z'],
+ ['add','Game-Time Filters','In Betting: choose 1 PM, 4 PM or Primetime games (Thursday, Sunday and Monday night plus special Wednesday, Friday and Saturday games). In the playoffs it switches to days: Saturday, Sunday and Monday in the Wild Card round, Saturday and Sunday after that, and goes away for the Super Bowl.','2026-12-13T16:10:00Z'],
+ ['chg','Betting Remembers Your Picks','The bet types you check in the parlay builder (moneyline, spreads, player stats O/U and the rest), the number of legs and Favor model value stay the way you left them, even after a refresh.','2026-12-13T16:10:00Z'],
  ['chg','Draft Picks Valued Properly','Trade now has a Value switch: Rest of Season (redraft) or Keeper / Dynasty. Keeper / Dynasty adds up each player\'s next 5 seasons with aging and prices picks as the player they usually become, so two 1sts for aging veterans now grades as the loss it is. It starts on Keeper / Dynasty for synced keeper and dynasty leagues.','2026-12-07T06:20:00Z'],
  ['add','Draft Picks in the Grader','Add draft picks to either side of the trade grader. Synced leagues list the real picks each team owns; otherwise pick a generic early, mid or late pick. Open in grader from the trade finder now brings the picks along.','2026-12-07T06:20:00Z'],
  ['add','Trade Fairness Slider','In Trade: a Lean slider next to Include draft picks sets how the suggested deals should lean, from Heavily Favors Me through Even Trade to Heavily Favors Them. Each deal also shows roughly how much more value one side gets.','2026-12-07T05:58:00Z'],

@@ -150,9 +150,16 @@ export async function buildPlayerData() {
 export async function buildBetData() {
   const ab = x => x === 'WSH' ? 'WAS' : x;
   const C = 'https://sports.core.api.espn.com/v2/sports/football/leagues/nfl';
-  const cur = await J('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard');
-  if (!cur.season || cur.season.type !== 2) { console.log('Not regular season — skipping betting data'); return null; }
-  const S = cur.season.year, W = cur.week.number;
+  let cur = await J('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard');
+  const post = cur.season && cur.season.type === 3;
+  if (!cur.season || (cur.season.type !== 2 && !post)) { console.log('Not regular or postseason — skipping betting data'); return null; }
+  const S = cur.season.year;
+  // playoffs: ESPN numbers them 1 Wild Card, 2 Divisional, 3 Conference, 4 Pro Bowl, 5 Super Bowl. Pro Bowl week shows the Super Bowl slate.
+  let PW = post ? cur.week.number : 0;
+  if (post && PW === 4) { PW = 5; cur = await J(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=3&week=5&dates=${S}`); }
+  const ROUND = post ? ({ 1: 'wc', 2: 'div', 3: 'conf', 5: 'sb' })[PW] : null;
+  const RW = post ? 18 : cur.week.number;          // regular-season weeks to total up team scoring
+  const W = post ? 18 + PW : cur.week.number;      // week number the site uses (playoffs continue past 18)
   // team ids + every rostered athlete's name in 32 calls
   const tl = await J(`${C}/seasons/${S}/teams?limit=40`);
   const teamIds = tl.items.map(i => i.$ref.match(/teams\/(\d+)/)[1]);
@@ -172,9 +179,10 @@ export async function buildBetData() {
   };
   // season scoring + this week's unplayed games
   const tr = {}, wk = [];
-  const boards = await pool(Array.from({ length: W }, (_, i) => i + 1), 4, w => w === W ? cur : J(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${w}&dates=${S}`));
+  const boards = await pool(Array.from({ length: RW }, (_, i) => i + 1), 4, w => (!post && w === W) ? cur : J(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${w}&dates=${S}`));
+  if (post) boards.push(cur);
   boards.forEach((sb, idx) => {
-    const w = idx + 1;
+    const w = post && idx === boards.length - 1 ? W : idx + 1;
     for (const e of sb.events) {
       const c = e.competitions[0]; const h = c.competitors.find(x => x.homeAway === 'home'), a = c.competitors.find(x => x.homeAway === 'away');
       if (c.status.type.completed) {
@@ -184,7 +192,7 @@ export async function buildBetData() {
   });
   // DraftKings game lines + prop lines
   const MAP = { 'Total Passing Yards (incl. overtime)': 'PY', 'Total Rushing Yards (incl. overtime)': 'RY', 'Total Receiving Yards (incl. overtime)': 'CY', 'Total Receptions (incl. overtime)': 'RC', 'Total Passing Touchdowns (incl. overtime)': 'PT', 'Passing Yards Milestones': 'PYm', 'Rushing Yards Milestones': 'RYm', 'Receiving Yards Milestones': 'CYm', 'Team Total Points': 'TT' };
-  const lines = [], pg = [], praw = [];
+  const lines = [], pg = [], praw = [], TYPES = {};
   await pool(wk, 4, async g => {
     try {
       const o = await J(`${C}/events/${g.id}/competitions/${g.id}/odds`);
@@ -194,7 +202,12 @@ export async function buildBetData() {
       const gi = pg.length; pg.push([g.a, g.h, d.spread, d.awayTeamOdds.spreadOdds, d.homeTeamOdds.spreadOdds, d.overUnder, d.overOdds, d.underOdds]);
       for (let p = 1; p <= 3; p++) {
         const pb = await J(`${C}/events/${g.id}/competitions/${g.id}/odds/100/propBets?limit=1000&page=${p}`);
-        for (const it of pb.items || []) { const c = MAP[it.type.name]; if (!c || !it.current || !it.current.target) continue; praw.push({ gi, c, ref: it.athlete && it.athlete.$ref, team: it.team && it.team.$ref, v: it.current.target.value }); }
+        // every market DraftKings lists through ESPN: known ones get short codes, the rest keep their name in FF_PROPTYPES
+        for (const it of pb.items || []) {
+          const nm = it.type && it.type.name; if (!nm || !it.current || !it.current.target || it.current.target.value == null) continue;
+          let c = MAP[nm]; if (!c) { c = 'X' + it.type.id; TYPES[c] = nm; }
+          praw.push({ gi, c, ref: it.athlete && it.athlete.$ref, team: it.team && it.team.$ref, v: it.current.target.value });
+        }
         if (p >= (pb.pageCount || 1)) break;
       }
     } catch (e) { console.warn('Game skipped:', g.a, '@', g.h, e.message); }
@@ -204,6 +217,7 @@ export async function buildBetData() {
     let who = null;
     if (r.ref) { const a = await athleteFromRef(r.ref); who = a && a[0]; }
     else if (r.team) who = tm[r.team.match(/teams\/(\d+)/)[1]];
+    else who = 'GAME'; // whole-game markets (quarter / half totals, overtime)
     if (!who) continue;
     const k = r.gi + '|' + who.replace(/[`|]/g, '') + '|' + r.c; (grp[k] = grp[k] || new Set()).add(r.v);
   }
@@ -222,11 +236,11 @@ export async function buildBetData() {
     }
     fut.push([ren(fx.name), rows]);
   }
-  console.log(`Betting: week ${W}, ${lines.length} DK game lines, ${props.length} prop lines, ${fut.length} futures markets`);
-  return 'window.FF_BETMETA = ' + JSON.stringify({ pulled: pulledNow(), week: W, source: 'DraftKings odds via ESPN odds feed' }) +
+  console.log(`Betting: ${ROUND ? ROUND + ' (week ' + W + ')' : 'week ' + W}, ${lines.length} DK game lines, ${props.length} prop lines, ${fut.length} futures markets`);
+  return 'window.FF_BETMETA = ' + JSON.stringify(Object.assign({ pulled: pulledNow(), week: W, source: 'DraftKings odds via ESPN odds feed' }, ROUND ? { round: ROUND } : {})) +
     ';\nwindow.FF_LINES = ' + JSON.stringify(lines) + ';\nwindow.FF_TEAMPTS = ' + JSON.stringify(tr) +
     ';\nwindow.FF_FUTURES = ' + JSON.stringify(fut) + ';\nwindow.FF_PROPGAMES = ' + JSON.stringify(pg) +
-    ';\nwindow.FF_PROPS = `' + props.join('\n') + '`;\n';
+    ';\nwindow.FF_PROPTYPES = ' + JSON.stringify(TYPES) + ';\nwindow.FF_PROPS = `' + props.join('\n') + '`;\n';
 }
 
 async function buildWeather(weeks, season, getJSON) {
