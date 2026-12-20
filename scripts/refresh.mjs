@@ -3,7 +3,7 @@
 // Run with Node 18+:  node scripts/refresh.mjs
 // Sources: Sleeper public API (stats/projections/rosters) and ESPN's public
 // odds feed (DraftKings = provider 100). Read-only — nothing is ever bet or posted.
-import { writeFile } from 'node:fs/promises';
+import { writeFile, readFile } from 'node:fs/promises';
 
 const OUT = new URL('../public/', import.meta.url);
 const P = ['QB', 'RB', 'WR', 'TE'];
@@ -178,7 +178,7 @@ export async function buildBetData() {
     return names[id];
   };
   // season scoring + this week's unplayed games
-  const tr = {}, wk = [];
+  const tr = {}, wk = [], live = [];
   const boards = await pool(Array.from({ length: RW }, (_, i) => i + 1), 4, w => (!post && w === W) ? cur : J(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${w}&dates=${S}`));
   if (post) boards.push(cur);
   boards.forEach((sb, idx) => {
@@ -188,6 +188,7 @@ export async function buildBetData() {
       if (c.status.type.completed) {
         for (const [t, f, ag] of [[ab(h.team.abbreviation), +h.score, +a.score], [ab(a.team.abbreviation), +a.score, +h.score]]) { tr[t] = tr[t] || [0, 0, 0]; tr[t][0] += f; tr[t][1] += ag; tr[t][2]++; }
       } else if (w === W && c.status.type.state === 'pre') wk.push({ id: e.id, a: ab(a.team.abbreviation), h: ab(h.team.abbreviation), date: e.date });
+      else if (w === W && c.status.type.state === 'in') live.push(ab(a.team.abbreviation) + '@' + ab(h.team.abbreviation));
     }
   });
   // DraftKings game lines + prop lines
@@ -224,6 +225,22 @@ export async function buildBetData() {
   const props = Object.entries(grp).map(([k, s]) => { const v = [...s].sort((a, b) => a - b); return k + '|' + (/m$|TT$/.test(k) ? v[0] + '-' + v[v.length - 1] : v.join(',')); });
   // alt lines: keep every rung of each milestone / team-total ladder too (code + 'L'), for the bet tracker's search
   Object.entries(grp).forEach(([k, st]) => { if (/m$|TT$/.test(k) && st.size > 1) props.push(k + 'L|' + [...st].sort((a, b) => a - b).join(',')); });
+  // games already under way: DraftKings' pregame lines are gone from the feed, so keep the ones from the last refresh
+  // (that's what bets were placed on, and the site's bet tracker still needs them)
+  if (live.length) {
+    try {
+      const prev = {}; new Function('window', await readFile(new URL('bet_data.js', OUT), 'utf8'))(prev);
+      if (prev.FF_BETMETA && prev.FF_BETMETA.week === W) {
+        for (const key of live) {
+          const [a, h] = key.split('@'); const L = (prev.FF_LINES || []).find(x => x[0] === a && x[1] === h); if (!L) continue;
+          lines.push(L); const ogi = (prev.FF_PROPGAMES || []).findIndex(x => x[0] === a && x[1] === h); if (ogi < 0) continue;
+          const gi = pg.length; pg.push(prev.FF_PROPGAMES[ogi]);
+          (prev.FF_PROPS || '').split('\n').forEach(l => { const i = l.indexOf('|'); if (l.slice(0, i) === String(ogi)) { const rest = l.slice(i + 1); props.push(gi + '|' + rest); const c = rest.split('|')[1]; if (c && c[0] === 'X' && prev.FF_PROPTYPES && prev.FF_PROPTYPES[c]) TYPES[c] = prev.FF_PROPTYPES[c]; } });
+        }
+        console.log('Kept pregame lines for games in progress:', live.join(', '));
+      }
+    } catch (e) { console.warn('Could not carry over in-progress games:', e.message); }
+  }
   // DraftKings futures
   const ren = s => s.replace('Pro Football (A)', 'AFC').replace('Pro Football (N)', 'NFC').replace(/\s+/g, ' ').replace(' - Winner', ' Winner').replace(/Division$/, 'Division Winner').replace('NFL - ', '');
   const f = await J(`${C}/seasons/${S}/futures?limit=100`);

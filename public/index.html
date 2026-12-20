@@ -1607,15 +1607,19 @@ function legDesc(s){if(!s)return '';const OU=s.side==='over'?'Over':'Under';
 // alt ladders: a whole number like 75 means "75+" (over 74.5); a half number is an over line as listed
 function altRungs(val,base){return String(val).split(',').map(Number).filter(v=>!isNaN(v)).sort((x,y)=>x-y).map(v=>Number.isInteger(v)?{lab:`${v}+`,odds:null,s:{...base,side:'over',line:v-.5,alt:1}}:{lab:`Over ${v}`,odds:null,s:{...base,side:'over',line:v}})}
 function altOU(val,base){const vs=String(val).split(',').map(Number).filter(v=>!isNaN(v)).sort((x,y)=>x-y);return [...vs.map(v=>({lab:`O ${v}`,odds:null,s:{...base,side:'over',line:v}})),...vs.map(v=>({lab:`U ${v}`,odds:null,s:{...base,side:'under',line:v}}))]}
-let MKC=null;
-function markets(){if(MKC)return MKC;const out=[];const PT=window.FF_PROPTYPES||{};const w=BM.week||CW;
+// the tracker keeps games that are under way (you may be logging a bet placed before kickoff, or a live bet); only finished games drop out
+function trkDone(a,h,kick){const w=BM.week||CW;const g=LIVE&&LIVE.w===w&&LIVE.g?LIVE.g[a+'@'+h]:null;if(g)return g.st==='post';
+  if(FIN[w]&&FIN[w][a+'@'+h])return true;const k=kick?Date.parse(kick):NaN;return !isNaN(k)&&Date.now()-k>4.5*3600e3}
+function trkStarted(kick){const k=kick?Date.parse(kick):NaN;return !isNaN(k)&&k<=Date.now()}
+let MKC=null,MKC_AT=0;
+function markets(){if(MKC&&Date.now()-MKC_AT<60000)return MKC;MKC_AT=Date.now();const out=[];const PT=window.FF_PROPTYPES||{};const w=BM.week||CW;
   const kickOf=(a,h)=>{const L=(window.FF_LINES||[]).find(x=>x[0]===a&&x[1]===h);return L?L[2]:null};
-  (window.FF_LINES||[]).forEach(L=>{const [a,h,kick,sp,ou,mlA,mlH]=L;if(gameDone(a,h,kick))return;const pg=PG.find(x=>x[0]===a&&x[1]===h)||[];const g={a,h,kick};
+  (window.FF_LINES||[]).forEach(L=>{const [a,h,kick,sp,ou,mlA,mlH]=L;if(trkDone(a,h,kick))return;const pg=PG.find(x=>x[0]===a&&x[1]===h)||[];const g={a,h,kick};
     out.push({cat:'game',g,who:'',mk:'Moneyline',sides:[{lab:`${a}`,odds:+mlA,s:{t:'ml',w,a,h,side:'A'}},{lab:`${h}`,odds:+mlH,s:{t:'ml',w,a,h,side:'H'}}]});
     if(sp!=null)out.push({cat:'game',g,who:'',mk:'Spread',sides:[{lab:`${a} ${fmtLn(-sp)}`,odds:pg[3]!=null?+pg[3]:null,s:{t:'sp',w,a,h,side:'A',line:-sp}},{lab:`${h} ${fmtLn(+sp)}`,odds:pg[4]!=null?+pg[4]:null,s:{t:'sp',w,a,h,side:'H',line:+sp}}]});
     if(ou!=null)out.push({cat:'game',g,who:'',mk:'Total points',sides:[{lab:`Over ${ou}`,odds:pg[6]!=null?+pg[6]:null,s:{t:'tot',w,a,h,side:'over',line:+ou}},{lab:`Under ${ou}`,odds:pg[7]!=null?+pg[7]:null,s:{t:'tot',w,a,h,side:'under',line:+ou}}]})});
   const ouPair=(base,line)=>[{lab:`Over ${line}`,odds:null,s:{...base,side:'over',line}},{lab:`Under ${line}`,odds:null,s:{...base,side:'under',line}}];
-  (window.FF_PROPS||'').trim().split('\n').filter(Boolean).forEach(l=>{const [gi,who,code,val]=l.split('|');const pg=PG[+gi];if(!pg)return;const a=pg[0],h=pg[1];const kick=kickOf(a,h);if(gameDone(a,h,kick))return;const g={a,h,kick};
+  (window.FF_PROPS||'').trim().split('\n').filter(Boolean).forEach(l=>{const [gi,who,code,val]=l.split('|');const pg=PG[+gi];if(!pg)return;const a=pg[0],h=pg[1];const kick=kickOf(a,h);if(trkDone(a,h,kick))return;const g={a,h,kick};
     const v=parseFloat(String(val).split(',')[0]);if(isNaN(v))return;
     if(PCODE[code]){out.push({cat:'player',g,who,mk:PSTAT[PCODE[code]],sides:ouPair({t:'ps',w,a,h,who,team:teamOfName(who),k:PCODE[code]},v)});return}
     if(code==='TT'){const vs=String(val).split('-').map(Number).filter(x=>!isNaN(x));const mid=vs.length>1?Math.round((vs[0]+vs[vs.length-1]))/2:vs[0];out.push({cat:'team',g,who,mk:'Team total points',alt:1,sides:ouPair({t:'tt',w,a,h,team:who},mid)});return}
@@ -1668,7 +1672,7 @@ function renderSlipResults(){const q=($('#bs-q').value||'').trim().toLowerCase()
   let list=all.filter(m=>(bsCat==='all'||m.cat===bsCat)&&toks.every(t=>m.q.includes(t)));
   if(!q&&bsCat==='all')list=list.filter(m=>m.cat==='game');
   const n=list.length;list=list.slice(0,40);
-  el.innerHTML=(list.map((m,i)=>`<div class="bsr"><div class="bsr-t"><b>${m.who?esc(m.who):esc(m.g.a+' @ '+m.g.h)}</b> <span class="muted">${esc(m.mk)}${m.who?` · ${esc(m.g.a)} @ ${esc(m.g.h)}`:''}${m.g.kick?' · '+new Date(m.g.kick).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}):''}</span></div>
+  el.innerHTML=(list.map((m,i)=>`<div class="bsr"><div class="bsr-t"><b>${m.who?esc(m.who):esc(m.g.a+' @ '+m.g.h)}</b> <span class="muted">${esc(m.mk)}${m.who?` · ${esc(m.g.a)} @ ${esc(m.g.h)}`:''}${m.g.kick?(trkStarted(m.g.kick)?' · <span style="color:var(--warn)">● in progress</span>':' · '+new Date(m.g.kick).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'})):''}</span></div>
      <div class="bsr-s">${m.sides.map((sd,j)=>`<button class="btn ghost sm" data-bsadd="${all.indexOf(m)}:${j}">${esc(sd.lab)}${sd.odds!=null?` <span class="muted">${fmtAm(sd.odds)}</span>`:''}</button>`).join('')}</div></div>`).join('')||`<div class="muted" style="font-size:13px">Nothing matches “${esc(q)}”. Try a last name or team (like “Henry” or “BAL”), or build a custom leg below.</div>`)
     +(n>40?`<div class="muted" style="font-size:12px;margin-top:6px">Showing 40 of ${n}. Keep typing to narrow it down.</div>`:'')
     +(!q&&bsCat==='all'?'<div class="muted" style="font-size:12px;margin-top:6px">Showing game lines. Type a player or team to find props.</div>':'')}
@@ -2550,6 +2554,7 @@ const WN_ITEMS=[
  ['add','2027 College Prospects','In Draft Prep: the top 100 QB/RB/WR/TE prospects with school, height and weight. Tap a player to see the current NFL players with the most similar build.','2026-12-06T04:30:00Z'],
  ['add','Taxi Squad','In Start/Sit: rookies and 2nd-year players only (through their 2nd season). Taxi players are left out of your recommended lineup, and synced Sleeper taxi squads come in automatically.','2026-12-06T04:30:00Z'],
  ['add','Live Bet Tracking','In Betting: each leg of a tracked bet now shows its progress: won, lost, live (winning or losing) or not started, with the score, the margin or catches so far. Live scores refresh every minute during games.','2026-12-06T04:30:00Z'],
+ ['chg','Track Games Already Under Way','The bet tracker\'s search now keeps games that have kicked off, marked in progress, so you can still log a bet you placed before kickoff. Games only drop out once they\'re final.','2026-12-20T18:20:00Z'],
  ['add','Alt Lines in the Bet Tracker','Search a player in the bet tracker and you\'ll also see DraftKings\' alt ladders, like 50+, 75+ and 100+ rush yards, plus alt team totals. Search "alt" to see only alt lines. Custom legs can be alt lines too: pick At least and type 75 for 75+.','2026-12-20T17:45:00Z'],
  ['add','New Bet Tracker','In Betting: tap Start a Parlay or Single Bet, search any DraftKings line (game lines, player props, team totals, quarters and halves), add legs, enter your stake and track it. Each leg gets a live progress bar during games, like rushing yards against the line, and bets settle by themselves.','2026-12-20T07:00:00Z'],
  ['add','Game-Time Filters','In Betting: choose 1 PM, 4 PM or Primetime games (Thursday, Sunday and Monday night plus special Wednesday, Friday and Saturday games). In the playoffs it switches to days: Saturday, Sunday and Monday in the Wild Card round, Saturday and Sunday after that, and goes away for the Super Bowl.','2026-12-13T16:10:00Z'],
