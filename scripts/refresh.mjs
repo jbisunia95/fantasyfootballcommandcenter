@@ -222,6 +222,8 @@ export async function buildBetData() {
     const k = r.gi + '|' + who.replace(/[`|]/g, '') + '|' + r.c; (grp[k] = grp[k] || new Set()).add(r.v);
   }
   const props = Object.entries(grp).map(([k, s]) => { const v = [...s].sort((a, b) => a - b); return k + '|' + (/m$|TT$/.test(k) ? v[0] + '-' + v[v.length - 1] : v.join(',')); });
+  // alt lines: keep every rung of each milestone / team-total ladder too (code + 'L'), for the bet tracker's search
+  Object.entries(grp).forEach(([k, st]) => { if (/m$|TT$/.test(k) && st.size > 1) props.push(k + 'L|' + [...st].sort((a, b) => a - b).join(',')); });
   // DraftKings futures
   const ren = s => s.replace('Pro Football (A)', 'AFC').replace('Pro Football (N)', 'NFC').replace(/\s+/g, ' ').replace(' - Winner', ' Winner').replace(/Division$/, 'Division Winner').replace('NFL - ', '');
   const f = await J(`${C}/seasons/${S}/futures?limit=100`);
