@@ -660,8 +660,8 @@ input:focus,select:focus{border-color:var(--accent)}
               <div class="bs-cf">
                 <label>Bet<select id="bc-kind"><option value="ry">Rush yds</option><option value="cy">Rec yds</option><option value="ryc">Rush + rec yds</option><option value="rc">Receptions</option><option value="py">Pass yds</option><option value="pt">Pass TDs</option><option value="pc">Completions</option><option value="pa">Pass attempts</option><option value="pi">Interceptions</option><option value="ra">Rush attempts</option><option value="td">Anytime TD</option><option value="other">Something else (mark it yourself)</option></select></label>
                 <label class="bc-p">Player<input type="text" id="bc-who" list="bc-players" placeholder="Player name" autocomplete="off"></label>
-                <label class="bc-p bc-ou">Side<select id="bc-side"><option value="over">Over</option><option value="under">Under</option></select></label>
-                <label class="bc-p bc-ou">Line<input type="number" id="bc-line" step="0.5" placeholder="49.5"></label>
+                <label class="bc-p bc-ou">Side<select id="bc-side"><option value="over">Over</option><option value="under">Under</option><option value="alt">At least (alt line)</option></select></label>
+                <label class="bc-p bc-ou"><span id="bc-line-l">Line</span><input type="number" id="bc-line" step="0.5" placeholder="49.5"></label>
                 <label class="bc-o" hidden>Describe it<input type="text" id="bc-desc" placeholder="e.g. Chiefs to score first"></label>
                 <label>Odds<input type="number" id="bc-odds" placeholder="-110"></label>
                 <button class="btn sm" id="bc-add" type="button">Add leg</button>
@@ -1573,6 +1573,7 @@ $('#bs-stake').addEventListener('input',e=>{SLIP.stake=e.target.value;saveSlip()
 $('#bs-track').onclick=slipTrack;
 $('#bc-kind').addEventListener('change',e=>{const k=e.target.value;$$('.bc-p').forEach(x=>x.hidden=k==='other');$$('.bc-ou').forEach(x=>x.hidden=k==='other'||k==='td');$('.bc-o').hidden=k!=='other'});
 $('#bc-add').onclick=customLeg;
+$('#bc-side').addEventListener('change',e=>{const alt=e.target.value==='alt';$('#bc-line-l').textContent=alt?'At least':'Line';$('#bc-line').placeholder=alt?'75':'49.5';$('#bc-line').step=alt?'1':'0.5'});
 $('#bc-players').innerHTML=PLAYERS.filter(p=>p.gp>0).map(p=>`<option value="${esc(p.name)}">${p.pos} · ${p.team}</option>`).join('');
 segBind('#bt-tabs',v=>{btView=v;renderBetCards()});
 $('#bt-list').addEventListener('click',e=>{const m=e.target.closest('[data-btmark]');if(m){const [id,st]=m.dataset.btmark.split(':');const b=BETS.find(x=>x.id===id);if(!b)return;b.status=st;b.manual=st!=='open';b.settledAt=st==='open'?null:Date.now();if(st==='won'&&!b.payDec)b.payDec=amDec(b.odds);store.set('bets',BETS);renderTracker();return}
@@ -1681,9 +1682,10 @@ function slipTrack(){if(!SLIP||!SLIP.legs.length)return;const stake=+SLIP.stake;
 function customLeg(){const kind=$('#bc-kind').value;const odds=+$('#bc-odds').value||-110;
   if(kind==='other'){const d=$('#bc-desc').value.trim();if(!d)return;if(!SLIP)SLIP={type:'parlay',legs:[],price:'',stake:''};SLIP.legs.push({desc:d,odds,est:false,s:null});saveSlip();renderSlip();$('#bc-desc').value='';return}
   const name=$('#bc-who').value.trim();const p=PLAYERS.find(x=>x.name.toLowerCase()===name.toLowerCase());const line=+$('#bc-line').value;
-  if(!p||(kind!=='td'&&!(line>=0))){$('#bc-msg').textContent=!p?'Pick a player from the list.':'Enter a line, like 49.5.';return}$('#bc-msg').textContent='';
+  if(!p||(kind!=='td'&&!(line>=0))){$('#bc-msg').textContent=!p?'Pick a player from the list.':$('#bc-side').value==='alt'?'Enter the number you need, like 75 for 75+.':'Enter a line, like 49.5.';return}$('#bc-msg').textContent='';
   const L=(window.FF_LINES||[]).find(x=>x[0]===p.team||x[1]===p.team);const w=BM.week||CW;
-  const s={t:'ps',w,a:L?L[0]:p.team,h:L?L[1]:p.team,who:p.name,team:p.team,k:kind==='td'?'td':kind,side:kind==='td'?'over':$('#bc-side').value,line:kind==='td'?.5:line};
+  const sd=$('#bc-side').value,alt=kind!=='td'&&sd==='alt';
+  const s={t:'ps',w,a:L?L[0]:p.team,h:L?L[1]:p.team,who:p.name,team:p.team,k:kind==='td'?'td':kind,side:kind==='td'||alt?'over':sd,line:kind==='td'?.5:alt?(Number.isInteger(line)?line-.5:line):line,...(alt&&Number.isInteger(line)?{alt:1}:{})};
   if(!SLIP)SLIP={type:'parlay',legs:[],price:'',stake:''};if(SLIP.type==='single')SLIP.legs=[];SLIP.legs.push({desc:legDesc(s),odds,est:false,s});saveSlip();renderSlip()}
 // ---------- live progress for any leg ----------
 const BAR_STAT=s=>s.t==='ps'||s.t==='rec'||s.t==='tot'||s.t==='tt'||(s.t==='per'&&s.m==='tot');
@@ -2548,7 +2550,7 @@ const WN_ITEMS=[
  ['add','2027 College Prospects','In Draft Prep: the top 100 QB/RB/WR/TE prospects with school, height and weight. Tap a player to see the current NFL players with the most similar build.','2026-12-06T04:30:00Z'],
  ['add','Taxi Squad','In Start/Sit: rookies and 2nd-year players only (through their 2nd season). Taxi players are left out of your recommended lineup, and synced Sleeper taxi squads come in automatically.','2026-12-06T04:30:00Z'],
  ['add','Live Bet Tracking','In Betting: each leg of a tracked bet now shows its progress: won, lost, live (winning or losing) or not started, with the score, the margin or catches so far. Live scores refresh every minute during games.','2026-12-06T04:30:00Z'],
- ['add','Alt Lines in the Bet Tracker','Search a player in the bet tracker and you\'ll also see DraftKings\' alt ladders, like 50+, 75+ and 100+ rush yards, plus alt team totals. Search "alt" to see only alt lines.','2026-12-20T17:45:00Z'],
+ ['add','Alt Lines in the Bet Tracker','Search a player in the bet tracker and you\'ll also see DraftKings\' alt ladders, like 50+, 75+ and 100+ rush yards, plus alt team totals. Search "alt" to see only alt lines. Custom legs can be alt lines too: pick At least and type 75 for 75+.','2026-12-20T17:45:00Z'],
  ['add','New Bet Tracker','In Betting: tap Start a Parlay or Single Bet, search any DraftKings line (game lines, player props, team totals, quarters and halves), add legs, enter your stake and track it. Each leg gets a live progress bar during games, like rushing yards against the line, and bets settle by themselves.','2026-12-20T07:00:00Z'],
  ['add','Game-Time Filters','In Betting: choose 1 PM, 4 PM or Primetime games (Thursday, Sunday and Monday night plus special Wednesday, Friday and Saturday games). In the playoffs it switches to days: Saturday, Sunday and Monday in the Wild Card round, Saturday and Sunday after that, and goes away for the Super Bowl.','2026-12-13T16:10:00Z'],
  ['chg','Betting Remembers Your Picks','The bet types you check in the parlay builder (moneyline, spreads, player stats O/U and the rest), the number of legs and Favor model value stay the way you left them, even after a refresh.','2026-12-13T16:10:00Z'],
