@@ -205,9 +205,11 @@ export async function buildBetData() {
         const pb = await J(`${C}/events/${g.id}/competitions/${g.id}/odds/100/propBets?limit=1000&page=${p}`);
         // every market DraftKings lists through ESPN: known ones get short codes, the rest keep their name in FF_PROPTYPES
         for (const it of pb.items || []) {
-          const nm = it.type && it.type.name; if (!nm || !it.current || !it.current.target || it.current.target.value == null) continue;
+          const nm = it.type && it.type.name; if (!nm || !it.current) continue;
+          // yes/no scorer markets (first TD, anytime TD) may carry no number: keep them as 'Y'
+          const tv = it.current.target && it.current.target.value != null ? it.current.target.value : (/touchdown|td scorer/i.test(nm) ? 'Y' : null); if (tv == null) continue;
           let c = MAP[nm]; if (!c) { c = 'X' + it.type.id; TYPES[c] = nm; }
-          praw.push({ gi, c, ref: it.athlete && it.athlete.$ref, team: it.team && it.team.$ref, v: it.current.target.value });
+          praw.push({ gi, c, ref: it.athlete && it.athlete.$ref, team: it.team && it.team.$ref, v: tv });
         }
         if (p >= (pb.pageCount || 1)) break;
       }

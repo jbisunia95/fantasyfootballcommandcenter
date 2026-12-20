@@ -658,7 +658,7 @@ input:focus,select:focus{border-color:var(--accent)}
             <div id="bs-res" class="bs-res" aria-live="polite"></div>
             <details class="bs-cust"><summary>Can't find it? Add a custom leg</summary>
               <div class="bs-cf">
-                <label>Bet<select id="bc-kind"><option value="ry">Rush yds</option><option value="cy">Rec yds</option><option value="ryc">Rush + rec yds</option><option value="rc">Receptions</option><option value="py">Pass yds</option><option value="pt">Pass TDs</option><option value="pc">Completions</option><option value="pa">Pass attempts</option><option value="pi">Interceptions</option><option value="ra">Rush attempts</option><option value="td">Anytime TD</option><option value="other">Something else (mark it yourself)</option></select></label>
+                <label>Bet<select id="bc-kind"><option value="ry">Rush yds</option><option value="cy">Rec yds</option><option value="ryc">Rush + rec yds</option><option value="rc">Receptions</option><option value="py">Pass yds</option><option value="pt">Pass TDs</option><option value="pc">Completions</option><option value="pa">Pass attempts</option><option value="pi">Interceptions</option><option value="ra">Rush attempts</option><option value="td">Anytime TD</option><option value="td2">2+ TDs</option><option value="td3">3+ TDs</option><option value="ftd">First TD scorer</option><option value="other">Something else (mark it yourself)</option></select></label>
                 <label class="bc-p">Player<input type="text" id="bc-who" list="bc-players" placeholder="Player name" autocomplete="off"></label>
                 <label class="bc-p bc-ou">Side<select id="bc-side"><option value="over">Over</option><option value="under">Under</option><option value="alt">At least (alt line)</option></select></label>
                 <label class="bc-p bc-ou"><span id="bc-line-l">Line</span><input type="number" id="bc-line" step="0.5" placeholder="49.5"></label>
@@ -1548,7 +1548,7 @@ async function pullLive(){if(liveOff||!/^https?:$/.test(location.protocol))retur
 function liveWanted(){return BETS.some(b=>b.status==='open'&&(b.legs||[]).some(l=>l.s))}
 setInterval(()=>{const v=document.getElementById('v-betting');if(document.visibilityState==='visible'&&v&&v.offsetParent!==null&&liveWanted())pullLive()},60000);
 function autoSettle(){let ch=false;if(typeof lockLegs==='function')lockLegs();
-  BETS.forEach(b=>{if(b.status!=='open'||b.manual)return;const rs=(b.legs||[]).map(l=>!l.s?null:l.s.res||(['ps','per','ot'].includes(l.s.t)?null:settleLeg(l.s)));if(!rs.length)return;
+  BETS.forEach(b=>{if(b.status!=='open'||b.manual)return;const rs=(b.legs||[]).map(l=>!l.s?null:l.s.res||(['ps','per','ot','ftd'].includes(l.s.t)?null:settleLeg(l.s)));if(!rs.length)return;
     if(rs.includes('lost')){b.status='lost';b.settledAt=Date.now();ch=true;return}
     if(rs.every(r=>r==='won'||r==='push')){if(rs.every(r=>r==='push'))b.status='push';else{b.status='won';const dec=(b.legs||[]).reduce((a,l,i)=>a*(rs[i]==='push'?1:amDec(l.odds)),1);b.payDec=b.legs.length>1?dec:amDec(b.odds)}b.settledAt=Date.now();ch=true}});
   if(ch)store.set('bets',BETS)}
@@ -1571,7 +1571,7 @@ $('#bs-price').addEventListener('input',e=>{const v=e.target.value.trim();SLIP.p
 $('#bs-stake').addEventListener('input',e=>{SLIP.stake=e.target.value;saveSlip();const am=slipOdds(),st=+SLIP.stake||0;
   $('#bs-win').textContent=am&&st?`To win $${(st*(amDec(am)-1)).toFixed(2)} · payout $${(st*amDec(am)).toFixed(2)}`:'Enter a stake to see the payout';$('#bs-track').disabled=!(SLIP.legs.length&&st>0)});
 $('#bs-track').onclick=slipTrack;
-$('#bc-kind').addEventListener('change',e=>{const k=e.target.value;$$('.bc-p').forEach(x=>x.hidden=k==='other');$$('.bc-ou').forEach(x=>x.hidden=k==='other'||k==='td');$('.bc-o').hidden=k!=='other'});
+$('#bc-kind').addEventListener('change',e=>{const k=e.target.value;$$('.bc-p').forEach(x=>x.hidden=k==='other');$$('.bc-ou').forEach(x=>x.hidden=k==='other'||/^(td|td2|td3|ftd)$/.test(k));$('.bc-o').hidden=k!=='other'});
 $('#bc-add').onclick=customLeg;
 $('#bc-side').addEventListener('change',e=>{const alt=e.target.value==='alt';$('#bc-line-l').textContent=alt?'At least':'Line';$('#bc-line').placeholder=alt?'75':'49.5';$('#bc-line').step=alt?'1':'0.5'});
 $('#bc-players').innerHTML=PLAYERS.filter(p=>p.gp>0).map(p=>`<option value="${esc(p.name)}">${p.pos} · ${p.team}</option>`).join('');
@@ -1585,6 +1585,11 @@ $('#bt-csv').onclick=()=>{const rows=[['Date','Week','Bet','Type','Odds','Stake'
 const PSTAT={py:'pass yds',pt:'pass TDs',pc:'completions',pa:'pass attempts',pi:'interceptions',ry:'rush yds',ra:'rush attempts',rt:'rush TDs',cy:'rec yds',rc:'receptions',ct:'rec TDs',ryc:'rush + rec yds',td:'TDs (rush + rec)'};
 const PCODE={PY:'py',RY:'ry',CY:'cy',RC:'rc',PT:'pt'};
 const PER_N={Q1:'1st Quarter',Q2:'2nd Quarter',Q3:'3rd Quarter',Q4:'4th Quarter',H1:'1st Half'};
+// touchdown scorer markets: first TD, anytime, 2+ / 3+ (multi TD)
+function tdKind(n){n=n.toLowerCase();if(/team|game|quarter|half/.test(n))return null;if(/first (touchdown|td)/.test(n))return {ftd:1};if(/last (touchdown|td)/.test(n))return null;
+  let m=n.match(/(\d)\s*\+\s*(rushing \+ receiving |rush \+ rec )?(touchdowns|tds)|to score (\d)\s*\+|(two|three) or more (touchdowns|tds)/);if(m){const k=+(m[1]||m[4])||(m[5]==='two'?2:3);return {line:k-.5}}
+  if(/anytime (touchdown|td)/.test(n))return {line:.5};if(/(rushing \+ receiving |total )?touchdowns? scored|player touchdowns/.test(n))return {ou:1};return null}
+const tdLab=l=>l<=.5?'Anytime':`${Math.round(l+.5)}+ TDs`;
 function statFromName(n){n=n.toLowerCase();if(/milestone|longest|first|last|quarter|half|team|game|alt/.test(n))return null;
   if(/rushing \+ receiving yards|rush \+ rec/.test(n))return 'ryc';
   if(/anytime touchdown|anytime td/.test(n))return 'td';
@@ -1601,7 +1606,8 @@ function legDesc(s){if(!s)return '';const OU=s.side==='over'?'Over':'Under';
   if(s.t==='tot')return `${s.a} @ ${s.h} ${OU} ${s.line}`;
   if(s.t==='tt')return `${s.team} team total ${OU} ${s.line}`;
   if(s.t==='rec')return `${s.who} ${OU} ${s.line} receptions`;
-  if(s.t==='ps')return s.k==='td'?`${s.who} anytime TD`:(s.side==='over'&&Math.abs(s.line%1)===.5&&s.line>=10&&s.alt)?`${s.who} ${s.line+.5}+ ${PSTAT[s.k]}`:`${s.who} ${OU} ${s.line} ${PSTAT[s.k]}`;
+  if(s.t==='ftd')return `${s.who} first TD scorer`;
+  if(s.t==='ps')return s.k==='td'?(s.side==='under'?`${s.who} Under ${s.line} TDs`:s.line<=.5?`${s.who} anytime TD`:`${s.who} ${Math.round(s.line+.5)}+ TDs`):(s.side==='over'&&Math.abs(s.line%1)===.5&&s.line>=10&&s.alt)?`${s.who} ${s.line+.5}+ ${PSTAT[s.k]}`:`${s.who} ${OU} ${s.line} ${PSTAT[s.k]}`;
   if(s.t==='per'){const pn=PER_N[s.per];if(s.m==='tot')return `${s.a} @ ${s.h} ${pn} ${OU} ${s.line}`;if(s.m==='ml')return `${s.team} ${pn} moneyline`;return `${s.team} ${fmtLn(s.line)} (${pn})`}
   if(s.t==='ot')return `Overtime: ${s.side==='yes'?'Yes':'No'}`;return ''}
 // alt ladders: a whole number like 75 means "75+" (over 74.5); a half number is an over line as listed
@@ -1620,13 +1626,20 @@ function markets(){if(MKC&&Date.now()-MKC_AT<60000)return MKC;MKC_AT=Date.now();
     if(ou!=null)out.push({cat:'game',g,who:'',mk:'Total points',sides:[{lab:`Over ${ou}`,odds:pg[6]!=null?+pg[6]:null,s:{t:'tot',w,a,h,side:'over',line:+ou}},{lab:`Under ${ou}`,odds:pg[7]!=null?+pg[7]:null,s:{t:'tot',w,a,h,side:'under',line:+ou}}]})});
   const ouPair=(base,line)=>[{lab:`Over ${line}`,odds:null,s:{...base,side:'over',line}},{lab:`Under ${line}`,odds:null,s:{...base,side:'under',line}}];
   (window.FF_PROPS||'').trim().split('\n').filter(Boolean).forEach(l=>{const [gi,who,code,val]=l.split('|');const pg=PG[+gi];if(!pg)return;const a=pg[0],h=pg[1];const kick=kickOf(a,h);if(trkDone(a,h,kick))return;const g={a,h,kick};
-    const v=parseFloat(String(val).split(',')[0]);if(isNaN(v))return;
+    const v=parseFloat(String(val).split(',')[0]);if(isNaN(v)&&!/touchdown|td scorer/i.test((window.FF_PROPTYPES||{})[code]||''))return;
     if(PCODE[code]){out.push({cat:'player',g,who,mk:PSTAT[PCODE[code]],sides:ouPair({t:'ps',w,a,h,who,team:teamOfName(who),k:PCODE[code]},v)});return}
     if(code==='TT'){const vs=String(val).split('-').map(Number).filter(x=>!isNaN(x));const mid=vs.length>1?Math.round((vs[0]+vs[vs.length-1]))/2:vs[0];out.push({cat:'team',g,who,mk:'Team total points',alt:1,sides:ouPair({t:'tt',w,a,h,team:who},mid)});return}
     if(/^(PY|RY|CY)mL$/.test(code)){const k=PCODE[code.slice(0,2)];out.push({cat:'player',g,who,mk:'Alt '+PSTAT[k],alt:1,sides:altRungs(val,{t:'ps',w,a,h,who,team:teamOfName(who),k})});return}
     if(code==='TTL'){out.push({cat:'team',g,who,mk:'Alt team total points',alt:1,sides:altOU(val,{t:'tt',w,a,h,team:who})});return}
     if(/m$/.test(code))return; // squashed milestone range: the full ladder comes in its own 'mL' line
     const nm=PT[code];if(!nm)return;
+    const tk=who!=='GAME'&&who.length>3?tdKind(nm):null;
+    if(tk){const base={t:'ps',w,a,h,who,team:teamOfName(who),k:'td'};
+      if(tk.ftd){out.push({cat:'player',g,who,mk:'First TD scorer',sides:[{lab:'Yes',odds:null,s:{t:'ftd',w,a,h,who,team:teamOfName(who)}}]});return}
+      const vs=String(val).split(',').map(Number).filter(x=>!isNaN(x));
+      if(tk.ou){out.push({cat:'player',g,who,mk:'Touchdowns',sides:ouPair(base,vs[0]||.5)});return}
+      const lines=(vs.length?vs:[tk.line]).map(x=>x>=1&&Number.isInteger(x)?x-.5:x);const ls=[...new Set([tk.line,...(vs.length>1?lines:[])])].sort((x,y)=>x-y);
+      out.push({cat:'player',g,who,mk:ls.length>1?'Touchdowns':ls[0]<=.5?'Anytime TD':tdLab(ls[0]),sides:ls.map(l=>({lab:ls.length>1?tdLab(l):'Yes',odds:null,s:{...base,side:'over',line:l}}))});return}
     if(/alt|milestone/i.test(nm)&&who!=='GAME'&&who.length>3){const ak=statFromName(nm.replace(/alternate|alt\.?|milestones?/gi,' '));if(ak&&ak!=='td'){out.push({cat:'player',g,who,mk:'Alt '+PSTAT[ak],alt:1,sides:altRungs(val,{t:'ps',w,a,h,who,team:teamOfName(who),k:ak})});return}}
     const k=statFromName(nm),pr=perFromName(nm);
     if(k&&who!=='GAME'&&who.length>3){if(k==='td')out.push({cat:'player',g,who,mk:'Anytime TD',sides:[{lab:'Yes',odds:null,s:{t:'ps',w,a,h,who,team:teamOfName(who),k:'td',side:'over',line:.5}}]});else out.push({cat:'player',g,who,mk:PSTAT[k],sides:ouPair({t:'ps',w,a,h,who,team:teamOfName(who),k},v)});return}
@@ -1678,7 +1691,7 @@ function renderSlipResults(){const q=($('#bs-q').value||'').trim().toLowerCase()
     +(!q&&bsCat==='all'?'<div class="muted" style="font-size:12px;margin-top:6px">Showing game lines. Type a player or team to find props.</div>':'')}
 function slipTrack(){if(!SLIP||!SLIP.legs.length)return;const stake=+SLIP.stake;if(!(stake>0))return;const am=slipOdds();
   const legs=SLIP.legs.map(l=>({desc:l.desc,odds:+l.odds,s:l.s}));const single=legs.length===1;
-  const type=single?({ml:'Moneyline',sp:'Spread',tot:'Total',tt:'Team total',ps:'Player prop',rec:'Player prop',per:'Quarter / half',ot:'Game prop'}[legs[0].s&&legs[0].s.t]||'Other'):'Parlay';
+  const type=single?({ml:'Moneyline',sp:'Spread',tot:'Total',tt:'Team total',ps:'Player prop',rec:'Player prop',per:'Quarter / half',ot:'Game prop',ftd:'First TD scorer'}[legs[0].s&&legs[0].s.t]||'Other'):'Parlay';
   BETS.unshift({id:Date.now().toString(36),at:Date.now(),wk:BM.week||CW,desc:single?legs[0].desc:`${legs.length}-leg parlay`,type,odds:am,stake,status:'open',legs,manual:false,v:2});
   store.set('bets',BETS);SLIP=null;saveSlip();btView='open';renderSlip();renderTracker();if(liveWanted())pullLive();
   $('#bt-list').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -1686,9 +1699,11 @@ function slipTrack(){if(!SLIP||!SLIP.legs.length)return;const stake=+SLIP.stake;
 function customLeg(){const kind=$('#bc-kind').value;const odds=+$('#bc-odds').value||-110;
   if(kind==='other'){const d=$('#bc-desc').value.trim();if(!d)return;if(!SLIP)SLIP={type:'parlay',legs:[],price:'',stake:''};SLIP.legs.push({desc:d,odds,est:false,s:null});saveSlip();renderSlip();$('#bc-desc').value='';return}
   const name=$('#bc-who').value.trim();const p=PLAYERS.find(x=>x.name.toLowerCase()===name.toLowerCase());const line=+$('#bc-line').value;
-  if(!p||(kind!=='td'&&!(line>=0))){$('#bc-msg').textContent=!p?'Pick a player from the list.':$('#bc-side').value==='alt'?'Enter the number you need, like 75 for 75+.':'Enter a line, like 49.5.';return}$('#bc-msg').textContent='';
+  const isTD=/^(td|td2|td3|ftd)$/.test(kind);if(!p||(!isTD&&!(line>=0))){$('#bc-msg').textContent=!p?'Pick a player from the list.':$('#bc-side').value==='alt'?'Enter the number you need, like 75 for 75+.':'Enter a line, like 49.5.';return}$('#bc-msg').textContent='';
   const L=(window.FF_LINES||[]).find(x=>x[0]===p.team||x[1]===p.team);const w=BM.week||CW;
-  const sd=$('#bc-side').value,alt=kind!=='td'&&sd==='alt';
+  const sd=$('#bc-side').value,alt=!isTD&&sd==='alt';
+  if(kind==='ftd'||kind==='td2'||kind==='td3'){const s=kind==='ftd'?{t:'ftd',w,a:L?L[0]:p.team,h:L?L[1]:p.team,who:p.name,team:p.team}:{t:'ps',w,a:L?L[0]:p.team,h:L?L[1]:p.team,who:p.name,team:p.team,k:'td',side:'over',line:kind==='td2'?1.5:2.5};
+    if(!SLIP)SLIP={type:'parlay',legs:[],price:'',stake:''};if(SLIP.type==='single')SLIP.legs=[];SLIP.legs.push({desc:legDesc(s),odds,est:false,s});saveSlip();renderSlip();return}
   const s={t:'ps',w,a:L?L[0]:p.team,h:L?L[1]:p.team,who:p.name,team:p.team,k:kind==='td'?'td':kind,side:kind==='td'||alt?'over':sd,line:kind==='td'?.5:alt?(Number.isInteger(line)?line-.5:line):line,...(alt&&Number.isInteger(line)?{alt:1}:{})};
   if(!SLIP)SLIP={type:'parlay',legs:[],price:'',stake:''};if(SLIP.type==='single')SLIP.legs=[];SLIP.legs.push({desc:legDesc(s),odds,est:false,s});saveSlip();renderSlip()}
 // ---------- live progress for any leg ----------
@@ -1708,9 +1723,10 @@ function legLive(l){const s=l.s;if(!s)return {st:l.res||'man',txt:l.res?'Marked 
   const OU=s.side==='over'?1:-1;
   if(s.t==='ps'||s.t==='rec'){const g=liveGame(s);const cur=psVal(s);const nm=s.t==='rec'?'receptions':PSTAT[s.k];
     if(s.t==='rec'){const r=settleLeg(s);if(r)return {st:r,txt:'Final'}}
-    if(!g)return {st:'pend',txt:'Not started',bar:{cur:0,line:s.line,side:s.side,unit:nm}};
-    if(g.st==='pre')return {st:'pend',txt:g.d||'Not started',bar:{cur:0,line:s.line,side:s.side,unit:nm}};
-    if(!g.box)return {st:'live',lean:'even',txt:`${g.d} · stats not in yet`,bar:{cur:0,line:s.line,side:s.side,unit:nm}};
+    const td=s.k==='td';
+    if(!g)return {st:'pend',txt:'Not started',bar:{cur:0,line:s.line,side:s.side,unit:nm,td}};
+    if(g.st==='pre')return {st:'pend',txt:g.d||'Not started',bar:{cur:0,line:s.line,side:s.side,unit:nm,td}};
+    if(!g.box)return {st:'live',lean:'even',txt:`${g.d} · stats not in yet`,bar:{cur:0,line:s.line,side:s.side,unit:nm,td}};
     const v=cur??0;const d=OU*(v-s.line);const bar={cur:v,line:s.line,side:s.side,unit:nm,td:s.k==='td'};
     if(g.st==='post')return {st:d>0?'won':d<0?'lost':'push',txt:`Final · ${v} ${nm}`,bar,final:1};
     if(s.side==='over'&&d>0)return {st:'won',txt:`${g.d} · already over`,bar};if(s.side==='under'&&d<0)return {st:'lost',txt:`${g.d} · already over the line`,bar};
@@ -1724,6 +1740,11 @@ function legLive(l){const s=l.s;if(!s)return {st:l.res||'man',txt:l.res?'Marked 
     else{const mine=s.team===s.h?p.hs-p.as:p.as-p.hs;d=mine+(s.m==='sp'?s.line:0);bar={margin:d,ml:s.m==='ml'}}
     if(p.done)return {st:d>0?'won':d<0?'lost':'push',txt:'Final · '+txt,bar,final:1};
     return {st:'live',lean:d>0?'up':d<0?'down':'even',txt:`${g.d} · ${txt}`,bar}}
+  if(s.t==='ftd'){const g=liveGame(s);if(!g||g.st==='pre')return {st:'pend',txt:g?g.d:'Not started'};
+    if(!g.box)return {st:'live',lean:'even',txt:`${g.d} · waiting on the box score`};
+    if(!g.ftd)return g.st==='post'?{st:'lost',txt:'No touchdowns in this game',final:1}:{st:'live',lean:'even',txt:`${g.d} · no touchdown yet`};
+    const t=cleanN(g.ftd.txt),full=cleanN(s.who),last=full.split(' ').slice(-1)[0];const hit=t.includes(full)||(t.includes(last)&&(!s.team||g.ftd.tm===s.team));
+    return {st:hit?'won':'lost',txt:`First TD: ${g.ftd.txt}`,final:1}}
   if(s.t==='ot'){const g=liveGame(s);if(!g||g.st==='pre')return {st:'pend',txt:g?g.d:'Not started'};const ot=(g.per||0)>4||((g.lq&&g.lq[0]||[]).length>4);
     if(g.st==='post')return {st:(s.side==='yes')===ot?'won':'lost',txt:ot?'Went to overtime':'No overtime',final:1};
     if(ot)return {st:s.side==='yes'?'won':'lost',txt:'In overtime'};return {st:'live',lean:s.side==='no'?'up':'down',txt:g.d}}
@@ -1741,7 +1762,7 @@ function barHTML(b,st){if(!b)return '';
   const line=b.line,cur=b.cur||0;const scale=Math.max(line,cur*1.04,0.5);const lp=line/scale*100,cp=Math.min(100,cur/scale*100);
   const bad=b.side==='under'&&cur>line;const good=b.side==='over'&&cur>line;
   return `<div class="sbar${good?' good':''}${bad?' bad':''}" role="img" aria-label="${cur} of ${line} ${esc(b.unit)}"><i class="sf" style="width:${cp}%"></i>${cur>line?`<i class="sl" style="left:${lp}%"></i>`:''}<i class="mk" style="left:${cp}%"></i></div>
-    <div class="bt-cap"><span><b>${nfmt(cur)}</b> ${b.td?'TD'+(cur===1?'':'s'):esc(b.unit)}</span><span>${b.side==='under'?'stay under':b.td?'need 1':'need'} ${b.td?'':nfmt(line)}${cur>line&&b.side==='over'?` · over by ${nfmt(cur-line)}`:''}${b.side==='under'&&cur<=line?` · ${nfmt(line-cur)} to spare`:''}</span></div>`}
+    <div class="bt-cap"><span><b>${nfmt(cur)}</b> ${b.td?'TD'+(cur===1?'':'s'):esc(b.unit)}</span><span>${b.side==='under'?'stay under':'need'} ${b.td?Math.round(line+.5):nfmt(line)}${cur>line&&b.side==='over'?` · over by ${nfmt(cur-line)}`:''}${b.side==='under'&&cur<=line?` · ${nfmt(line-cur)} to spare`:''}</span></div>`}
 let btView='open';
 function renderBetCards(){const el=$('#bt-list');if(!el)return;lockLegs();
   const open=BETS.filter(b=>b.status==='open'),done=BETS.filter(b=>b.status!=='open');
@@ -2554,6 +2575,7 @@ const WN_ITEMS=[
  ['add','2027 College Prospects','In Draft Prep: the top 100 QB/RB/WR/TE prospects with school, height and weight. Tap a player to see the current NFL players with the most similar build.','2026-12-06T04:30:00Z'],
  ['add','Taxi Squad','In Start/Sit: rookies and 2nd-year players only (through their 2nd season). Taxi players are left out of your recommended lineup, and synced Sleeper taxi squads come in automatically.','2026-12-06T04:30:00Z'],
  ['add','Live Bet Tracking','In Betting: each leg of a tracked bet now shows its progress: won, lost, live (winning or losing) or not started, with the score, the margin or catches so far. Live scores refresh every minute during games.','2026-12-06T04:30:00Z'],
+ ['add','Multi-TD and First TD Scorer','The bet tracker now has 2+ and 3+ touchdown legs and First TD scorer, from DraftKings\' lines or as custom legs. First TD scorer settles from the game\'s first touchdown play.','2026-12-20T18:35:00Z'],
  ['chg','Track Games Already Under Way','The bet tracker\'s search now keeps games that have kicked off, marked in progress, so you can still log a bet you placed before kickoff. Games only drop out once they\'re final.','2026-12-20T18:20:00Z'],
  ['add','Alt Lines in the Bet Tracker','Search a player in the bet tracker and you\'ll also see DraftKings\' alt ladders, like 50+, 75+ and 100+ rush yards, plus alt team totals. Search "alt" to see only alt lines. Custom legs can be alt lines too: pick At least and type 75 for 75+.','2026-12-20T17:45:00Z'],
  ['add','New Bet Tracker','In Betting: tap Start a Parlay or Single Bet, search any DraftKings line (game lines, player props, team totals, quarters and halves), add legs, enter your stake and track it. Each leg gets a live progress bar during games, like rushing yards against the line, and bets settle by themselves.','2026-12-20T07:00:00Z'],

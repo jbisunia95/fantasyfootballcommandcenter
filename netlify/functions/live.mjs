@@ -42,6 +42,9 @@ export default async () => {
               }
             }
           }
+          // first touchdown of the game, for First TD Scorer bets
+          const ftd = (s.scoringPlays || []).find(p => /touchdown/i.test((p.type && p.type.text) || '') || /\bTD\b|touchdown/i.test(p.scoringType && p.scoringType.displayName || ''));
+          if (ftd) g[key].ftd = { txt: ftd.text || '', tm: ab(ftd.team && ftd.team.abbreviation) };
           g[key].rec = 1; g[key].box = 1; // box score known for this game
         } catch { /* box score not ready yet */ }
       }));
