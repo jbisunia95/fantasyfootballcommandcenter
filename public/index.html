@@ -66,7 +66,7 @@ tbody tr:hover{background:var(--panel2)}
 .list .row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .list .row .num{font-variant-numeric:tabular-nums;font-weight:600}
 .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-input[type=search],input[type=text],select,input[type=number]{background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:7px 10px;outline:none}
+input[type=search],input[type=text],select,input[type=number],input[type=date]{background:var(--panel2);border:1px solid var(--line2);border-radius:8px;padding:7px 10px;outline:none}
 input:focus,select:focus{border-color:var(--accent)}
 .btn{background:var(--accent);color:#08111c;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
 .btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line2)}
@@ -133,6 +133,21 @@ input:focus,select:focus{border-color:var(--accent)}
 .bt-cap{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink2);margin-top:5px}
 .bcf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px;margin-top:4px;font-size:12px}.bcf span:last-child{display:flex;gap:6px;flex-wrap:wrap}
 .bt-stats>summary{cursor:pointer;font-weight:700;font-size:13px}
+.tx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}@media(max-width:760px){.tx-grid{grid-template-columns:minmax(0,1fr)}}
+.tx-in{display:grid;gap:10px;align-content:start}.tx-in label{display:grid;gap:4px;font-size:12.5px;color:var(--ink2)}.tx-in input,.tx-in select{width:100%;box-sizing:border-box}.tx-in .tx-ck{display:flex;gap:8px;align-items:center}.tx-in .tx-ck input{width:auto}
+.tx-more summary{cursor:pointer;color:var(--accent);font-size:13px}.tx-more[open]{display:grid;gap:10px}#tx-fill{justify-self:start}
+.tx-out{border:1px solid var(--line2);border-radius:12px;padding:14px;background:var(--panel2);align-self:start}
+.tx-big{display:grid;gap:2px;margin-bottom:12px}.tx-big b{font-size:34px;line-height:1.1;color:var(--good)}.tx-big .muted{font-size:12.5px}
+.tx-rows{display:grid;gap:8px}.tx-rows>div{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:14px}.tx-rows>div .muted{grid-column:1/-1;font-size:11.5px}
+.tx-rows .tx-tot{border-top:1px solid var(--line);padding-top:8px}
+.tx-log{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}.tx-log-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tx-add{display:grid;grid-template-columns:auto 150px 120px 130px minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:12px}.tx-add label{display:grid;gap:4px;font-size:12px;color:var(--ink2)}.tx-add input{width:100%;box-sizing:border-box;color:inherit}.tx-add input[type=date]{color-scheme:dark}
+@media(max-width:760px){.tx-add{grid-template-columns:1fr 1fr}.tx-add #tx-kind,.tx-add .tl-note,.tx-add #tl-add{grid-column:1/-1}.tx-add #tx-kind{justify-self:start}}
+.tx-ysum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.tx-ysum>div{display:grid;gap:2px;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:10px}.tx-ysum span{font-size:11.5px}.tx-ysum b{font-size:18px}.tx-ysum .tl-owe b{color:var(--good)}
+@media(max-width:760px){.tx-ysum{grid-template-columns:1fr 1fr}}
+.tl-list{margin-top:10px;max-height:260px;overflow:auto}.tl-r{display:grid;grid-template-columns:48px minmax(0,1fr) auto 28px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.tl-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl-win{color:var(--good)}.tl-loss{color:var(--bad)}.tl-x{background:none;border:0;color:var(--ink3);cursor:pointer;font-size:13px;padding:4px}.tl-x:hover{color:var(--bad)}
+.tl-hr{display:grid;grid-template-columns:50px 1fr 1fr auto;gap:8px;font-size:13px;padding:4px 0}@media(max-width:760px){.tl-hr{grid-template-columns:42px 1fr auto;font-size:12.5px}.tl-hr>span:nth-child(3){display:none}}
 .chip .txb{font-size:10px;font-weight:700;letter-spacing:.04em;padding:0 5px;border-radius:4px;border:1px solid var(--line2);color:var(--ink2)}.chip.txc{border-style:dashed}
 .chip .mv{background:none;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);cursor:pointer;font-size:10.5px;padding:0 6px;line-height:16px}
 .x{background:none;border:0;color:var(--ink3);cursor:pointer;font-size:16px;padding:0 4px}
@@ -692,6 +707,41 @@ input:focus,select:focus{border-color:var(--accent)}
         <div id="bt-chart" style="margin-top:10px"></div>
       </details>
       <div class="note muted" style="margin-top:10px;font-size:12px">Lines come from DraftKings through ESPN's odds feed and refresh every few hours. DraftKings doesn't publish prop prices in that feed, so prop legs start at −110: change them, or type the price DK shows for the whole parlay. Live progress uses the official NFL box score (via ESPN) and refreshes every minute while this tab is open. Game lines, player stats, quarters and halves settle by themselves; anything you add by hand, you mark Won, Lost or Push.</div>
+    </div>
+    <div class="card" style="margin-bottom:14px" id="tx-card">
+      <h3>💵 Winnings Tax Set-Aside <small>how much to put aside from a win</small></h3>
+      <div class="tx-grid">
+        <div class="tx-in">
+          <label>State you live in<select id="tx-state"></select></label>
+          <label>Amount won <span class="muted">(profit, not counting your stake)</span><input type="number" id="tx-win" min="0" step="1" placeholder="e.g. 1200"></label>
+          <button class="btn ghost sm" id="tx-fill" type="button">Use my tracker's wins this year</button>
+          <label>Filing status<select id="tx-fs"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></label>
+          <label>Your other income this year <span class="muted">(optional, makes it much more accurate)</span><input type="number" id="tx-inc" min="0" step="1000" placeholder="e.g. 60000"></label>
+          <details class="tx-more"><summary>More options</summary>
+            <label>Gambling losses this year<input type="number" id="tx-loss" min="0" step="1" placeholder="0"></label>
+            <label class="tx-ck"><input type="checkbox" id="tx-item"> I itemize deductions (losses only count if you do)</label>
+            <label>Already withheld by the sportsbook<input type="number" id="tx-wh" min="0" step="1" placeholder="0"></label>
+            <label>City / county income tax %<input type="number" id="tx-local" min="0" step="0.01" placeholder="0"></label>
+          </details>
+        </div>
+        <div class="tx-out" id="tx-out" aria-live="polite"></div>
+      </div>
+      <div class="tx-log">
+        <div class="tx-log-h"><h4 style="margin:0">📅 Winnings Log <small class="muted">add each win as it happens · year-end tax estimate</small></h4><div class="seg mini" id="tx-yrs" role="group" aria-label="Tax year"></div></div>
+        <div class="tx-add">
+          <div class="seg mini" id="tx-kind" role="group" aria-label="Win or loss"><button data-v="win" class="on">Win</button><button data-v="loss">Loss</button></div>
+          <label>Date<input type="date" id="tl-date"></label>
+          <label>Amount ($)<input type="number" id="tl-amt" min="0" step="0.01" placeholder="250"></label>
+          <label>Withheld ($)<input type="number" id="tl-wh" min="0" step="0.01" placeholder="optional"></label>
+          <label class="tl-note">Note<input type="text" id="tl-note" maxlength="60" placeholder="optional, e.g. Week 15 parlay"></label>
+          <button class="btn sm" id="tl-add" type="button">Add</button>
+        </div>
+        <div id="tl-sum" class="tx-ysum"></div>
+        <div id="tl-list" class="tl-list"></div>
+        <div id="tl-hist" class="tl-hist"></div>
+        <div class="muted" style="font-size:11.5px;margin-top:6px">The year-end estimate uses your state, filing status, other income and city tax from the calculator above. Losses only reduce the estimate if "I itemize deductions" is checked there. Saved in this browser.</div>
+      </div>
+      <div class="note muted" style="margin-top:10px;font-size:12px">Estimates for the 2026 tax year, not tax advice. Gambling winnings are taxed as ordinary income. Federal uses the 2026 IRS brackets and standard deduction (Rev. Proc. 2025-32); state uses each state's 2026 rates (Tax Foundation), taxing just the slice the win adds on top of your income. Starting in 2026, only 90% of gambling losses are deductible, and only if you itemize. If you won while in another state, that state may tax it too, and your home state usually gives a credit. Check with a tax professional for your situation.</div>
     </div>
     <div class="filters">
       <span class="pill">Odds range</span>
@@ -1581,6 +1631,76 @@ $('#bt-list').addEventListener('click',e=>{const m=e.target.closest('[data-btmar
   BETS=BETS.filter(x=>x.id!==d.dataset.btdel);store.set('bets',BETS);renderTracker()});
 $('#bt-csv').onclick=()=>{const rows=[['Date','Week','Bet','Type','Odds','Stake','Status','Profit']].concat(BETS.map(b=>[new Date(b.at).toLocaleDateString(),b.wk,b.desc,b.type,b.odds,b.stake,b.status,btProfit(b).toFixed(2)]));
   const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='bets.csv';a.click()};
+// ---------- winnings tax set-aside (2026 tax year) ----------
+// federal: IRS Rev. Proc. 2025-32 · states: Tax Foundation 2026 rates & brackets · only states with legal sports betting
+const TX_FED={single:{sd:16100,b:[[0,.10],[12400,.12],[50400,.22],[105700,.24],[201775,.32],[256225,.35],[640600,.37]]},
+  mfj:{sd:32200,b:[[0,.10],[24800,.12],[100800,.22],[211400,.24],[403550,.32],[512450,.35],[768700,.37]]},
+  hoh:{sd:24150,b:[[0,.10],[17700,.12],[67450,.22],[105700,.24],[201750,.32],[256200,.35],[640600,.37]]}};
+const TX_ST={AZ:['Arizona',2.5],AR:['Arkansas',{s:[[0,2],[4600,3.9]]}],CO:['Colorado',4.4],CT:['Connecticut',{s:[[0,2],[10000,4.5],[50000,5.5],[100000,6],[200000,6.5],[250000,6.9],[500000,6.99]],m:[[0,2],[20000,4.5],[100000,5.5],[200000,6],[400000,6.5],[500000,6.9],[1000000,6.99]]}],
+  DE:['Delaware',{s:[[0,0],[2000,2.2],[5000,3.9],[10000,4.8],[20000,5.2],[25000,5.55],[60000,6.6]]}],DC:['Washington, DC',{s:[[0,4],[10000,6],[40000,6.5],[60000,8.5],[250000,9.25],[500000,9.75],[1000000,10.75]]}],FL:['Florida',0],IL:['Illinois',4.95],IN:['Indiana',2.95,'also has a county income tax'],IA:['Iowa',3.8],
+  KS:['Kansas',{s:[[0,5.2],[23000,5.58]],m:[[0,5.2],[46000,5.58]]}],KY:['Kentucky',3.5,'some cities and counties add a local tax'],LA:['Louisiana',3],ME:['Maine',{s:[[0,5.8],[27399,6.75],[64849,7.15]],m:[[0,5.8],[54849,6.75],[129749,7.15]]}],
+  MD:['Maryland',{s:[[0,2],[1000,3],[2000,4],[3000,4.75],[100000,5],[125000,5.25],[150000,5.5],[250000,5.75],[500000,6.25],[1000000,6.5]],m:[[0,2],[1000,3],[2000,4],[3000,4.75],[150000,5],[175000,5.25],[225000,5.5],[300000,5.75],[600000,6.25],[1200000,6.5]]},'also has a county income tax (roughly 2.25% to 3.3%)'],
+  MA:['Massachusetts',{s:[[0,5],[1083150,9]]}],MI:['Michigan',4.25,'some cities add a city income tax'],MS:['Mississippi',4],MO:['Missouri',{s:[[0,0],[1348,2],[2696,2.5],[4044,3],[5392,3.5],[6740,4],[8088,4.5],[9436,4.7]]}],
+  MT:['Montana',{s:[[0,4.7],[47500,5.65]],m:[[0,4.7],[95000,5.65]]}],NE:['Nebraska',{s:[[0,2.46],[4130,3.51],[24760,4.55]],m:[[0,2.46],[8250,3.51],[49530,4.55]]}],NV:['Nevada',0],NH:['New Hampshire',0],
+  NJ:['New Jersey',{s:[[0,1.4],[20000,1.75],[35000,3.5],[40000,5.525],[75000,6.37],[500000,8.97],[1000000,10.75]],m:[[0,1.4],[20000,1.75],[50000,2.45],[70000,3.5],[80000,5.525],[150000,6.37],[500000,8.97],[1000000,10.75]]}],
+  NM:['New Mexico',{s:[[0,1.5],[5500,3.2],[16500,4.3],[33500,4.7],[66500,4.9],[210000,5.9]],m:[[0,1.5],[8000,3.2],[25000,4.3],[50000,4.7],[100000,4.9],[315000,5.9]]}],
+  NY:['New York',{s:[[0,3.9],[8500,4.4],[11700,5.15],[13900,5.4],[80650,5.9],[215400,6.85],[1077550,9.65],[5000000,10.3],[25000000,10.9]],m:[[0,3.9],[17150,4.4],[23600,5.15],[27900,5.4],[161550,5.9],[323200,6.85],[2155350,9.65],[5000000,10.3],[25000000,10.9]]},'NYC residents also pay city tax (about 3.1% to 3.9%)'],
+  NC:['North Carolina',3.99],ND:['North Dakota',{s:[[0,0],[48475,1.95],[244825,2.5]],m:[[0,0],[80975,1.95],[298075,2.5]]}],OH:['Ohio',2.75,'most cities add a city income tax'],
+  OR:['Oregon',{s:[[0,4.75],[4550,6.75],[11400,8.75],[125000,9.9]],m:[[0,4.75],[9100,6.75],[22800,8.75],[250000,9.9]]}],PA:['Pennsylvania',3.07,'many towns add a local income tax'],
+  RI:['Rhode Island',{s:[[0,3.75],[82050,4.75],[186450,5.99]]}],SD:['South Dakota',0],TN:['Tennessee',0],VT:['Vermont',{s:[[0,3.35],[49400,6.6],[119700,7.6],[249700,8.75]],m:[[0,3.35],[82500,6.6],[199450,7.6],[304000,8.75]]}],
+  VA:['Virginia',{s:[[0,2],[3000,3],[5000,5],[17000,5.75]]}],WA:['Washington',0],WV:['West Virginia',{s:[[0,2.22],[10000,2.96],[25000,3.33],[40000,4.44],[60000,4.82]]}],
+  WI:['Wisconsin',{s:[[0,3.5],[15110,4.4],[51950,5.3],[332720,7.65]],m:[[0,3.5],[20150,4.4],[69260,5.3],[443630,7.65]]}],WY:['Wyoming',0]};
+const txBr=(b,x)=>{let t=0;for(let i=0;i<b.length;i++){const lo=b[i][0],hi=i+1<b.length?b[i+1][0]:Infinity,r=b[i][1];if(x>lo)t+=(Math.min(x,hi)-lo)*r}return t};
+const txMarg=(b,x)=>{let r=b[0][1];for(const [lo,rt] of b)if(x>lo)r=rt;return r};
+function txState(code,fs,before,after){const v=TX_ST[code];if(!v)return {tax:0,rate:0};const r=v[1];
+  if(typeof r==='number')return {tax:(after-before)*r/100,rate:r,flat:1};
+  const b=(fs==='mfj'&&r.m?r.m:r.s).map(([t,p])=>[t,p/100]);return {tax:txBr(b,after)-txBr(b,before),rate:txMarg(b,after)*100}}
+const money2=v=>(v<0?'−':'')+'$'+Math.abs(Math.round(v*100)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const txPct=r=>(+r.toFixed(3)).toString()+'%';
+function txSettings(){return {st:$('#tx-state').value,fs:$('#tx-fs').value,incS:$('#tx-inc').value.trim(),item:$('#tx-item').checked,loc:Math.max(0,+$('#tx-local').value||0)}}
+function txCalc(win,loss,o){const inc=Math.max(0,+o.incS||0),ded=o.item?Math.min(.9*loss,win):0,taxable=win-ded,F=TX_FED[o.fs];let fed,fedNote;
+  if(o.incS){const before=Math.max(0,inc-F.sd),after=Math.max(0,inc+taxable-F.sd);fed=txBr(F.b,after)-txBr(F.b,before);fedNote=`${Math.round(txMarg(F.b,after)*100)}% bracket`}
+  else{fed=taxable*.24;fedNote='24% estimate (the rate sportsbooks withhold) · add your income for your real bracket'}
+  const sInc=o.incS?inc:75000,S=txState(o.st,o.fs,sInc,sInc+taxable),local=taxable*o.loc/100;return {ded,taxable,fed,fedNote,S,local,total:fed+S.tax+local}}
+function renderTax(){const sel=$('#tx-state');if(!sel)return;
+  if(!sel.options.length){sel.innerHTML='<option value="">Choose your state…</option>'+Object.entries(TX_ST).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+    const sv=store.get('tx',{});['state','win','fs','inc','loss','wh','local'].forEach(k=>{if(sv[k]!=null&&$('#tx-'+k))$('#tx-'+k).value=sv[k]});$('#tx-item').checked=!!sv.item}
+  const o=txSettings(),win=Math.max(0,+$('#tx-win').value||0),loss=Math.max(0,+$('#tx-loss').value||0),wh=Math.max(0,+$('#tx-wh').value||0);
+  store.set('tx',{state:o.st,win:$('#tx-win').value,fs:o.fs,inc:o.incS,loss:$('#tx-loss').value,item:o.item,wh:$('#tx-wh').value,local:$('#tx-local').value});
+  renderTxLog();
+  const out=$('#tx-out');if(!o.st||!win){out.innerHTML=`<div class="muted" style="font-size:13px">${!o.st?'Choose your state':'Enter what you won'} to see how much to set aside.</div>`;return}
+  const c=txCalc(win,loss,o),need=Math.max(0,c.total-wh),v=TX_ST[o.st],S=c.S;
+  out.innerHTML=`<div class="tx-big"><span class="muted">Put aside</span><b>${money2(need)}</b><span class="muted">${wh?`after the ${money2(wh)} already withheld · `:''}you keep ${money2(win-c.total)}</span></div>
+    <div class="tx-rows">
+      <div><span>Federal</span><b>${money2(c.fed)}</b><span class="muted">${c.fedNote}</span></div>
+      <div><span>${esc(v[0])}</span><b>${money2(S.tax)}</b><span class="muted">${S.rate===0?'no state income tax':S.flat?`${txPct(S.rate)} flat`:`${txPct(S.rate)} bracket${o.incS?'':' · assumes $75k other income'}`}</span></div>
+      ${o.loc?`<div><span>City / county</span><b>${money2(c.local)}</b><span class="muted">${txPct(o.loc)}</span></div>`:''}
+      ${c.ded?`<div><span>Losses deducted</span><b>−${money2(c.ded)}</b><span class="muted">90% of ${money2(loss)} in losses</span></div>`:''}
+      <div class="tx-tot"><span>Total tax on this win</span><b>${money2(c.total)}</b><span class="muted">${(c.total/win*100).toFixed(1)}% of what you won</span></div>
+    </div>${v[2]?`<div class="muted" style="font-size:12px;margin-top:8px">${esc(v[0])} ${esc(v[2])}. Add yours under More options.</div>`:''}`}
+// winnings log: one entry per win/loss, grouped by tax (calendar) year
+let TXLOG=store.get('txlog',[]),txKind='win',txYear=null;
+const tlToday=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function tlYearSum(y){const es=TXLOG.filter(e=>e.d.slice(0,4)===y);let win=0,loss=0,wh=0;es.forEach(e=>{if(e.kind==='loss')loss+=e.amt;else{win+=e.amt;wh+=e.wh||0}});return {es,win,loss,wh}}
+function renderTxLog(){const box=$('#tl-list');if(!box)return;if(!$('#tl-date').value)$('#tl-date').value=tlToday();
+  const cur=String(new Date().getFullYear()),yrs=[...new Set([cur,...TXLOG.map(e=>e.d.slice(0,4))])].sort().reverse();if(!txYear||!yrs.includes(txYear))txYear=cur;
+  $('#tx-yrs').innerHTML=yrs.map(y=>`<button data-v="${y}" class="${y===txYear?'on':''}">${y}</button>`).join('');
+  const o=txSettings(),s=tlYearSum(txYear),c=o.st&&s.win?txCalc(s.win,s.loss,o):null,owe=c?c.total-s.wh:0;
+  $('#tl-sum').innerHTML=`<div><span class="muted">Won in ${txYear}</span><b>${money2(s.win)}</b></div><div><span class="muted">Losses</span><b>${money2(s.loss)}</b></div><div><span class="muted">Withheld so far</span><b>${money2(s.wh)}</b></div>
+    <div class="tl-owe"><span class="muted">${!o.st?'Choose your state above':'Expected tax for '+txYear}</span><b>${c?money2(c.total):'—'}</b>${c?`<span class="muted">${owe>0?`${money2(owe)} still to set aside after withholding`:s.wh?`withholding covers it (${money2(-owe)} extra)`:''}</span>`:''}</div>`;
+  box.innerHTML=s.es.length?s.es.slice().sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id).map(e=>`<div class="tl-r"><span class="muted">${e.d.slice(5).replace('-','/')}</span><span class="tl-n">${e.note?esc(e.note):(e.kind==='loss'?'Loss':'Win')}${e.wh?` <span class="muted">· ${money2(e.wh)} withheld</span>`:''}</span><b class="${e.kind==='loss'?'tl-loss':'tl-win'}">${e.kind==='loss'?'−':'+'}${money2(e.amt)}</b><button class="tl-x" data-tldel="${e.id}" aria-label="Remove entry">✕</button></div>`).join(''):`<div class="muted" style="font-size:13px;padding:6px 0">No entries for ${txYear} yet. Add each win above as it happens.</div>`;
+  const hy=yrs.filter(y=>TXLOG.some(e=>e.d.slice(0,4)===y));
+  $('#tl-hist').innerHTML=hy.length>1?`<div class="muted" style="font-size:12px;margin:10px 0 4px">Year over year</div>`+hy.map(y=>{const t=tlYearSum(y),cc=o.st&&t.win?txCalc(t.win,t.loss,o):null;return `<div class="tl-hr"><span>${y}</span><span>won ${money2(t.win)}</span><span>losses ${money2(t.loss)}</span><b>${cc?'tax ≈ '+money2(cc.total):''}</b></div>`}).join(''):''}
+$('#tx-kind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;txKind=b.dataset.v;$$('#tx-kind button').forEach(x=>x.classList.toggle('on',x===b));$('#tl-wh').closest('label').hidden=txKind==='loss'});
+$('#tx-yrs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;txYear=b.dataset.v;renderTxLog()});
+$('#tl-add').onclick=()=>{const amt=+$('#tl-amt').value,d=$('#tl-date').value||tlToday();if(!(amt>0)){$('#tl-amt').focus();return}
+  TXLOG.push({id:Date.now(),d,amt:Math.round(amt*100)/100,kind:txKind,wh:txKind==='win'?Math.max(0,+$('#tl-wh').value||0):0,note:$('#tl-note').value.trim()});store.set('txlog',TXLOG);
+  txYear=d.slice(0,4);['#tl-amt','#tl-wh','#tl-note'].forEach(s=>$(s).value='');renderTxLog()};
+$('#tl-amt').addEventListener('keydown',e=>{if(e.key==='Enter')$('#tl-add').click()});
+$('#tl-list').addEventListener('click',e=>{const x=e.target.closest('[data-tldel]');if(!x)return;TXLOG=TXLOG.filter(t=>String(t.id)!==x.dataset.tldel);store.set('txlog',TXLOG);renderTxLog()});
+['#tx-state','#tx-win','#tx-fs','#tx-inc','#tx-loss','#tx-item','#tx-wh','#tx-local'].forEach(s=>{$(s).addEventListener('input',renderTax);$(s).addEventListener('change',renderTax)});
+$('#tx-fill').onclick=()=>{const y=new Date().getFullYear();let w=0,l=0;BETS.forEach(b=>{if(new Date(b.settledAt||b.at).getFullYear()!==y)return;const p=btProfit(b);if(p>0)w+=p;else l-=p});
+  $('#tx-win').value=w?Math.round(w*100)/100:'';$('#tx-loss').value=l?Math.round(l*100)/100:'';if(l)$('.tx-more').open=true;renderTax()};
 // ---------- bet tracker v2: searchable DraftKings markets, bet slip, live bet cards ----------
 const PSTAT={py:'pass yds',pt:'pass TDs',pc:'completions',pa:'pass attempts',pi:'interceptions',ry:'rush yds',ra:'rush attempts',rt:'rush TDs',cy:'rec yds',rc:'receptions',ct:'rec TDs',ryc:'rush + rec yds',td:'TDs (rush + rec)'};
 const PCODE={PY:'py',RY:'ry',CY:'cy',RC:'rc',PT:'pt'};
@@ -1797,7 +1917,7 @@ function renderTracker(){
     const mx=Math.max(1,...pts2),mn=Math.min(0,...pts2);const y=v=>T+ih-(v-mn)/(mx-mn||1)*ih,x=i=>L+iw*i/(pts2.length-1);
     $('#bt-chart').innerHTML=`<h3 style="font-size:12px">Profit over time</h3><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Cumulative profit"><line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="#2c3d52"/><text x="${L-6}" y="${y(mx)+4}" text-anchor="end" font-size="11" fill="#5d7189">${money(mx)}</text><text x="${L-6}" y="${y(mn)+4}" text-anchor="end" font-size="11" fill="#5d7189">${money(mn)}</text><path d="${pts2.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('')}" fill="none" stroke="${profit>=0?'#2f9e86':'#d9604f'}" stroke-width="2"/></svg>`}
   else $('#bt-chart').innerHTML='';
-  renderBetCards();renderSlip();
+  renderBetCards();renderSlip();renderTax();
 }
 
 // ---------- parlay builder ----------
@@ -2575,6 +2695,7 @@ const WN_ITEMS=[
  ['add','2027 College Prospects','In Draft Prep: the top 100 QB/RB/WR/TE prospects with school, height and weight. Tap a player to see the current NFL players with the most similar build.','2026-12-06T04:30:00Z'],
  ['add','Taxi Squad','In Start/Sit: rookies and 2nd-year players only (through their 2nd season). Taxi players are left out of your recommended lineup, and synced Sleeper taxi squads come in automatically.','2026-12-06T04:30:00Z'],
  ['add','Live Bet Tracking','In Betting: each leg of a tracked bet now shows its progress: won, lost, live (winning or losing) or not started, with the score, the margin or catches so far. Live scores refresh every minute during games.','2026-12-06T04:30:00Z'],
+ ['add','Winnings Tax Set-Aside','New in Betting: pick your state, enter what you won, and it shows how much to put aside for federal, state and local taxes, using 2026 brackets for all 39 sports-betting states plus DC. A Winnings Log underneath lets you add each win as it happens and shows a year-end tax estimate, with year-over-year totals.','2026-12-20T19:55:00Z'],
  ['add','Multi-TD and First TD Scorer','The bet tracker now has 2+ and 3+ touchdown legs and First TD scorer, from DraftKings\' lines or as custom legs. First TD scorer settles from the game\'s first touchdown play.','2026-12-20T18:35:00Z'],
  ['chg','Track Games Already Under Way','The bet tracker\'s search now keeps games that have kicked off, marked in progress, so you can still log a bet you placed before kickoff. Games only drop out once they\'re final.','2026-12-20T18:20:00Z'],
  ['add','Alt Lines in the Bet Tracker','Search a player in the bet tracker and you\'ll also see DraftKings\' alt ladders, like 50+, 75+ and 100+ rush yards, plus alt team totals. Search "alt" to see only alt lines. Custom legs can be alt lines too: pick At least and type 75 for 75+.','2026-12-20T17:45:00Z'],
