@@ -1,11 +1,11 @@
-window.FF_BETMETA = {"pulled":"Dec 30, 2026, 6:37 PM ET","week":17,"source":"DraftKings odds via ESPN odds feed"};
-window.FF_LINES = [["BAL","CIN","2027-01-01T01:15Z",-11.5,51.5,432,-576,"CIN -11.5"],["IND","CLE","2027-01-03T18:00Z",-6,40.5,223,-271,"CLE -6"],["KC","LAC","2027-01-03T01:00Z",7.5,43.5,-404,319,"KC -7.5"],["WAS","JAX","2027-01-02T21:30Z",-6.5,43.5,252,-310,"JAX -6.5"],["NO","ATL","2027-01-03T18:00Z",2.5,45.5,-142,120,"NO -2.5"],["NYG","DAL","2027-01-03T18:00Z",-3,53.5,135,-160,"DAL -3"],["PIT","TEN","2027-01-03T18:00Z",2.5,38.5,-138,116,"PIT -2.5"],["BUF","MIA","2027-01-03T18:00Z",15.5,43.5,-1800,970,"BUF -15.5"],["MIN","NYJ","2027-01-03T18:00Z",4.5,38.5,-201,168,"MIN -4.5"],["LAR","TB","2027-01-03T18:00Z",3.5,40.5,-195,163,"LAR -3.5"],["SEA","CAR","2027-01-03T18:00Z",3.5,45.5,-184,154,"SEA -3.5"],["LV","ARI","2027-01-03T21:05Z",5.5,46.5,-264,217,"LV -5.5"],["DET","CHI","2027-01-03T21:25Z",-5.5,50.5,194,-234,"CHI -5.5"],["PHI","SF","2027-01-03T21:25Z",-16.5,41.5,970,-1780,"SF -16.5"],["DEN","NE","2027-01-04T01:20Z",2.5,38.5,-148,125,"DEN -2.5"],["HOU","GB","2027-01-05T01:15Z",-3.5,41.5,146,-173,"GB -3.5"]];
+window.FF_BETMETA = {"pulled":"Dec 31, 2026, 1:16 AM ET","week":17,"source":"DraftKings odds via ESPN odds feed"};
+window.FF_LINES = [["BAL","CIN","2027-01-01T01:15Z",-11.5,51.5,435,-581,"CIN -11.5"],["WAS","JAX","2027-01-02T21:30Z",-6.5,43.5,252,-310,"JAX -6.5"],["NO","ATL","2027-01-03T18:00Z",2.5,45.5,-142,120,"NO -2.5"],["KC","LAC","2027-01-03T01:00Z",7.5,43.5,-399,316,"KC -7.5"],["IND","CLE","2027-01-03T18:00Z",-6,40.5,224,-273,"CLE -6"],["NYG","DAL","2027-01-03T18:00Z",-3,53.5,134,-158,"DAL -3"],["PIT","TEN","2027-01-03T18:00Z",2.5,38.5,-135,114,"PIT -2.5"],["BUF","MIA","2027-01-03T18:00Z",15.5,43.5,-1600,910,"BUF -15.5"],["MIN","NYJ","2027-01-03T18:00Z",4.5,38.5,-197,165,"MIN -4.5"],["LAR","TB","2027-01-03T18:00Z",3.5,40.5,-194,163,"LAR -3.5"],["SEA","CAR","2027-01-03T18:00Z",3.5,45.5,-183,154,"SEA -3.5"],["LV","ARI","2027-01-03T21:05Z",6,46.5,-268,220,"LV -6"],["DET","CHI","2027-01-03T21:25Z",-5.5,50.5,194,-234,"CHI -5.5"],["PHI","SF","2027-01-03T21:25Z",-16.5,41.5,970,-1780,"SF -16.5"],["DEN","NE","2027-01-04T01:20Z",2.5,38.5,-145,123,"DEN -2.5"],["HOU","GB","2027-01-05T01:15Z",-3.5,41.5,146,-173,"GB -3.5"]];
 window.FF_TEAMPTS = {"SEA":[359,245,15],"NE":[314,340,15],"LAR":[339,287,15],"SF":[436,299,15],"CIN":[418,339,15],"TB":[342,332,15],"DET":[418,329,15],"NO":[352,397,15],"TEN":[298,408,15],"NYJ":[335,328,15],"IND":[305,392,15],"BAL":[333,386,15],"PIT":[282,272,15],"ATL":[271,380,15],"CAR":[422,380,15],"CHI":[406,317,15],"JAX":[406,257,15],"CLE":[288,303,15],"HOU":[341,309,15],"BUF":[448,329,15],"LV":[355,422,15],"MIA":[229,393,15],"MIN":[288,245,15],"GB":[356,335,15],"PHI":[274,383,15],"WAS":[325,338,15],"LAC":[274,390,15],"ARI":[277,464,15],"NYG":[324,345,15],"DAL":[432,447,15],"KC":[358,248,15],"DEN":[357,323,15]};
 window.FF_FUTURES = [["Regular Season MVP",[["Brock Purdy","QB","SF","-245"],["Josh Allen","QB","BUF","+340"],["Jaxon Smith-Njigba","WR","SEA","+800"],["Jahmyr Gibbs","RB","DET","+2500"],["Joe Burrow","QB","CIN","+5000"],["Caleb Williams","QB","CHI","+8000"],["Bryce Young","QB","CAR","+50000"]]],["Offensive Player of the Year",[["Jaxon Smith-Njigba","WR","SEA","-200"],["Jahmyr Gibbs","RB","DET","+150"],["Josh Allen","QB","BUF","+15000"],["Chuba Hubbard","RB","CAR","+15000"],["Brock Purdy","QB","SF","+15000"],["Kenneth Walker III","RB","KC","+15000"],["Ja'Marr Chase","WR","CIN","+30000"],["Justin Jefferson","WR","MIN","+50000"]]],["Defensive Player of the Year",[["Jeffery Simmons","DT","CHI","+100"],["Fred Warner","LB","SF","+130"],["Denzel Ward","CB","CLE","+850"],["T.J. Watt","LB","PIT","+850"],["David Bailey","LB","NYJ","+5000"],["Will Anderson Jr.","DE","HOU","+5000"],["Boye Mafe","DE","CIN","+8000"],["Dexter Lawrence II","DT","CIN","+10000"],["Chase Young","DE","NO","+10000"],["Greg Rousseau","LB","BUF","+10000"],["Dallas Turner","LB","MIN","+10000"],["Devon Witherspoon","CB","SEA","+10000"],["Xavier McKinney","S","GB","+15000"]]],["Offensive Rookie of the Year",[["Fernando Mendoza","QB","LV","+225"],["Jonah Coleman","RB","DEN","+5500"],["KC Concepcion","WR","CLE","+6000"],["Antonio Williams","WR","WAS","+15000"],["Kaelon Black","RB","SF","+20000"],["Emmett Johnson","RB","KC","+25000"]]],["Defensive Rookie of the Year",[["David Bailey","LB","NYJ","-1200"],["Sonny Styles","LB","WAS","+650"],["Dillon Thieneman","S","CHI","+10000"],["Jacob Rodriguez","LB","MIA","+10000"]]],["Coach of the Year",[["Dan Campbell","TE","DET","+350"],["Sean Payton","-","","+20000"]]],["Comeback Player of the Year",[["Patrick Mahomes","QB","KC","-280"],["George Kittle","TE","SF","+200"],["Fred Warner","LB","SF","+2800"],["Tank Dell","WR","HOU","+4500"],["Jayden Daniels","QB","WAS","+7500"],["Malik Nabers","WR","NYG","+7500"],["Micah Parsons","DE","GB","+8000"],["Anthony Richardson Sr.","QB","IND","+15000"],["Travis Hunter","WR","JAX","+15000"]]],["Most Regular Season Passing Yards",[["Joe Burrow","QB","CIN","+140"],["Jordan Love","QB","GB","+190"],["Kirk Cousins","QB","MIN","+500"],["Dak Prescott","QB","DAL","+900"],["Bryce Young","QB","CAR","+1000"]]],["To Make the Playoffs",[["MIN","-5000"],["SEA","-3300"],["NYG","-490"],["NE","-470"],["PIT","-410"],["CLE","+122"],["WAS","+365"],["GB","+1400"],["LAR","+2000"]]],["Super Bowl Winner",[["SF","+250"],["BUF","+400"],["JAX","+800"],["CHI","+830"],["KC","+1050"],["SEA","+1150"],["CIN","+1500"],["DET","+1500"],["DEN","+1900"],["MIN","+3000"],["CAR","+3500"],["NE","+4000"],["NYG","+6000"],["PIT","+15000"],["CLE","+17500"],["WAS","+20000"],["GB","+25000"],["LAR","+35000"]]],["AFC North Division Winner",[["CIN","-2500"],["CLE","+1600"],["PIT","+3500"]]],["AFC West Division Winner",[["DEN","-700"],["KC","+500"]]],["AFC Conference Winner",[["BUF","+140"],["JAX","+340"],["KC","+590"],["CIN","+680"],["DEN","+770"],["NE","+1700"],["CLE","+6000"],["PIT","+6000"]]],["NFC Conference Winner",[["SF","+115"],["CHI","+400"],["SEA","+600"],["DET","+680"],["MIN","+1400"],["CAR","+1500"],["NYG","+3000"],["WAS","+8600"],["GB","+13000"],["LAR","+22000"]]],["NFC North Division Winner",[["CHI","-240"],["DET","+194"]]],["NFC East Division Winner",[["NYG","-490"],["WAS","+380"]]],["Team To Win Most Games (reg. season)",[["SF","-170"],["BUF","+150"],["CHI","+5000"],["DET","+10000"]]]];
-window.FF_PROPGAMES = [["BAL","CIN",-11.5,-112,-107,51.5,-116,-103],["IND","CLE",-6,-111,-108,40.5,-115,-104],["KC","LAC",7.5,-106,-113,43.5,-106,-114],["WAS","JAX",-6.5,-109,-110,43.5,-111,-108],["NO","ATL",2.5,-113,-106,45.5,-106,-113],["NYG","DAL",-3,-116,-103,53.5,-107,-112],["PIT","TEN",2.5,-110,-109,38.5,-106,-113],["BUF","MIA",15.5,-113,-106,43.5,-111,-108],["MIN","NYJ",4.5,100,-120,38.5,-106,-113],["LAR","TB",3.5,-117,-103,40.5,-105,-115],["SEA","CAR",3.5,-103,-117,45.5,-109,-110],["LV","ARI",5.5,-112,-107,46.5,-115,-105],["DET","CHI",-5.5,-108,-111,50.5,-103,-117],["PHI","SF",-16.5,-106,-114,41.5,-107,-112],["DEN","NE",2.5,-115,-104,38.5,-114,-105],["HOU","GB",-3.5,-112,-107,41.5,-109,-110]];
-window.FF_PROPTYPES = {"X9":"Total Pass Completions (incl. overtime)","X11":"Total Carries (incl. overtime)","X15":"Total Passing Interceptions (incl. overtime)","X16":"Total Passing Attempts (incl. overtime)","X17":"Longest Passing Completion (incl. overtime)","X18":"Total Passing Plus Rushing Yards (incl. overtime)","X19":"Longest Reception (incl. overtime)","X20":"Total Rushing Plus Receiving Yards (incl. overtime)","X21":"Longest Rush (incl. overtime)","X22":"Total Kicking Points (incl. overtime)","X23":"Total Extra Points Made (incl. overtime)","X24":"Total Field Goals Made (incl. overtime)","X29":"First Touchdown Scorer","X30":"Last Touchdown Scorer","X31":"Anytime Touchdown Scorer","X32":"Player to score 2 or more touchdowns","X33":"Player to score 3 or more touchdowns","X66":"1st Half Touchdown Scorer","X67":"1st Quarter Touchdown Scorer","X72":"1st Half Total","X74":"1st Half Spread","X75":"1st Quarter Total","X77":"1st Quarter Spread","X78":"2nd Quarter Total","X80":"2nd Quarter Spread","X81":"3rd Quarter Total","X83":"3rd Quarter Spread","X84":"4th Quarter Total","X86":"4th Quarter Spread","X99":"Team 1st Half Total Points","X104":"Team Total Touchdowns","X181":"First Team Touchdown Scorer","X186":"1st Half Total Passing Yards","X187":"1st Half Total Receiving Yards","X189":"1st Half Total Rushing Yards","X191":"1st Quarter Total Passing Yards","X192":"1st Quarter Total Receiving Yards","X193":"1st Quarter Total Rushing Yards","X197":"Rushing + Receiving Yards Milestones","X198":"Passing Touchdown Milestones","X199":"Interceptions Thrown Milestones","X200":"Passing Attempts Milestones","X201":"Rushing Attempts Milestones","X202":"Receptions Milestones","X203":"Kicking Points Milestones","X205":"Field Goals Made Milestones","X207":"Passing Completions Milestones","X209":"Passing + Rushing Yards Milestones","X211":"Passing Yards Milestones - 1st Quarter","X212":"Rushing Yards Milestones - 1st Quarter","X213":"Receiving Yards Milestones - 1st Quarter","X214":"Passing Yards Milestones - 1st Half","X215":"Rushing Yards Milestones - 1st Half","X216":"Receiving Yards Milestones - 1st Half","X312":"2nd Half Spread","X313":"2nd Half Total"};
-window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
-0|Joe Burrow|PY|283.5
+window.FF_PROPGAMES = [["BAL","CIN",-11.5,-112,-107,51.5,-112,-107],["WAS","JAX",-6.5,-109,-110,43.5,-111,-108],["NO","ATL",2.5,-113,-106,45.5,-106,-113],["KC","LAC",7.5,-106,-113,43.5,-106,-114],["IND","CLE",-6,-111,-108,40.5,-115,-104],["NYG","DAL",-3,-119,-101,53.5,-107,-112],["PIT","TEN",2.5,-110,-109,38.5,-106,-113],["BUF","MIA",15.5,-113,-106,43.5,-111,-108],["MIN","NYJ",4.5,100,-120,38.5,-106,-113],["LAR","TB",3.5,-117,-103,40.5,-105,-115],["SEA","CAR",3.5,-103,-117,45.5,-109,-110],["LV","ARI",6,-107,-112,46.5,-115,-105],["DET","CHI",-5.5,-108,-111,50.5,-103,-117],["PHI","SF",-16.5,-106,-114,41.5,-107,-112],["DEN","NE",2.5,-115,-104,38.5,-114,-105],["HOU","GB",-3.5,-112,-107,41.5,-105,-114]];
+window.FF_PROPTYPES = {"X9":"Total Pass Completions (incl. overtime)","X11":"Total Carries (incl. overtime)","X15":"Total Passing Interceptions (incl. overtime)","X16":"Total Passing Attempts (incl. overtime)","X17":"Longest Passing Completion (incl. overtime)","X18":"Total Passing Plus Rushing Yards (incl. overtime)","X19":"Longest Reception (incl. overtime)","X20":"Total Rushing Plus Receiving Yards (incl. overtime)","X21":"Longest Rush (incl. overtime)","X22":"Total Kicking Points (incl. overtime)","X23":"Total Extra Points Made (incl. overtime)","X24":"Total Field Goals Made (incl. overtime)","X25":"Total Assists (incl. overtime)","X26":"Total Tackles (incl. overtime)","X27":"Total Tackles Plus Assists (incl. overtime)","X28":"Total Sacks (incl. overtime)","X29":"First Touchdown Scorer","X30":"Last Touchdown Scorer","X31":"Anytime Touchdown Scorer","X32":"Player to score 2 or more touchdowns","X33":"Player to score 3 or more touchdowns","X66":"1st Half Touchdown Scorer","X67":"1st Quarter Touchdown Scorer","X72":"1st Half Total","X74":"1st Half Spread","X75":"1st Quarter Total","X77":"1st Quarter Spread","X78":"2nd Quarter Total","X80":"2nd Quarter Spread","X81":"3rd Quarter Total","X83":"3rd Quarter Spread","X84":"4th Quarter Total","X86":"4th Quarter Spread","X99":"Team 1st Half Total Points","X104":"Team Total Touchdowns","X181":"First Team Touchdown Scorer","X186":"1st Half Total Passing Yards","X187":"1st Half Total Receiving Yards","X189":"1st Half Total Rushing Yards","X191":"1st Quarter Total Passing Yards","X192":"1st Quarter Total Receiving Yards","X193":"1st Quarter Total Rushing Yards","X197":"Rushing + Receiving Yards Milestones","X198":"Passing Touchdown Milestones","X199":"Interceptions Thrown Milestones","X200":"Passing Attempts Milestones","X201":"Rushing Attempts Milestones","X202":"Receptions Milestones","X203":"Kicking Points Milestones","X205":"Field Goals Made Milestones","X206":"Tackles + Assists Milestones","X207":"Passing Completions Milestones","X208":"Tackles Milestones","X209":"Passing + Rushing Yards Milestones","X210":"Sacks Milestones","X211":"Passing Yards Milestones - 1st Quarter","X212":"Rushing Yards Milestones - 1st Quarter","X213":"Receiving Yards Milestones - 1st Quarter","X214":"Passing Yards Milestones - 1st Half","X215":"Rushing Yards Milestones - 1st Half","X216":"Receiving Yards Milestones - 1st Half","X217":"Assists Milestones (Football)","X312":"2nd Half Spread","X313":"2nd Half Total"};
+window.FF_PROPS = `0|Jacoby Brissett|PY|232.5
+0|Joe Burrow|PY|281.5
 0|Jacoby Brissett|X9|20.5
 0|Joe Burrow|X9|25.5
 0|Jacoby Brissett|PT|1.5
@@ -15,24 +15,24 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 0|Justice Hill|X11|7.5
 0|Chase Brown|X11|11.5
 0|Jacoby Brissett|RY|8.5
-0|Derrick Henry|RY|45.5
+0|Derrick Henry|RY|43.5
 0|Samaje Perine|RY|32.5
 0|Joe Burrow|RY|7.5
 0|Justice Hill|RY|38.5
-0|Chase Brown|RY|48.5
+0|Chase Brown|RY|47.5
 0|Derrick Henry|CY|7.5
 0|Mike Gesicki|CY|17.5
 0|Mark Andrews|CY|26.5
 0|Samaje Perine|CY|7.5
 0|Drew Sample|CY|7.5
 0|Justice Hill|CY|19.5
-0|Tee Higgins|CY|70.5
+0|Tee Higgins|CY|69.5
 0|Chase Brown|CY|19.5
 0|Ja'Marr Chase|CY|89.5
 0|Andrei Iosivas|CY|10.5
-0|Zay Flowers|CY|76.5
-0|Matt Hibner|CY|13.5
-0|Ja'Kobi Lane|CY|48.5
+0|Zay Flowers|CY|75.5
+0|Matt Hibner|CY|14.5
+0|Ja'Kobi Lane|CY|49.5
 0|Jack Endries|CY|9.5
 0|Derrick Henry|RC|1.5
 0|Mike Gesicki|RC|1.5
@@ -50,39 +50,71 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 0|Jack Endries|RC|1.5
 0|Jacoby Brissett|X15|0.5
 0|Joe Burrow|X15|0.5
-0|Jacoby Brissett|X16|33.5
+0|Jacoby Brissett|X16|32.5
 0|Joe Burrow|X16|34.5
 0|Jacoby Brissett|X17|37.5
 0|Joe Burrow|X17|38.5
-0|Jacoby Brissett|X18|245.5
-0|Joe Burrow|X18|293.5
+0|Jacoby Brissett|X18|244.5
+0|Joe Burrow|X18|291.5
 0|Derrick Henry|X19|7.5
 0|Mike Gesicki|X19|12.5
 0|Mark Andrews|X19|13.5
-0|Drew Sample|X19|7.5
 0|Justice Hill|X19|11.5
-0|Tee Higgins|X19|24.5
+0|Tee Higgins|X19|23.5
 0|Chase Brown|X19|10.5
 0|Ja'Marr Chase|X19|26.5
 0|Andrei Iosivas|X19|8.5
 0|Zay Flowers|X19|26.5
-0|Matt Hibner|X19|9.5
+0|Matt Hibner|X19|10.5
 0|Ja'Kobi Lane|X19|22.5
 0|Jack Endries|X19|7.5
-0|Derrick Henry|X20|56.5
+0|Derrick Henry|X20|55.5
 0|Samaje Perine|X20|44.5
-0|Justice Hill|X20|63.5
-0|Chase Brown|X20|73.5
+0|Justice Hill|X20|64.5
+0|Chase Brown|X20|71.5
 0|Derrick Henry|X21|13.5
 0|Samaje Perine|X21|11.5
 0|Justice Hill|X21|13.5
-0|Chase Brown|X21|13.5
+0|Chase Brown|X21|12.5
 0|Evan McPherson|X22|9.5
 0|Tyler Loop|X22|6.5
 0|Evan McPherson|X23|3.5
 0|Tyler Loop|X23|1.5
 0|Evan McPherson|X24|1.5
 0|Tyler Loop|X24|1.5
+0|Roquan Smith|X25|5.5
+0|Bryan Cook|X25|2.5
+0|Demetrius Knight Jr.|X25|3.5
+0|Trenton Simpson|X25|3.5
+0|Barrett Carter|X25|3.5
+0|Jordan Battle|X25|1.5
+0|DJ Turner II|X25|0.5
+0|Nate Wiggins|X25|0.5
+0|Malaki Starks|X25|2.5
+0|Roquan Smith|X26|3.5
+0|Bryan Cook|X26|3.5
+0|Demetrius Knight Jr.|X26|3.5
+0|Trenton Simpson|X26|3.5
+0|Barrett Carter|X26|3.5
+0|Jordan Battle|X26|2.5
+0|DJ Turner II|X26|1.5
+0|Nate Wiggins|X26|1.5
+0|Malaki Starks|X26|2.5
+0|Roquan Smith|X27|8.5
+0|Bryan Cook|X27|5.5
+0|Demetrius Knight Jr.|X27|7.5
+0|Trenton Simpson|X27|7.5
+0|Barrett Carter|X27|7.5
+0|Jordan Battle|X27|5.5
+0|DJ Turner II|X27|2.5
+0|Nate Wiggins|X27|2.5
+0|Malaki Starks|X27|5.5
+0|Calais Campbell|X28|0.25
+0|Jonathan Allen|X28|0.25
+0|Nnamdi Madubuike|X28|0.25
+0|Dexter Lawrence II|X28|0.25
+0|Boye Mafe|X28|0.25
+0|Myles Murphy|X28|0.25
 0|Nick Vannett|X29|Y
 0|Jacoby Brissett|X29|Y
 0|Derrick Henry|X29|Y
@@ -187,7 +219,6 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 0|Tahj Brooks|X32|Y
 0|Zay Flowers|X32|Y
 0|Matt Hibner|X32|Y
-0|Adam Randall|X32|Y
 0|Rasheen Ali|X32|Y
 0|Cam Grandy|X32|Y
 0|Ja'Kobi Lane|X32|Y
@@ -210,10 +241,10 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 0|Ja'Marr Chase|X33|Y
 0|Andrei Iosivas|X33|Y
 0|Dohnte Meyers|X33|Y
+0|Tahj Brooks|X33|Y
 0|Zay Flowers|X33|Y
 0|Matt Hibner|X33|Y
 0|Ja'Kobi Lane|X33|Y
-0|Josh Cuevas|X33|Y
 0|Jack Endries|X33|Y
 0|Elijah Sarratt|X33|Y
 0|CIN|X33|Y
@@ -286,11 +317,11 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 0|GAME|X81|10.5
 0|CIN|X83|-1.5
 0|BAL|X83|1.5
-0|GAME|X84|14.5
+0|GAME|X84|13.5
 0|CIN|X86|-3.5
 0|BAL|X86|3.5
 0|CIN|TT|21.5-41.5
-0|BAL|TT|10.5-30.5
+0|BAL|TT|9.5-29.5
 0|CIN|X99|16.5
 0|BAL|X99|9.5
 0|CIN|X104|3.5
@@ -323,21 +354,21 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 0|Colbie Young|X181|Y
 0|CIN|X181|Y
 0|BAL|X181|Y
-0|Jacoby Brissett|X186|105.5
-0|Joe Burrow|X186|154.5
+0|Jacoby Brissett|X186|104.5
+0|Joe Burrow|X186|153.5
 0|Mike Gesicki|X187|7.5
 0|Mark Andrews|X187|9.5
 0|Justice Hill|X187|6.5
 0|Tee Higgins|X187|37.5
 0|Chase Brown|X187|9.5
-0|Ja'Marr Chase|X187|49.5
-0|Zay Flowers|X187|33.5
+0|Ja'Marr Chase|X187|50.5
+0|Zay Flowers|X187|32.5
 0|Ja'Kobi Lane|X187|20.5
-0|Derrick Henry|X189|24.5
+0|Derrick Henry|X189|22.5
 0|Samaje Perine|X189|13.5
-0|Justice Hill|X189|17.5
+0|Justice Hill|X189|16.5
 0|Chase Brown|X189|21.5
-0|Jacoby Brissett|X191|40.5
+0|Jacoby Brissett|X191|39.5
 0|Joe Burrow|X191|71.5
 0|Mike Gesicki|X192|0.5
 0|Mark Andrews|X192|0.5
@@ -347,24 +378,24 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 0|Ja'Marr Chase|X192|22.5
 0|Zay Flowers|X192|12.5
 0|Ja'Kobi Lane|X192|0.5
-0|Derrick Henry|X193|11.5
+0|Derrick Henry|X193|10.5
 0|Samaje Perine|X193|5.5
 0|Justice Hill|X193|5.5
 0|Chase Brown|X193|8.5
 0|Jacoby Brissett|PYm|150-420
-0|Joe Burrow|PYm|190-450
+0|Joe Burrow|PYm|200-450
 0|Derrick Henry|CYm|8-50
-0|Mike Gesicki|CYm|10-100
+0|Mike Gesicki|CYm|10-90
 0|Mark Andrews|CYm|10-100
 0|Samaje Perine|CYm|8-60
-0|Drew Sample|CYm|8-60
+0|Drew Sample|CYm|8-70
 0|Justice Hill|CYm|10-90
 0|Tee Higgins|CYm|20-180
-0|Chase Brown|CYm|10-90
+0|Chase Brown|CYm|10-80
 0|Ja'Marr Chase|CYm|40-200
 0|Andrei Iosivas|CYm|10-70
 0|Zay Flowers|CYm|20-200
-0|Matt Hibner|CYm|10-70
+0|Matt Hibner|CYm|10-80
 0|Ja'Kobi Lane|CYm|10-160
 0|Jack Endries|CYm|10-70
 0|Jacoby Brissett|RYm|9-50
@@ -373,15 +404,15 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 0|Joe Burrow|RYm|8-50
 0|Justice Hill|RYm|10-130
 0|Chase Brown|RYm|15-140
-0|Derrick Henry|X197|25,40,50,57,60,70,80,90,100,110,120,130,140,150,160
+0|Derrick Henry|X197|25,40,50,56,60,70,80,90,100,110,120,130,140,150,160
 0|Samaje Perine|X197|25,40,45,50,60,70,80,90,100,110,120,130,140
-0|Justice Hill|X197|25,40,50,60,64,70,80,90,100,110,120,130,140,150,160
-0|Chase Brown|X197|40,50,60,70,74,80,90,100,110,120,130,140,150,160,170
+0|Justice Hill|X197|25,40,50,60,65,70,80,90,100,110,120,130,140,150,160
+0|Chase Brown|X197|40,50,60,70,72,80,90,100,110,120,130,140,150,160,170
 0|Jacoby Brissett|X198|1,2,3,4
 0|Joe Burrow|X198|1,2,3,4,5,6
 0|Jacoby Brissett|X199|1,2
 0|Joe Burrow|X199|1,2
-0|Jacoby Brissett|X200|24,26,28,30,32,34,36,38,40,42,44,46,48
+0|Jacoby Brissett|X200|24,26,28,30,32,33,34,36,38,40,42,44,46,48
 0|Joe Burrow|X200|26,28,30,32,34,35,36,38,40,42,44,46,48
 0|Derrick Henry|X201|8,10,12,13,14,16,18,20,22
 0|Samaje Perine|X201|6,8,9,10,12,14,16
@@ -401,14 +432,48 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 0|Matt Hibner|X202|2,3,4,5,6
 0|Ja'Kobi Lane|X202|2,3,4,5,6,7,8,9,10
 0|Jack Endries|X202|2,3,4,5
-0|Evan McPherson|X203|6,8,10,13
+0|Evan McPherson|X203|4,6,8,10,13
 0|Tyler Loop|X203|4,6,8,10,13
 0|Evan McPherson|X205|1,2,3,4,5
 0|Tyler Loop|X205|1,2,3,4
+0|Roquan Smith|X206|5,6,7,8,9,10,11,12,13,14,15,16
+0|Bryan Cook|X206|3,4,5,6,7,8,9,10,11,12
+0|Demetrius Knight Jr.|X206|4,5,6,7,8,9,10,11,12,13,14
+0|Trenton Simpson|X206|5,6,7,8,9,10,11,12,13,14
+0|Barrett Carter|X206|4,5,6,7,8,9,10,11,12,13,14
+0|Jordan Battle|X206|2,3,4,5,6,7,8,10
+0|DJ Turner II|X206|1,2,3,4,5,6
+0|Nate Wiggins|X206|1,2,3,4,5,6,7
+0|Malaki Starks|X206|3,4,5,6,7,8,9,10,11
 0|Jacoby Brissett|X207|14,16,18,20,21,22,24,26,28,30,32
 0|Joe Burrow|X207|18,20,22,24,26,28,30,32,34
-0|Jacoby Brissett|X209|150,160,170,180,190,200,210,220,230,240,246,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430
-0|Joe Burrow|X209|190,200,210,220,230,240,250,260,270,280,290,294,300,310,320,330,340,350,360,370,380,390,400,410,420,430,440,450,460,470
+0|Roquan Smith|X208|2,3,4,5,6,7
+0|Bryan Cook|X208|2,3,4,5,6,7,8
+0|Demetrius Knight Jr.|X208|3,4,5,6,7
+0|Trenton Simpson|X208|2,4,5,6,7,8
+0|Barrett Carter|X208|2,3,4,5,6,7
+0|Jordan Battle|X208|2,3,4,5,6,7
+0|DJ Turner II|X208|1,2,3,4
+0|Nate Wiggins|X208|1,2,3,4,5
+0|Malaki Starks|X208|2,3,4,5,6,7
+0|Jacoby Brissett|X209|150,160,170,180,190,200,210,220,230,240,245,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430
+0|Joe Burrow|X209|190,200,210,220,230,240,250,260,270,280,290,292,300,310,320,330,340,350,360,370,380,390,400,410,420,430,440,450,460,470
+0|Calais Campbell|X210|1,2
+0|Jonathan Allen|X210|1,2
+0|B.J. Hill|X210|1
+0|Roquan Smith|X210|1
+0|Nnamdi Madubuike|X210|1,2
+0|Dexter Lawrence II|X210|1,2
+0|Boye Mafe|X210|1,2,3
+0|Travis Jones|X210|1
+0|Demetrius Knight Jr.|X210|1
+0|Myles Murphy|X210|1,2
+0|Trenton Simpson|X210|1
+0|Barrett Carter|X210|1
+0|Kris Jenkins Jr.|X210|1
+0|Jordan Battle|X210|1
+0|Zion Young|X210|1,2
+0|Ethan Burke|X210|1
 0|Jacoby Brissett|X211|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
 0|Joe Burrow|X211|20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
 0|Derrick Henry|X212|5,10,15,20,25,30,35,40,45,50
@@ -424,12 +489,12 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 0|Zay Flowers|X213|5,10,15,20,25,30,35,40,45,50
 0|Ja'Kobi Lane|X213|5,10,15,20,25,30,35,40,45,50
 0|Jacoby Brissett|X214|60,65,70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195
-0|Joe Burrow|X214|100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200,205,210,215,220
+0|Joe Burrow|X214|105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200,205,210,215,220
 0|Derrick Henry|X215|10,15,20,25,30,35,40,45,50,55,60,65,70
-0|Samaje Perine|X215|5,10,15,20,25,30,35,40,45
+0|Samaje Perine|X215|5,10,15,20,25,30,35,40,45,50
 0|Justice Hill|X215|5,10,15,20,25,30,35,40,45,50,55
 0|Chase Brown|X215|10,15,20,25,30,35,40,45,50,55,60,65
-0|Mike Gesicki|X216|5,10,15,20,25,30,35,40,45
+0|Mike Gesicki|X216|5,10,15,20,25,30,35,40
 0|Mark Andrews|X216|5,10,15,20,25,30,35,40
 0|Justice Hill|X216|5,10,15,20,25,30
 0|Tee Higgins|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100
@@ -437,1632 +502,1653 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 0|Ja'Marr Chase|X216|10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100
 0|Zay Flowers|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90
 0|Ja'Kobi Lane|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70
+0|Roquan Smith|X217|4,5,6,7,8,9,10
+0|Bryan Cook|X217|1,2,3,4,5,6
+0|Demetrius Knight Jr.|X217|2,3,4,5,6,7,8
+0|Trenton Simpson|X217|2,3,4,5,6,7,8
+0|Barrett Carter|X217|3,4,5,6,7,8
+0|Jordan Battle|X217|2,3
+0|DJ Turner II|X217|1,2,3
+0|Nate Wiggins|X217|1,2,3
+0|Malaki Starks|X217|2,3,4,5,6
 0|CIN|X312|-5.5
 0|BAL|X312|5.5
-0|GAME|X313|25.5
-1|Anthony Richardson Sr.|PY|172.5
-1|Shedeur Sanders|PY|217.5
-1|Anthony Richardson Sr.|X9|16.5
-1|Shedeur Sanders|X9|20.5
-1|Anthony Richardson Sr.|PT|0.5
-1|Shedeur Sanders|PT|1.5
-1|Jonathan Taylor|X11|14.5
-1|Quinshon Judkins|X11|11.5
-1|Seth McGowan|X11|5.5
-1|Dylan Sampson|X11|8.5
-1|Jonathan Taylor|RY|52.5
-1|Anthony Richardson Sr.|RY|45.5
-1|Shedeur Sanders|RY|21.5
-1|Quinshon Judkins|RY|49.5
-1|Seth McGowan|RY|19.5
-1|Dylan Sampson|RY|30.5
-1|Laquon Treadwell|CY|20.5
-1|Ashton Dulin|CY|15.5
-1|Jerry Jeudy|CY|14.5
-1|Jonathan Taylor|CY|18.5
-1|Anthony Gould|CY|32.5
-1|Tyler Warren|CY|47.5
-1|Quinshon Judkins|CY|7.5
-1|Denzel Boston|CY|39.5
-1|KC Concepcion|CY|40.5
-1|Dylan Sampson|CY|20.5
-1|Harold Fannin Jr.|CY|50.5
-1|Laquon Treadwell|RC|1.5
-1|Ashton Dulin|RC|1.5
-1|Jerry Jeudy|RC|1.5
-1|Jonathan Taylor|RC|2.5
-1|Anthony Gould|RC|2.5
-1|Tyler Warren|RC|4.5
-1|Quinshon Judkins|RC|1.5
-1|Denzel Boston|RC|2.5
-1|KC Concepcion|RC|3.5
-1|Dylan Sampson|RC|3.5
-1|Harold Fannin Jr.|RC|4.5
-1|Anthony Richardson Sr.|X15|0.5
-1|Shedeur Sanders|X15|0.5
-1|Anthony Richardson Sr.|X16|29.5
-1|Shedeur Sanders|X16|30.5
-1|Anthony Richardson Sr.|X17|31.5
-1|Shedeur Sanders|X17|33.5
-1|Anthony Richardson Sr.|X18|221.5
-1|Shedeur Sanders|X18|242.5
-1|Laquon Treadwell|X19|14.5
-1|Ashton Dulin|X19|12.5
-1|Jerry Jeudy|X19|11.5
-1|Jonathan Taylor|X19|9.5
-1|Anthony Gould|X19|20.5
-1|Tyler Warren|X19|17.5
-1|Denzel Boston|X19|20.5
-1|KC Concepcion|X19|18.5
-1|Dylan Sampson|X19|9.5
-1|Harold Fannin Jr.|X19|18.5
-1|Jonathan Taylor|X20|76.5
-1|Quinshon Judkins|X20|61.5
-1|Dylan Sampson|X20|55.5
-1|Jonathan Taylor|X21|12.5
-1|Quinshon Judkins|X21|12.5
-1|Dylan Sampson|X21|9.5
-1|Pharaoh Brown|X29|Y
-1|Laquon Treadwell|X29|Y
-1|Harrison Bryant|X29|Y
-1|Quez Watkins|X29|Y
-1|Ashton Dulin|X29|Y
-1|Tylan Wallace|X29|Y
-1|Jerry Jeudy|X29|Y
-1|Jonathan Taylor|X29|Y
-1|Blake Whiteheart|X29|Y
-1|Anthony Richardson Sr.|X29|Y
-1|Anthony Gould|X29|Y
-1|Tyler Warren|X29|Y
-1|Shedeur Sanders|X29|Y
-1|Raheim Sanders|X29|Y
-1|Malachi Corley|X29|Y
-1|Deion Burks|X29|Y
-1|Carsen Ryan|X29|Y
-1|Quinshon Judkins|X29|Y
-1|Seth McGowan|X29|Y
-1|Dillon Bell|X29|Y
-1|Drew Ogletree|X29|Y
-1|Isaiah Bond|X29|Y
-1|Denzel Boston|X29|Y
-1|KC Concepcion|X29|Y
-1|DJ Giddens|X29|Y
-1|Zaire Mitchell-Paden|X29|Y
-1|Dylan Sampson|X29|Y
-1|Harold Fannin Jr.|X29|Y
-1|CLE|X29|Y
-1|IND|X29|Y
+0|GAME|X313|24.5
+1|Trevor Lawrence|PY|234.5
+1|Jayden Daniels|PY|204.5
+1|Trevor Lawrence|X9|19.5
+1|Jayden Daniels|X9|19.5
+1|Trevor Lawrence|PT|1.5
+1|Jayden Daniels|PT|0.5
+1|J.K. Dobbins|X11|9.5
+1|Jacory Croskey-Merritt|X11|14.5
+1|Bhayshul Tuten|X11|14.5
+1|Austin Ekeler|RY|14.5
+1|J.K. Dobbins|RY|36.5
+1|Trevor Lawrence|RY|12.5
+1|Jayden Daniels|RY|29.5
+1|Jacory Croskey-Merritt|RY|46.5
+1|Bhayshul Tuten|RY|48.5
+1|Stefon Diggs|CY|41.5
+1|Jakobi Meyers|CY|46.5
+1|Chig Okonkwo|CY|30.5
+1|Brenton Strange|CY|36.5
+1|Parker Washington|CY|74.5
+1|Antonio Williams|CY|52.5
+1|Stefon Diggs|RC|4.5
+1|Jakobi Meyers|RC|3.5
+1|Chig Okonkwo|RC|3.5
+1|Brenton Strange|RC|3.5
+1|Parker Washington|RC|4.5
+1|Antonio Williams|RC|4.5
+1|Trevor Lawrence|X15|0.5
+1|Jayden Daniels|X15|0.5
+1|Trevor Lawrence|X16|30.5
+1|Jayden Daniels|X16|30.5
+1|Trevor Lawrence|X17|38.5
+1|Jayden Daniels|X17|31.5
+1|Trevor Lawrence|X18|250.5
+1|Jayden Daniels|X18|237.5
+1|Stefon Diggs|X19|17.5
+1|Jakobi Meyers|X19|19.5
+1|Chig Okonkwo|X19|14.5
+1|Brenton Strange|X19|17.5
+1|Parker Washington|X19|27.5
+1|Antonio Williams|X19|19.5
+1|J.K. Dobbins|X21|11.5
+1|Trevor Lawrence|X21|8.5
+1|Jayden Daniels|X21|12.5
+1|Jacory Croskey-Merritt|X21|12.5
+1|Bhayshul Tuten|X21|12.5
+1|Riley Patterson|X22|6.5
+1|Cam Little|X22|8.5
+1|Riley Patterson|X23|1.5
+1|Cam Little|X23|2.5
+1|Riley Patterson|X24|1.5
+1|Cam Little|X24|1.5
+1|Ameer Abdullah|X29|Y
+1|Stefon Diggs|X29|Y
+1|Austin Ekeler|X29|Y
+1|Jakobi Meyers|X29|Y
+1|Van Jefferson|X29|Y
+1|John Bates|X29|Y
+1|J.K. Dobbins|X29|Y
+1|Quintin Morris|X29|Y
+1|Trevor Lawrence|X29|Y
+1|Chig Okonkwo|X29|Y
+1|Colson Yankoff|X29|Y
+1|Chris Rodriguez Jr.|X29|Y
+1|Jayden Daniels|X29|Y
+1|Brenton Strange|X29|Y
+1|Parker Washington|X29|Y
+1|Jacory Croskey-Merritt|X29|Y
+1|Jaden Bradley|X29|Y
+1|Travis Hunter|X29|Y
+1|Nate Boerkircher|X29|Y
+1|Ben Sinnott|X29|Y
+1|Rachaad White|X29|Y
+1|Josh Cameron|X29|Y
+1|Bhayshul Tuten|X29|Y
+1|LeQuint Allen Jr.|X29|Y
+1|Tanner Koziol|X29|Y
+1|Antonio Williams|X29|Y
+1|CJ Williams|X29|Y
+1|WAS|X29|Y
+1|JAX|X29|Y
 1|GAME|X29|Y
-1|Pharaoh Brown|X30|Y
-1|Laquon Treadwell|X30|Y
-1|Harrison Bryant|X30|Y
-1|Quez Watkins|X30|Y
-1|Ashton Dulin|X30|Y
-1|Tylan Wallace|X30|Y
-1|Jerry Jeudy|X30|Y
-1|Jonathan Taylor|X30|Y
-1|Blake Whiteheart|X30|Y
-1|Anthony Richardson Sr.|X30|Y
-1|Anthony Gould|X30|Y
-1|Tyler Warren|X30|Y
-1|Shedeur Sanders|X30|Y
-1|Raheim Sanders|X30|Y
-1|Malachi Corley|X30|Y
-1|Deion Burks|X30|Y
-1|Carsen Ryan|X30|Y
-1|Quinshon Judkins|X30|Y
-1|Seth McGowan|X30|Y
-1|Dillon Bell|X30|Y
-1|Drew Ogletree|X30|Y
-1|Isaiah Bond|X30|Y
-1|Denzel Boston|X30|Y
-1|KC Concepcion|X30|Y
-1|DJ Giddens|X30|Y
-1|Zaire Mitchell-Paden|X30|Y
-1|Dylan Sampson|X30|Y
-1|Harold Fannin Jr.|X30|Y
-1|CLE|X30|Y
-1|IND|X30|Y
+1|Ameer Abdullah|X30|Y
+1|Stefon Diggs|X30|Y
+1|Austin Ekeler|X30|Y
+1|Jakobi Meyers|X30|Y
+1|Van Jefferson|X30|Y
+1|John Bates|X30|Y
+1|J.K. Dobbins|X30|Y
+1|Quintin Morris|X30|Y
+1|Trevor Lawrence|X30|Y
+1|Chig Okonkwo|X30|Y
+1|Colson Yankoff|X30|Y
+1|Chris Rodriguez Jr.|X30|Y
+1|Jayden Daniels|X30|Y
+1|Brenton Strange|X30|Y
+1|Parker Washington|X30|Y
+1|Jacory Croskey-Merritt|X30|Y
+1|Jaden Bradley|X30|Y
+1|Travis Hunter|X30|Y
+1|Nate Boerkircher|X30|Y
+1|Ben Sinnott|X30|Y
+1|Rachaad White|X30|Y
+1|Josh Cameron|X30|Y
+1|Bhayshul Tuten|X30|Y
+1|LeQuint Allen Jr.|X30|Y
+1|Tanner Koziol|X30|Y
+1|Antonio Williams|X30|Y
+1|CJ Williams|X30|Y
+1|WAS|X30|Y
+1|JAX|X30|Y
 1|GAME|X30|Y
-1|Pharaoh Brown|X31|Y
-1|Laquon Treadwell|X31|Y
-1|Harrison Bryant|X31|Y
-1|Quez Watkins|X31|Y
-1|Ashton Dulin|X31|Y
-1|Tylan Wallace|X31|Y
-1|Jerry Jeudy|X31|Y
-1|Jonathan Taylor|X31|Y
-1|Blake Whiteheart|X31|Y
-1|Anthony Richardson Sr.|X31|Y
-1|Anthony Gould|X31|Y
-1|Tyler Warren|X31|Y
-1|Shedeur Sanders|X31|Y
-1|Raheim Sanders|X31|Y
-1|Malachi Corley|X31|Y
-1|Deion Burks|X31|Y
-1|Carsen Ryan|X31|Y
-1|Quinshon Judkins|X31|Y
-1|Seth McGowan|X31|Y
-1|Dillon Bell|X31|Y
-1|Drew Ogletree|X31|Y
-1|Isaiah Bond|X31|Y
-1|Denzel Boston|X31|Y
-1|KC Concepcion|X31|Y
-1|DJ Giddens|X31|Y
-1|Zaire Mitchell-Paden|X31|Y
-1|Dylan Sampson|X31|Y
-1|Harold Fannin Jr.|X31|Y
-1|CLE|X31|Y
-1|IND|X31|Y
-1|Pharaoh Brown|X32|Y
-1|Laquon Treadwell|X32|Y
-1|Harrison Bryant|X32|Y
-1|Quez Watkins|X32|Y
-1|Ashton Dulin|X32|Y
-1|Tylan Wallace|X32|Y
-1|Jerry Jeudy|X32|Y
-1|Jonathan Taylor|X32|Y
-1|Blake Whiteheart|X32|Y
-1|Anthony Richardson Sr.|X32|Y
-1|Anthony Gould|X32|Y
-1|Tyler Warren|X32|Y
-1|Shedeur Sanders|X32|Y
-1|Raheim Sanders|X32|Y
-1|Malachi Corley|X32|Y
-1|Deion Burks|X32|Y
-1|Carsen Ryan|X32|Y
-1|Quinshon Judkins|X32|Y
-1|Seth McGowan|X32|Y
-1|Dillon Bell|X32|Y
-1|Drew Ogletree|X32|Y
-1|Isaiah Bond|X32|Y
-1|Denzel Boston|X32|Y
-1|KC Concepcion|X32|Y
-1|DJ Giddens|X32|Y
-1|Dylan Sampson|X32|Y
-1|Harold Fannin Jr.|X32|Y
-1|CLE|X32|Y
-1|IND|X32|Y
-1|Laquon Treadwell|X33|Y
-1|Ashton Dulin|X33|Y
-1|Jerry Jeudy|X33|Y
-1|Jonathan Taylor|X33|Y
-1|Anthony Richardson Sr.|X33|Y
-1|Anthony Gould|X33|Y
-1|Tyler Warren|X33|Y
-1|Shedeur Sanders|X33|Y
-1|Raheim Sanders|X33|Y
-1|Quinshon Judkins|X33|Y
-1|Seth McGowan|X33|Y
-1|Denzel Boston|X33|Y
-1|KC Concepcion|X33|Y
-1|Dylan Sampson|X33|Y
-1|Harold Fannin Jr.|X33|Y
-1|CLE|X33|Y
-1|IND|X33|Y
-1|Pharaoh Brown|X66|Y
-1|Laquon Treadwell|X66|Y
-1|Harrison Bryant|X66|Y
-1|Quez Watkins|X66|Y
-1|Ashton Dulin|X66|Y
-1|Tylan Wallace|X66|Y
-1|Jerry Jeudy|X66|Y
-1|Jonathan Taylor|X66|Y
-1|Blake Whiteheart|X66|Y
-1|Anthony Richardson Sr.|X66|Y
-1|Anthony Gould|X66|Y
-1|Tyler Warren|X66|Y
-1|Shedeur Sanders|X66|Y
-1|Raheim Sanders|X66|Y
-1|Malachi Corley|X66|Y
-1|Deion Burks|X66|Y
-1|Carsen Ryan|X66|Y
-1|Quinshon Judkins|X66|Y
-1|Seth McGowan|X66|Y
-1|Dillon Bell|X66|Y
-1|Drew Ogletree|X66|Y
-1|Isaiah Bond|X66|Y
-1|Denzel Boston|X66|Y
-1|KC Concepcion|X66|Y
-1|DJ Giddens|X66|Y
-1|Zaire Mitchell-Paden|X66|Y
-1|Dylan Sampson|X66|Y
-1|Harold Fannin Jr.|X66|Y
-1|CLE|X66|Y
-1|IND|X66|Y
-1|Pharaoh Brown|X67|Y
-1|Laquon Treadwell|X67|Y
-1|Harrison Bryant|X67|Y
-1|Quez Watkins|X67|Y
-1|Ashton Dulin|X67|Y
-1|Tylan Wallace|X67|Y
-1|Jerry Jeudy|X67|Y
-1|Jonathan Taylor|X67|Y
-1|Blake Whiteheart|X67|Y
-1|Anthony Richardson Sr.|X67|Y
-1|Anthony Gould|X67|Y
-1|Tyler Warren|X67|Y
-1|Shedeur Sanders|X67|Y
-1|Raheim Sanders|X67|Y
-1|Malachi Corley|X67|Y
-1|Deion Burks|X67|Y
-1|Carsen Ryan|X67|Y
-1|Quinshon Judkins|X67|Y
-1|Seth McGowan|X67|Y
-1|Dillon Bell|X67|Y
-1|Drew Ogletree|X67|Y
-1|Isaiah Bond|X67|Y
-1|Denzel Boston|X67|Y
-1|KC Concepcion|X67|Y
-1|DJ Giddens|X67|Y
-1|Zaire Mitchell-Paden|X67|Y
-1|Dylan Sampson|X67|Y
-1|Harold Fannin Jr.|X67|Y
-1|CLE|X67|Y
-1|IND|X67|Y
-1|GAME|X72|20.5
-1|CLE|X74|-3.5
-1|IND|X74|3.5
+1|Ameer Abdullah|X31|Y
+1|Stefon Diggs|X31|Y
+1|Austin Ekeler|X31|Y
+1|Jakobi Meyers|X31|Y
+1|Van Jefferson|X31|Y
+1|John Bates|X31|Y
+1|J.K. Dobbins|X31|Y
+1|Quintin Morris|X31|Y
+1|Trevor Lawrence|X31|Y
+1|Chig Okonkwo|X31|Y
+1|Colson Yankoff|X31|Y
+1|Chris Rodriguez Jr.|X31|Y
+1|Jayden Daniels|X31|Y
+1|Brenton Strange|X31|Y
+1|Parker Washington|X31|Y
+1|Jacory Croskey-Merritt|X31|Y
+1|Jaden Bradley|X31|Y
+1|Travis Hunter|X31|Y
+1|Nate Boerkircher|X31|Y
+1|Ben Sinnott|X31|Y
+1|Rachaad White|X31|Y
+1|Josh Cameron|X31|Y
+1|Bhayshul Tuten|X31|Y
+1|LeQuint Allen Jr.|X31|Y
+1|Tanner Koziol|X31|Y
+1|Antonio Williams|X31|Y
+1|CJ Williams|X31|Y
+1|WAS|X31|Y
+1|JAX|X31|Y
+1|Ameer Abdullah|X32|Y
+1|Stefon Diggs|X32|Y
+1|Austin Ekeler|X32|Y
+1|Jakobi Meyers|X32|Y
+1|Van Jefferson|X32|Y
+1|John Bates|X32|Y
+1|J.K. Dobbins|X32|Y
+1|Quintin Morris|X32|Y
+1|Trevor Lawrence|X32|Y
+1|Chig Okonkwo|X32|Y
+1|Colson Yankoff|X32|Y
+1|Chris Rodriguez Jr.|X32|Y
+1|Jayden Daniels|X32|Y
+1|Brenton Strange|X32|Y
+1|Parker Washington|X32|Y
+1|Jacory Croskey-Merritt|X32|Y
+1|Jaden Bradley|X32|Y
+1|Travis Hunter|X32|Y
+1|Nate Boerkircher|X32|Y
+1|Ben Sinnott|X32|Y
+1|Rachaad White|X32|Y
+1|Josh Cameron|X32|Y
+1|Bhayshul Tuten|X32|Y
+1|LeQuint Allen Jr.|X32|Y
+1|Tanner Koziol|X32|Y
+1|Antonio Williams|X32|Y
+1|CJ Williams|X32|Y
+1|WAS|X32|Y
+1|JAX|X32|Y
+1|Stefon Diggs|X33|Y
+1|Austin Ekeler|X33|Y
+1|Jakobi Meyers|X33|Y
+1|Van Jefferson|X33|Y
+1|John Bates|X33|Y
+1|J.K. Dobbins|X33|Y
+1|Trevor Lawrence|X33|Y
+1|Chig Okonkwo|X33|Y
+1|Chris Rodriguez Jr.|X33|Y
+1|Jayden Daniels|X33|Y
+1|Brenton Strange|X33|Y
+1|Parker Washington|X33|Y
+1|Jacory Croskey-Merritt|X33|Y
+1|Nate Boerkircher|X33|Y
+1|Ben Sinnott|X33|Y
+1|Josh Cameron|X33|Y
+1|Bhayshul Tuten|X33|Y
+1|Tanner Koziol|X33|Y
+1|Antonio Williams|X33|Y
+1|CJ Williams|X33|Y
+1|WAS|X33|Y
+1|JAX|X33|Y
+1|Ameer Abdullah|X66|Y
+1|Stefon Diggs|X66|Y
+1|Austin Ekeler|X66|Y
+1|Jakobi Meyers|X66|Y
+1|Van Jefferson|X66|Y
+1|John Bates|X66|Y
+1|J.K. Dobbins|X66|Y
+1|Quintin Morris|X66|Y
+1|Trevor Lawrence|X66|Y
+1|Chig Okonkwo|X66|Y
+1|Colson Yankoff|X66|Y
+1|Chris Rodriguez Jr.|X66|Y
+1|Jayden Daniels|X66|Y
+1|Brenton Strange|X66|Y
+1|Parker Washington|X66|Y
+1|Jacory Croskey-Merritt|X66|Y
+1|Jaden Bradley|X66|Y
+1|Travis Hunter|X66|Y
+1|Nate Boerkircher|X66|Y
+1|Ben Sinnott|X66|Y
+1|Rachaad White|X66|Y
+1|Josh Cameron|X66|Y
+1|Bhayshul Tuten|X66|Y
+1|LeQuint Allen Jr.|X66|Y
+1|Tanner Koziol|X66|Y
+1|Antonio Williams|X66|Y
+1|CJ Williams|X66|Y
+1|WAS|X66|Y
+1|JAX|X66|Y
+1|Ameer Abdullah|X67|Y
+1|Stefon Diggs|X67|Y
+1|Austin Ekeler|X67|Y
+1|Jakobi Meyers|X67|Y
+1|Van Jefferson|X67|Y
+1|John Bates|X67|Y
+1|J.K. Dobbins|X67|Y
+1|Quintin Morris|X67|Y
+1|Trevor Lawrence|X67|Y
+1|Chig Okonkwo|X67|Y
+1|Colson Yankoff|X67|Y
+1|Chris Rodriguez Jr.|X67|Y
+1|Jayden Daniels|X67|Y
+1|Brenton Strange|X67|Y
+1|Parker Washington|X67|Y
+1|Jacory Croskey-Merritt|X67|Y
+1|Jaden Bradley|X67|Y
+1|Travis Hunter|X67|Y
+1|Nate Boerkircher|X67|Y
+1|Ben Sinnott|X67|Y
+1|Rachaad White|X67|Y
+1|Josh Cameron|X67|Y
+1|Bhayshul Tuten|X67|Y
+1|LeQuint Allen Jr.|X67|Y
+1|Tanner Koziol|X67|Y
+1|Antonio Williams|X67|Y
+1|CJ Williams|X67|Y
+1|WAS|X67|Y
+1|JAX|X67|Y
+1|GAME|X72|21.5
+1|WAS|X74|3.5
+1|JAX|X74|-3.5
 1|GAME|X75|7.5
-1|CLE|X77|-0.5
-1|IND|X77|0.5
-1|GAME|X78|12.5
-1|CLE|X80|-2.5
-1|IND|X80|2.5
-1|GAME|X81|7.5
-1|CLE|X83|-0.5
-1|IND|X83|0.5
-1|GAME|X84|11.5
-1|CLE|X86|-1.5
-1|IND|X86|1.5
-1|CLE|TT|13.5-33.5
-1|IND|TT|7.5-26.5
-1|CLE|X99|12.5
-1|IND|X99|7.5
-1|CLE|X104|2.5
-1|IND|X104|1.5
-1|Pharaoh Brown|X181|Y
-1|Laquon Treadwell|X181|Y
-1|Harrison Bryant|X181|Y
-1|Quez Watkins|X181|Y
-1|Ashton Dulin|X181|Y
-1|Tylan Wallace|X181|Y
-1|Jerry Jeudy|X181|Y
-1|Jonathan Taylor|X181|Y
-1|Blake Whiteheart|X181|Y
-1|Anthony Richardson Sr.|X181|Y
-1|Anthony Gould|X181|Y
-1|Tyler Warren|X181|Y
-1|Shedeur Sanders|X181|Y
-1|Raheim Sanders|X181|Y
-1|Malachi Corley|X181|Y
-1|Deion Burks|X181|Y
-1|Carsen Ryan|X181|Y
-1|Quinshon Judkins|X181|Y
-1|Seth McGowan|X181|Y
-1|Dillon Bell|X181|Y
-1|Drew Ogletree|X181|Y
-1|Isaiah Bond|X181|Y
-1|Denzel Boston|X181|Y
-1|KC Concepcion|X181|Y
-1|DJ Giddens|X181|Y
-1|Zaire Mitchell-Paden|X181|Y
-1|Dylan Sampson|X181|Y
-1|Harold Fannin Jr.|X181|Y
-1|CLE|X181|Y
-1|IND|X181|Y
-1|Anthony Richardson Sr.|X186|77.5
-1|Shedeur Sanders|X186|113.5
-1|Laquon Treadwell|X187|6.5
-1|Jonathan Taylor|X187|7.5
-1|Anthony Gould|X187|12.5
-1|Tyler Warren|X187|20.5
-1|Denzel Boston|X187|19.5
-1|KC Concepcion|X187|20.5
-1|Dylan Sampson|X187|9.5
-1|Harold Fannin Jr.|X187|25.5
-1|Jonathan Taylor|X189|27.5
-1|Anthony Richardson Sr.|X189|20.5
-1|Shedeur Sanders|X189|9.5
-1|Quinshon Judkins|X189|23.5
-1|Dylan Sampson|X189|14.5
-1|Anthony Richardson Sr.|X191|32.5
-1|Shedeur Sanders|X191|46.5
-1|Laquon Treadwell|X192|0.5
-1|Jonathan Taylor|X192|0.5
-1|Anthony Gould|X192|0.5
-1|Tyler Warren|X192|7.5
-1|Denzel Boston|X192|0.5
-1|KC Concepcion|X192|5.5
-1|Dylan Sampson|X192|1.5
-1|Harold Fannin Jr.|X192|8.5
-1|Jonathan Taylor|X193|12.5
-1|Anthony Richardson Sr.|X193|7.5
-1|Shedeur Sanders|X193|1.5
-1|Quinshon Judkins|X193|10.5
-1|Dylan Sampson|X193|6.5
-1|Anthony Richardson Sr.|PYm|150-340
-1|Shedeur Sanders|PYm|150-380
-1|Laquon Treadwell|CYm|10-100
-1|Ashton Dulin|CYm|10-90
-1|Jerry Jeudy|CYm|10-80
-1|Jonathan Taylor|CYm|10-80
-1|Anthony Gould|CYm|10-120
-1|Tyler Warren|CYm|10-140
-1|Quinshon Judkins|CYm|8-50
-1|Denzel Boston|CYm|10-130
-1|KC Concepcion|CYm|10-120
-1|Dylan Sampson|CYm|10-80
-1|Harold Fannin Jr.|CYm|15-140
-1|Jonathan Taylor|RYm|15-150
-1|Anthony Richardson Sr.|RYm|15-120
-1|Shedeur Sanders|RYm|10-80
-1|Quinshon Judkins|RYm|20-130
-1|Seth McGowan|RYm|10-70
-1|Dylan Sampson|RYm|10-100
-1|Jonathan Taylor|X197|40,50,60,70,77,80,90,100,110,120,130,140,150,160,170,180
-1|Quinshon Judkins|X197|25,40,50,60,62,70,80,90,100,110,120,130,140,150
-1|Dylan Sampson|X197|25,40,50,56,60,70,80,90,100,110,120,130
-1|Anthony Richardson Sr.|X198|1,2,3
-1|Shedeur Sanders|X198|1,2,3,4
-1|Anthony Richardson Sr.|X199|1,2,3
-1|Shedeur Sanders|X199|1,2
-1|Anthony Richardson Sr.|X200|20,22,24,26,28,30,32,34,36,38,40,42,44
-1|Shedeur Sanders|X200|22,24,26,28,30,31,32,34,36,38,40,42,44
-1|Jonathan Taylor|X201|8,10,12,14,15,16,18,20,22,24
-1|Quinshon Judkins|X201|8,10,12,14,16,18,20
-1|Seth McGowan|X201|4,6,8,10,12
-1|Dylan Sampson|X201|6,8,9,10,12,14,16
-1|Laquon Treadwell|X202|2,3,4,5,6
-1|Ashton Dulin|X202|2,3,4,5
-1|Jerry Jeudy|X202|2,3,4,5
-1|Jonathan Taylor|X202|2,3,4,5,6,7,8
-1|Anthony Gould|X202|2,3,4,5,6,7
-1|Tyler Warren|X202|2,3,4,5,6,7,8,9,10,11,12
-1|Quinshon Judkins|X202|2,3,4,5
-1|Denzel Boston|X202|2,3,4,5,6,7
-1|KC Concepcion|X202|2,3,4,5,6,7,8,9
-1|Dylan Sampson|X202|2,3,4,5,6,7,8,9
-1|Harold Fannin Jr.|X202|3,4,5,6,7,8,9,10,11
-1|Anthony Richardson Sr.|X207|10,12,14,16,17,18,20,22,24,26
-1|Shedeur Sanders|X207|14,16,18,20,21,22,24,26,28,30
-2|Patrick Mahomes|PY|239.5
-2|Justin Herbert|PY|214.5
-2|Patrick Mahomes|X9|20.5
-2|Justin Herbert|X9|20.5
-2|Patrick Mahomes|PT|1.5
-2|Justin Herbert|PT|1.5
-2|Justin Herbert|X11|4.5
-2|Kenneth Walker III|X11|19.5
-2|Omarion Hampton|X11|15.5
-2|Emmett Johnson|X11|4.5
-2|Patrick Mahomes|RY|9.5
-2|Justin Herbert|RY|24.5
-2|Kenneth Walker III|RY|83.5
-2|Omarion Hampton|RY|59.5
-2|Emmett Johnson|RY|16.5
-2|Travis Kelce|CY|55.5
-2|David Njoku|CY|23.5
-2|Noah Gray|CY|13.5
-2|Charlie Kolar|CY|20.5
-2|Rashee Rice|CY|44.5
-2|Quentin Johnston|CY|44.5
-2|Kenneth Walker III|CY|15.5
-2|Ladd McConkey|CY|55.5
-2|Xavier Worthy|CY|9.5
-2|Omarion Hampton|CY|8.5
-2|Josh Downs|CY|36.5
-2|Emmett Johnson|CY|10.5
-2|Cyrus Allen|CY|17.5
-2|Travis Kelce|RC|4.5
-2|David Njoku|RC|2.5
-2|Noah Gray|RC|1.5
-2|Charlie Kolar|RC|2.5
-2|Rashee Rice|RC|4.5
-2|Quentin Johnston|RC|3.5
-2|Kenneth Walker III|RC|2.5
-2|Ladd McConkey|RC|4.5
-2|Xavier Worthy|RC|1.5
-2|Omarion Hampton|RC|1.5
-2|Josh Downs|RC|3.5
-2|Emmett Johnson|RC|1.5
-2|Cyrus Allen|RC|1.5
-2|Patrick Mahomes|X15|0.5
-2|Justin Herbert|X15|0.5
-2|Patrick Mahomes|X16|32.5
-2|Justin Herbert|X16|33.5
-2|Patrick Mahomes|X17|36.5
-2|Justin Herbert|X17|32.5
-2|Patrick Mahomes|X18|252.5
-2|Justin Herbert|X18|242.5
-2|Travis Kelce|X19|21.5
-2|David Njoku|X19|13.5
-2|Noah Gray|X19|10.5
-2|Charlie Kolar|X19|12.5
-2|Rashee Rice|X19|19.5
-2|Quentin Johnston|X19|20.5
-2|Kenneth Walker III|X19|8.5
-2|Ladd McConkey|X19|20.5
-2|Xavier Worthy|X19|8.5
-2|Josh Downs|X19|17.5
-2|Emmett Johnson|X19|8.5
-2|Cyrus Allen|X19|14.5
-2|Kenneth Walker III|X20|103.5
-2|Omarion Hampton|X20|73.5
-2|Emmett Johnson|X20|31.5
-2|Patrick Mahomes|X21|8.5
-2|Justin Herbert|X21|11.5
-2|Kenneth Walker III|X21|15.5
-2|Omarion Hampton|X21|12.5
-2|Emmett Johnson|X21|8.5
-2|Justin Tucker|X22|7.5
-2|Cameron Dicker|X22|5.5
-2|Justin Tucker|X23|2.5
-2|Cameron Dicker|X23|1.5
-2|Justin Tucker|X24|1.5
-2|Cameron Dicker|X24|1.5
-2|Travis Kelce|X29|Y
-2|David Njoku|X29|Y
-2|Patrick Mahomes|X29|Y
-2|Justin Herbert|X29|Y
-2|Noah Gray|X29|Y
-2|Charlie Kolar|X29|Y
-2|Derius Davis|X29|Y
-2|Scott Matlock|X29|Y
-2|Rashee Rice|X29|Y
-2|Quentin Johnston|X29|Y
-2|KeAndre Lambert-Smith|X29|Y
-2|Kimani Vidal|X29|Y
-2|Jake Briningstool|X29|Y
-2|Kenneth Walker III|X29|Y
-2|Oronde Gadsden|X29|Y
-2|Keaton Mitchell|X29|Y
-2|Ladd McConkey|X29|Y
-2|Xavier Worthy|X29|Y
-2|Omarion Hampton|X29|Y
-2|Jaydn Ott|X29|Y
-2|Josh Downs|X29|Y
-2|Greg Desrosiers Jr.|X29|Y
-2|Emmett Johnson|X29|Y
-2|Cyrus Allen|X29|Y
-2|Andrew Armstrong|X29|Y
-2|KC|X29|Y
-2|LAC|X29|Y
+1|WAS|X77|0.5
+1|JAX|X77|-0.5
+1|GAME|X78|13.5
+1|WAS|X80|2.5
+1|JAX|X80|-2.5
+1|GAME|X81|8.5
+1|WAS|X83|0.5
+1|JAX|X83|-0.5
+1|GAME|X84|12.5
+1|WAS|X86|1.5
+1|JAX|X86|-1.5
+1|WAS|TT|7.5-27.5
+1|JAX|TT|15.5-35.5
+1|WAS|X99|9.5
+1|JAX|X99|13.5
+1|WAS|X104|1.5
+1|JAX|X104|2.5
+1|Ameer Abdullah|X181|Y
+1|Stefon Diggs|X181|Y
+1|Austin Ekeler|X181|Y
+1|Jakobi Meyers|X181|Y
+1|Van Jefferson|X181|Y
+1|John Bates|X181|Y
+1|J.K. Dobbins|X181|Y
+1|Quintin Morris|X181|Y
+1|Trevor Lawrence|X181|Y
+1|Chig Okonkwo|X181|Y
+1|Colson Yankoff|X181|Y
+1|Chris Rodriguez Jr.|X181|Y
+1|Jayden Daniels|X181|Y
+1|Brenton Strange|X181|Y
+1|Parker Washington|X181|Y
+1|Jacory Croskey-Merritt|X181|Y
+1|Jaden Bradley|X181|Y
+1|Travis Hunter|X181|Y
+1|Nate Boerkircher|X181|Y
+1|Ben Sinnott|X181|Y
+1|Rachaad White|X181|Y
+1|Josh Cameron|X181|Y
+1|Bhayshul Tuten|X181|Y
+1|LeQuint Allen Jr.|X181|Y
+1|Tanner Koziol|X181|Y
+1|Antonio Williams|X181|Y
+1|CJ Williams|X181|Y
+1|WAS|X181|Y
+1|JAX|X181|Y
+1|Trevor Lawrence|X186|123.5
+1|Jayden Daniels|X186|94.5
+1|Stefon Diggs|X187|17.5
+1|Jakobi Meyers|X187|21.5
+1|Chig Okonkwo|X187|12.5
+1|Brenton Strange|X187|16.5
+1|Parker Washington|X187|37.5
+1|Antonio Williams|X187|21.5
+1|J.K. Dobbins|X189|15.5
+1|Trevor Lawrence|X189|5.5
+1|Jayden Daniels|X189|12.5
+1|Jacory Croskey-Merritt|X189|22.5
+1|Bhayshul Tuten|X189|24.5
+1|Trevor Lawrence|X191|53.5
+1|Jayden Daniels|X191|40.5
+1|Stefon Diggs|X192|4.5
+1|Jakobi Meyers|X192|6.5
+1|Chig Okonkwo|X192|2.5
+1|Brenton Strange|X192|4.5
+1|Parker Washington|X192|14.5
+1|Antonio Williams|X192|6.5
+1|J.K. Dobbins|X193|6.5
+1|Trevor Lawrence|X193|0.5
+1|Jayden Daniels|X193|2.5
+1|Jacory Croskey-Merritt|X193|11.5
+1|Bhayshul Tuten|X193|11.5
+1|Trevor Lawrence|PYm|150-410
+1|Jayden Daniels|PYm|150-380
+1|Stefon Diggs|CYm|10-130
+1|Jakobi Meyers|CYm|10-140
+1|Chig Okonkwo|CYm|10-110
+1|Brenton Strange|CYm|10-130
+1|Parker Washington|CYm|20-190
+1|Antonio Williams|CYm|10-150
+1|Austin Ekeler|RYm|10-70
+1|J.K. Dobbins|RYm|10-110
+1|Trevor Lawrence|RYm|10-60
+1|Jayden Daniels|RYm|10-90
+1|Jacory Croskey-Merritt|RYm|15-130
+1|Bhayshul Tuten|RYm|20-130
+1|Trevor Lawrence|X198|1,2,3,4
+1|Jayden Daniels|X198|1,2,3
+1|Trevor Lawrence|X199|1,2
+1|Jayden Daniels|X199|1,2
+1|Trevor Lawrence|X200|22,24,26,28,30,31,32,34,36,38,40,42,44
+1|Jayden Daniels|X200|22,24,26,28,30,31,32,34,36,38,40,42,44
+1|J.K. Dobbins|X201|6,8,10,12,14,16
+1|Jacory Croskey-Merritt|X201|8,10,12,14,15,16,18,20,22,24
+1|Bhayshul Tuten|X201|10,12,14,15,16,18,20,22
+1|Stefon Diggs|X202|2,3,4,5,6,7,8,9,10
+1|Jakobi Meyers|X202|2,3,4,5,6,7,8,9,10
+1|Chig Okonkwo|X202|2,3,4,5,6,7,8,9
+1|Brenton Strange|X202|2,3,4,5,6,7,8
+1|Parker Washington|X202|3,4,5,6,7,8,9,10,11
+1|Antonio Williams|X202|2,3,4,5,6,7,8,9,10
+1|Riley Patterson|X203|6,8,10,13
+1|Cam Little|X203|4,6,8,10,13
+1|Riley Patterson|X205|2
+1|Cam Little|X205|1,3
+1|Trevor Lawrence|X207|14,16,18,20,22,24,26,28
+1|Jayden Daniels|X207|14,16,18,20,22,24,26,28,30
+1|Trevor Lawrence|X209|150,160,170,180,190,200,210,220,230,240,250,251,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430
+1|Jayden Daniels|X209|150,160,170,180,190,200,210,220,230,238,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410
+1|Trevor Lawrence|X211|10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
+1|Jayden Daniels|X211|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
+1|J.K. Dobbins|X212|5,10,15,20,25,30,35
+1|Trevor Lawrence|X212|5,10,15,20,25
+1|Jayden Daniels|X212|5,10,15,20,25,30
+1|Jacory Croskey-Merritt|X212|5,10,15,20,25,30,35,40,45,50
+2|Daniel Jones|PY|222.5
+2|Spencer Rattler|PY|241.5
+2|Daniel Jones|X9|19.5
+2|Spencer Rattler|X9|21.5
+2|Daniel Jones|PT|1.5
+2|Spencer Rattler|PT|1.5
+2|Travis Etienne Jr.|X11|10.5
+2|Bijan Robinson|X11|17.5
+2|Audric Estime|X11|9.5
+2|Daniel Jones|RY|7.5
+2|Travis Etienne Jr.|RY|43.5
+2|Spencer Rattler|RY|15.5
+2|Bijan Robinson|RY|72.5
+2|Audric Estime|RY|40.5
+2|Juwan Johnson|CY|30.5
+2|Noah Fant|CY|7.5
+2|Travis Etienne Jr.|CY|11.5
+2|Kyle Pitts Sr.|CY|32.5
+2|Chris Olave|CY|71.5
+2|Drake London|CY|73.5
+2|Bijan Robinson|CY|21.5
+2|Devaughn Vele|CY|24.5
+2|Audric Estime|CY|8.5
+2|Jordyn Tyson|CY|41.5
+2|Juwan Johnson|RC|3.5
+2|Noah Fant|RC|1.5
+2|Travis Etienne Jr.|RC|1.5
+2|Kyle Pitts Sr.|RC|3.5
+2|Chris Olave|RC|5.5
+2|Drake London|RC|5.5
+2|Bijan Robinson|RC|3.5
+2|Devaughn Vele|RC|2.5
+2|Audric Estime|RC|1.5
+2|Jordyn Tyson|RC|4.5
+2|Daniel Jones|X15|0.5
+2|Spencer Rattler|X15|0.5
+2|Daniel Jones|X16|32.5
+2|Spencer Rattler|X16|32.5
+2|Daniel Jones|X18|233.5
+2|Spencer Rattler|X18|261.5
+2|Juwan Johnson|X19|15.5
+2|Travis Etienne Jr.|X19|7.5
+2|Kyle Pitts Sr.|X19|14.5
+2|Chris Olave|X19|27.5
+2|Drake London|X19|24.5
+2|Bijan Robinson|X19|11.5
+2|Devaughn Vele|X19|13.5
+2|Jordyn Tyson|X19|18.5
+2|Travis Etienne Jr.|X20|60.5
+2|Bijan Robinson|X20|99.5
+2|Audric Estime|X20|54.5
+2|Austin Hooper|X29|Y
+2|Alvin Kamara|X29|Y
+2|Daniel Jones|X29|Y
+2|Olamide Zaccheaus|X29|Y
+2|Juwan Johnson|X29|Y
+2|Charlie Woerner|X29|Y
+2|Khalil Herbert|X29|Y
+2|Noah Fant|X29|Y
+2|Travis Etienne Jr.|X29|Y
+2|Brian Robinson Jr.|X29|Y
+2|Nick Muse|X29|Y
+2|Kyle Pitts Sr.|X29|Y
+2|Chris Olave|X29|Y
+2|Jahan Dotson|X29|Y
+2|Zamir White|X29|Y
+2|Cedric Tillman|X29|Y
+2|Chris Blair|X29|Y
+2|Spencer Rattler|X29|Y
+2|Drake London|X29|Y
+2|Bijan Robinson|X29|Y
+2|Devaughn Vele|X29|Y
+2|Audric Estime|X29|Y
+2|Jam Miller|X29|Y
+2|Barion Brown|X29|Y
+2|Oscar Delp|X29|Y
+2|Zachariah Branch|X29|Y
+2|Bryce Lance|X29|Y
+2|Jordyn Tyson|X29|Y
+2|ATL|X29|Y
+2|NO|X29|Y
 2|GAME|X29|Y
-2|Travis Kelce|X30|Y
-2|David Njoku|X30|Y
-2|Patrick Mahomes|X30|Y
-2|Justin Herbert|X30|Y
-2|Noah Gray|X30|Y
-2|Charlie Kolar|X30|Y
-2|Derius Davis|X30|Y
-2|Scott Matlock|X30|Y
-2|Rashee Rice|X30|Y
-2|Quentin Johnston|X30|Y
-2|KeAndre Lambert-Smith|X30|Y
-2|Kimani Vidal|X30|Y
-2|Jake Briningstool|X30|Y
-2|Kenneth Walker III|X30|Y
-2|Oronde Gadsden|X30|Y
-2|Keaton Mitchell|X30|Y
-2|Ladd McConkey|X30|Y
-2|Xavier Worthy|X30|Y
-2|Omarion Hampton|X30|Y
-2|Jaydn Ott|X30|Y
-2|Josh Downs|X30|Y
-2|Greg Desrosiers Jr.|X30|Y
-2|Emmett Johnson|X30|Y
-2|Cyrus Allen|X30|Y
-2|Andrew Armstrong|X30|Y
-2|KC|X30|Y
-2|LAC|X30|Y
+2|Austin Hooper|X30|Y
+2|Alvin Kamara|X30|Y
+2|Daniel Jones|X30|Y
+2|Olamide Zaccheaus|X30|Y
+2|Juwan Johnson|X30|Y
+2|Charlie Woerner|X30|Y
+2|Khalil Herbert|X30|Y
+2|Noah Fant|X30|Y
+2|Travis Etienne Jr.|X30|Y
+2|Brian Robinson Jr.|X30|Y
+2|Nick Muse|X30|Y
+2|Kyle Pitts Sr.|X30|Y
+2|Chris Olave|X30|Y
+2|Jahan Dotson|X30|Y
+2|Zamir White|X30|Y
+2|Cedric Tillman|X30|Y
+2|Chris Blair|X30|Y
+2|Spencer Rattler|X30|Y
+2|Drake London|X30|Y
+2|Bijan Robinson|X30|Y
+2|Devaughn Vele|X30|Y
+2|Audric Estime|X30|Y
+2|Jam Miller|X30|Y
+2|Barion Brown|X30|Y
+2|Oscar Delp|X30|Y
+2|Zachariah Branch|X30|Y
+2|Bryce Lance|X30|Y
+2|Jordyn Tyson|X30|Y
+2|ATL|X30|Y
+2|NO|X30|Y
 2|GAME|X30|Y
-2|Travis Kelce|X31|Y
-2|David Njoku|X31|Y
-2|Patrick Mahomes|X31|Y
-2|Justin Herbert|X31|Y
-2|Noah Gray|X31|Y
-2|Charlie Kolar|X31|Y
-2|Derius Davis|X31|Y
-2|Scott Matlock|X31|Y
-2|Rashee Rice|X31|Y
-2|Quentin Johnston|X31|Y
-2|KeAndre Lambert-Smith|X31|Y
-2|Kimani Vidal|X31|Y
-2|Jake Briningstool|X31|Y
-2|Kenneth Walker III|X31|Y
-2|Oronde Gadsden|X31|Y
-2|Keaton Mitchell|X31|Y
-2|Ladd McConkey|X31|Y
-2|Xavier Worthy|X31|Y
-2|Omarion Hampton|X31|Y
-2|Jaydn Ott|X31|Y
-2|Josh Downs|X31|Y
-2|Greg Desrosiers Jr.|X31|Y
-2|Emmett Johnson|X31|Y
-2|Cyrus Allen|X31|Y
-2|Andrew Armstrong|X31|Y
-2|KC|X31|Y
-2|LAC|X31|Y
-2|Travis Kelce|X32|Y
-2|David Njoku|X32|Y
-2|Patrick Mahomes|X32|Y
-2|Justin Herbert|X32|Y
-2|Noah Gray|X32|Y
-2|Charlie Kolar|X32|Y
-2|Derius Davis|X32|Y
-2|Rashee Rice|X32|Y
-2|Quentin Johnston|X32|Y
-2|KeAndre Lambert-Smith|X32|Y
-2|Kimani Vidal|X32|Y
-2|Jake Briningstool|X32|Y
-2|Kenneth Walker III|X32|Y
-2|Oronde Gadsden|X32|Y
-2|Keaton Mitchell|X32|Y
-2|Ladd McConkey|X32|Y
-2|Xavier Worthy|X32|Y
-2|Omarion Hampton|X32|Y
-2|Jaydn Ott|X32|Y
-2|Josh Downs|X32|Y
-2|Greg Desrosiers Jr.|X32|Y
-2|Emmett Johnson|X32|Y
-2|Cyrus Allen|X32|Y
-2|Andrew Armstrong|X32|Y
-2|KC|X32|Y
-2|LAC|X32|Y
-2|Travis Kelce|X33|Y
-2|David Njoku|X33|Y
-2|Patrick Mahomes|X33|Y
-2|Justin Herbert|X33|Y
-2|Noah Gray|X33|Y
-2|Charlie Kolar|X33|Y
-2|Rashee Rice|X33|Y
-2|Quentin Johnston|X33|Y
-2|Kenneth Walker III|X33|Y
-2|Ladd McConkey|X33|Y
-2|Xavier Worthy|X33|Y
-2|Omarion Hampton|X33|Y
-2|Josh Downs|X33|Y
-2|Emmett Johnson|X33|Y
-2|Cyrus Allen|X33|Y
-2|Andrew Armstrong|X33|Y
-2|KC|X33|Y
-2|LAC|X33|Y
-2|Travis Kelce|X66|Y
-2|David Njoku|X66|Y
-2|Patrick Mahomes|X66|Y
-2|Justin Herbert|X66|Y
-2|Noah Gray|X66|Y
-2|Charlie Kolar|X66|Y
-2|Derius Davis|X66|Y
-2|Scott Matlock|X66|Y
-2|Rashee Rice|X66|Y
-2|Quentin Johnston|X66|Y
-2|KeAndre Lambert-Smith|X66|Y
-2|Kimani Vidal|X66|Y
-2|Jake Briningstool|X66|Y
-2|Kenneth Walker III|X66|Y
-2|Oronde Gadsden|X66|Y
-2|Keaton Mitchell|X66|Y
-2|Ladd McConkey|X66|Y
-2|Xavier Worthy|X66|Y
-2|Omarion Hampton|X66|Y
-2|Jaydn Ott|X66|Y
-2|Josh Downs|X66|Y
-2|Greg Desrosiers Jr.|X66|Y
-2|Emmett Johnson|X66|Y
-2|Cyrus Allen|X66|Y
-2|Andrew Armstrong|X66|Y
-2|KC|X66|Y
-2|LAC|X66|Y
-2|Travis Kelce|X67|Y
-2|David Njoku|X67|Y
-2|Patrick Mahomes|X67|Y
-2|Justin Herbert|X67|Y
-2|Noah Gray|X67|Y
-2|Charlie Kolar|X67|Y
-2|Derius Davis|X67|Y
-2|Scott Matlock|X67|Y
-2|Rashee Rice|X67|Y
-2|Quentin Johnston|X67|Y
-2|KeAndre Lambert-Smith|X67|Y
-2|Kimani Vidal|X67|Y
-2|Jake Briningstool|X67|Y
-2|Kenneth Walker III|X67|Y
-2|Oronde Gadsden|X67|Y
-2|Keaton Mitchell|X67|Y
-2|Ladd McConkey|X67|Y
-2|Xavier Worthy|X67|Y
-2|Omarion Hampton|X67|Y
-2|Jaydn Ott|X67|Y
-2|Josh Downs|X67|Y
-2|Greg Desrosiers Jr.|X67|Y
-2|Emmett Johnson|X67|Y
-2|Cyrus Allen|X67|Y
-2|Andrew Armstrong|X67|Y
-2|KC|X67|Y
-2|LAC|X67|Y
+2|Austin Hooper|X31|Y
+2|Alvin Kamara|X31|Y
+2|Daniel Jones|X31|Y
+2|Olamide Zaccheaus|X31|Y
+2|Juwan Johnson|X31|Y
+2|Charlie Woerner|X31|Y
+2|Khalil Herbert|X31|Y
+2|Noah Fant|X31|Y
+2|Travis Etienne Jr.|X31|Y
+2|Brian Robinson Jr.|X31|Y
+2|Nick Muse|X31|Y
+2|Kyle Pitts Sr.|X31|Y
+2|Chris Olave|X31|Y
+2|Jahan Dotson|X31|Y
+2|Zamir White|X31|Y
+2|Cedric Tillman|X31|Y
+2|Chris Blair|X31|Y
+2|Spencer Rattler|X31|Y
+2|Drake London|X31|Y
+2|Bijan Robinson|X31|Y
+2|Devaughn Vele|X31|Y
+2|Audric Estime|X31|Y
+2|Jam Miller|X31|Y
+2|Barion Brown|X31|Y
+2|Oscar Delp|X31|Y
+2|Zachariah Branch|X31|Y
+2|Bryce Lance|X31|Y
+2|Jordyn Tyson|X31|Y
+2|ATL|X31|Y
+2|NO|X31|Y
+2|Austin Hooper|X32|Y
+2|Alvin Kamara|X32|Y
+2|Daniel Jones|X32|Y
+2|Olamide Zaccheaus|X32|Y
+2|Juwan Johnson|X32|Y
+2|Charlie Woerner|X32|Y
+2|Khalil Herbert|X32|Y
+2|Noah Fant|X32|Y
+2|Travis Etienne Jr.|X32|Y
+2|Brian Robinson Jr.|X32|Y
+2|Nick Muse|X32|Y
+2|Kyle Pitts Sr.|X32|Y
+2|Chris Olave|X32|Y
+2|Jahan Dotson|X32|Y
+2|Zamir White|X32|Y
+2|Cedric Tillman|X32|Y
+2|Chris Blair|X32|Y
+2|Spencer Rattler|X32|Y
+2|Drake London|X32|Y
+2|Bijan Robinson|X32|Y
+2|Devaughn Vele|X32|Y
+2|Audric Estime|X32|Y
+2|Jam Miller|X32|Y
+2|Barion Brown|X32|Y
+2|Oscar Delp|X32|Y
+2|Zachariah Branch|X32|Y
+2|Bryce Lance|X32|Y
+2|Jordyn Tyson|X32|Y
+2|ATL|X32|Y
+2|NO|X32|Y
+2|Alvin Kamara|X33|Y
+2|Daniel Jones|X33|Y
+2|Juwan Johnson|X33|Y
+2|Charlie Woerner|X33|Y
+2|Khalil Herbert|X33|Y
+2|Noah Fant|X33|Y
+2|Travis Etienne Jr.|X33|Y
+2|Brian Robinson Jr.|X33|Y
+2|Kyle Pitts Sr.|X33|Y
+2|Chris Olave|X33|Y
+2|Jahan Dotson|X33|Y
+2|Spencer Rattler|X33|Y
+2|Drake London|X33|Y
+2|Bijan Robinson|X33|Y
+2|Devaughn Vele|X33|Y
+2|Audric Estime|X33|Y
+2|Zachariah Branch|X33|Y
+2|Jordyn Tyson|X33|Y
+2|ATL|X33|Y
+2|NO|X33|Y
+2|Austin Hooper|X66|Y
+2|Alvin Kamara|X66|Y
+2|Daniel Jones|X66|Y
+2|Olamide Zaccheaus|X66|Y
+2|Juwan Johnson|X66|Y
+2|Charlie Woerner|X66|Y
+2|Khalil Herbert|X66|Y
+2|Noah Fant|X66|Y
+2|Travis Etienne Jr.|X66|Y
+2|Brian Robinson Jr.|X66|Y
+2|Nick Muse|X66|Y
+2|Kyle Pitts Sr.|X66|Y
+2|Chris Olave|X66|Y
+2|Jahan Dotson|X66|Y
+2|Zamir White|X66|Y
+2|Cedric Tillman|X66|Y
+2|Chris Blair|X66|Y
+2|Spencer Rattler|X66|Y
+2|Drake London|X66|Y
+2|Bijan Robinson|X66|Y
+2|Devaughn Vele|X66|Y
+2|Audric Estime|X66|Y
+2|Jam Miller|X66|Y
+2|Barion Brown|X66|Y
+2|Oscar Delp|X66|Y
+2|Zachariah Branch|X66|Y
+2|Bryce Lance|X66|Y
+2|Jordyn Tyson|X66|Y
+2|ATL|X66|Y
+2|NO|X66|Y
+2|Austin Hooper|X67|Y
+2|Alvin Kamara|X67|Y
+2|Daniel Jones|X67|Y
+2|Olamide Zaccheaus|X67|Y
+2|Juwan Johnson|X67|Y
+2|Charlie Woerner|X67|Y
+2|Khalil Herbert|X67|Y
+2|Noah Fant|X67|Y
+2|Travis Etienne Jr.|X67|Y
+2|Brian Robinson Jr.|X67|Y
+2|Nick Muse|X67|Y
+2|Kyle Pitts Sr.|X67|Y
+2|Chris Olave|X67|Y
+2|Jahan Dotson|X67|Y
+2|Zamir White|X67|Y
+2|Cedric Tillman|X67|Y
+2|Chris Blair|X67|Y
+2|Spencer Rattler|X67|Y
+2|Drake London|X67|Y
+2|Bijan Robinson|X67|Y
+2|Devaughn Vele|X67|Y
+2|Audric Estime|X67|Y
+2|Jam Miller|X67|Y
+2|Barion Brown|X67|Y
+2|Oscar Delp|X67|Y
+2|Zachariah Branch|X67|Y
+2|Bryce Lance|X67|Y
+2|Jordyn Tyson|X67|Y
+2|ATL|X67|Y
+2|NO|X67|Y
 2|GAME|X72|22.5
-2|KC|X74|-4.5
-2|LAC|X74|4.5
-2|GAME|X75|7.5
-2|KC|X77|-2.5
-2|LAC|X77|2.5
+2|ATL|X74|0.5
+2|NO|X74|-0.5
+2|GAME|X75|8.5
+2|ATL|X77|0.5
+2|NO|X77|-0.5
 2|GAME|X78|13.5
-2|KC|X80|-3.5
-2|LAC|X80|3.5
-2|GAME|X81|7.5
-2|KC|X83|-1.5
-2|LAC|X83|1.5
-2|GAME|X84|11.5
-2|KC|X86|-1.5
-2|LAC|X86|1.5
-2|KC|TT|15.5-35.5
-2|LAC|TT|7.5-27.5
-2|KC|X99|13.5
-2|LAC|X99|8.5
-2|KC|X104|2.5
-2|LAC|X104|1.5
-2|Travis Kelce|X181|Y
-2|David Njoku|X181|Y
-2|Patrick Mahomes|X181|Y
-2|Justin Herbert|X181|Y
-2|Noah Gray|X181|Y
-2|Charlie Kolar|X181|Y
-2|Derius Davis|X181|Y
-2|Scott Matlock|X181|Y
-2|Rashee Rice|X181|Y
-2|Quentin Johnston|X181|Y
-2|KeAndre Lambert-Smith|X181|Y
-2|Kimani Vidal|X181|Y
-2|Jake Briningstool|X181|Y
-2|Kenneth Walker III|X181|Y
-2|Oronde Gadsden|X181|Y
-2|Keaton Mitchell|X181|Y
-2|Ladd McConkey|X181|Y
-2|Xavier Worthy|X181|Y
-2|Omarion Hampton|X181|Y
-2|Jaydn Ott|X181|Y
-2|Josh Downs|X181|Y
-2|Greg Desrosiers Jr.|X181|Y
-2|Emmett Johnson|X181|Y
-2|Cyrus Allen|X181|Y
-2|Andrew Armstrong|X181|Y
-2|KC|X181|Y
-2|LAC|X181|Y
-2|Patrick Mahomes|X186|130.5
-2|Justin Herbert|X186|99.5
-2|Travis Kelce|X187|28.5
-2|David Njoku|X187|9.5
-2|Noah Gray|X187|4.5
-2|Charlie Kolar|X187|8.5
-2|Rashee Rice|X187|22.5
-2|Quentin Johnston|X187|18.5
-2|Kenneth Walker III|X187|7.5
-2|Ladd McConkey|X187|24.5
-2|Josh Downs|X187|18.5
-2|Patrick Mahomes|X189|3.5
-2|Justin Herbert|X189|8.5
-2|Kenneth Walker III|X189|39.5
-2|Omarion Hampton|X189|30.5
-2|Emmett Johnson|X189|5.5
-2|Patrick Mahomes|X191|54.5
-2|Justin Herbert|X191|39.5
-2|Travis Kelce|X192|8.5
-2|David Njoku|X192|0.5
-2|Noah Gray|X192|0.5
-2|Charlie Kolar|X192|0.5
-2|Rashee Rice|X192|7.5
-2|Quentin Johnston|X192|0.5
-2|Kenneth Walker III|X192|0.5
-2|Ladd McConkey|X192|8.5
-2|Josh Downs|X192|3.5
-2|Patrick Mahomes|X193|0.5
-2|Justin Herbert|X193|1.5
-2|Kenneth Walker III|X193|20.5
-2|Omarion Hampton|X193|16.5
-2|Emmett Johnson|X193|0.5
-2|Patrick Mahomes|PYm|160-410
-2|Justin Herbert|PYm|150-390
-2|Travis Kelce|CYm|15-160
-2|David Njoku|CYm|10-90
-2|Noah Gray|CYm|10-80
-2|Charlie Kolar|CYm|10-80
-2|Rashee Rice|CYm|10-130
-2|Quentin Johnston|CYm|10-140
-2|Kenneth Walker III|CYm|10-80
-2|Ladd McConkey|CYm|15-160
-2|Xavier Worthy|CYm|10-80
-2|Omarion Hampton|CYm|9-70
-2|Josh Downs|CYm|10-120
-2|Emmett Johnson|CYm|10-70
-2|Cyrus Allen|CYm|10-90
-2|Patrick Mahomes|RYm|10-60
-2|Justin Herbert|RYm|10-90
-2|Kenneth Walker III|RYm|40-180
-2|Omarion Hampton|RYm|25-150
-2|Emmett Johnson|RYm|10-80
-2|Kenneth Walker III|X197|60,70,80,90,100,104,110,120,130,140,150,160,170,180,190,200,210
-2|Omarion Hampton|X197|40,50,60,70,74,80,90,100,110,120,130,140,150,160,170
-2|Emmett Johnson|X197|25,32,40,50,60,70,80,90,100,110
-2|Patrick Mahomes|X198|1,2,3,4,5
-2|Justin Herbert|X198|1,2,3,4
-2|Patrick Mahomes|X199|1,2
-2|Justin Herbert|X199|1,2,3
-2|Patrick Mahomes|X200|24,26,28,30,32,33,34,36,38,40,42,44,46
-2|Justin Herbert|X200|24,26,28,30,32,34,36,38,40,42,44,46,48
-2|Justin Herbert|X201|4,5,6,8,10
-2|Kenneth Walker III|X201|12,14,16,18,20,22,24,26,28,30
-2|Omarion Hampton|X201|10,12,14,16,18,20,22,24,26
-2|Emmett Johnson|X201|2,4,5,6,8,10
-2|Travis Kelce|X202|2,3,4,5,6,7,8,9,10
-2|David Njoku|X202|2,3,4,5,6,7,8
-2|Noah Gray|X202|2,3,4,5
-2|Charlie Kolar|X202|2,3,4,5,6,7
-2|Rashee Rice|X202|2,3,4,5,6,7,8,9,10
-2|Quentin Johnston|X202|2,3,4,5,6,7,8,9
-2|Kenneth Walker III|X202|2,3,4,5,6,7
-2|Ladd McConkey|X202|2,3,4,5,6,7,8,9,10,11
-3|Trevor Lawrence|PY|234.5
-3|Jayden Daniels|PY|204.5
-3|Trevor Lawrence|X9|19.5
-3|Jayden Daniels|X9|19.5
-3|Trevor Lawrence|PT|1.5
-3|Jayden Daniels|PT|0.5
-3|J.K. Dobbins|X11|9.5
-3|Jacory Croskey-Merritt|X11|14.5
-3|Bhayshul Tuten|X11|14.5
-3|Austin Ekeler|RY|14.5
-3|J.K. Dobbins|RY|36.5
-3|Trevor Lawrence|RY|12.5
-3|Jayden Daniels|RY|27.5
-3|Jacory Croskey-Merritt|RY|46.5
-3|Bhayshul Tuten|RY|48.5
-3|Stefon Diggs|CY|42.5
-3|Jakobi Meyers|CY|45.5
-3|Chig Okonkwo|CY|30.5
-3|Brenton Strange|CY|36.5
-3|Parker Washington|CY|74.5
-3|Antonio Williams|CY|49.5
-3|Stefon Diggs|RC|4.5
-3|Jakobi Meyers|RC|3.5
-3|Chig Okonkwo|RC|3.5
-3|Brenton Strange|RC|3.5
-3|Parker Washington|RC|4.5
-3|Antonio Williams|RC|4.5
-3|Trevor Lawrence|X15|0.5
-3|Jayden Daniels|X15|0.5
-3|Trevor Lawrence|X16|30.5
-3|Jayden Daniels|X16|30.5
-3|Trevor Lawrence|X17|38.5
-3|Jayden Daniels|X17|31.5
-3|Trevor Lawrence|X18|250.5
-3|Jayden Daniels|X18|235.5
-3|Stefon Diggs|X19|17.5
-3|Jakobi Meyers|X19|19.5
-3|Chig Okonkwo|X19|14.5
-3|Brenton Strange|X19|17.5
-3|Parker Washington|X19|27.5
-3|Antonio Williams|X19|19.5
-3|J.K. Dobbins|X21|11.5
-3|Trevor Lawrence|X21|8.5
-3|Jayden Daniels|X21|12.5
-3|Jacory Croskey-Merritt|X21|12.5
-3|Bhayshul Tuten|X21|12.5
-3|Ameer Abdullah|X29|Y
-3|Stefon Diggs|X29|Y
-3|Austin Ekeler|X29|Y
-3|Jakobi Meyers|X29|Y
-3|Van Jefferson|X29|Y
-3|John Bates|X29|Y
-3|J.K. Dobbins|X29|Y
-3|Quintin Morris|X29|Y
-3|Trevor Lawrence|X29|Y
-3|Chig Okonkwo|X29|Y
-3|Colson Yankoff|X29|Y
-3|Chris Rodriguez Jr.|X29|Y
-3|Jayden Daniels|X29|Y
-3|Brenton Strange|X29|Y
-3|Parker Washington|X29|Y
-3|Jacory Croskey-Merritt|X29|Y
-3|Jaden Bradley|X29|Y
-3|Travis Hunter|X29|Y
-3|Nate Boerkircher|X29|Y
-3|Ben Sinnott|X29|Y
-3|Rachaad White|X29|Y
-3|Josh Cameron|X29|Y
-3|Bhayshul Tuten|X29|Y
-3|LeQuint Allen Jr.|X29|Y
-3|Tanner Koziol|X29|Y
-3|Antonio Williams|X29|Y
-3|CJ Williams|X29|Y
-3|WAS|X29|Y
-3|JAX|X29|Y
+2|ATL|X80|0.5
+2|NO|X80|-0.5
+2|GAME|X81|9.5
+2|ATL|X83|0.5
+2|NO|X83|-0.5
+2|GAME|X84|13.5
+2|ATL|X86|0.5
+2|NO|X86|-0.5
+2|ATL|TT|11.5-31.5
+2|NO|TT|13.5-33.5
+2|ATL|X99|10.5
+2|NO|X99|12.5
+2|ATL|X104|2.5
+2|NO|X104|2.5
+2|Austin Hooper|X181|Y
+2|Alvin Kamara|X181|Y
+2|Daniel Jones|X181|Y
+2|Olamide Zaccheaus|X181|Y
+2|Juwan Johnson|X181|Y
+2|Charlie Woerner|X181|Y
+2|Khalil Herbert|X181|Y
+2|Noah Fant|X181|Y
+2|Travis Etienne Jr.|X181|Y
+2|Brian Robinson Jr.|X181|Y
+2|Nick Muse|X181|Y
+2|Kyle Pitts Sr.|X181|Y
+2|Chris Olave|X181|Y
+2|Jahan Dotson|X181|Y
+2|Zamir White|X181|Y
+2|Cedric Tillman|X181|Y
+2|Chris Blair|X181|Y
+2|Spencer Rattler|X181|Y
+2|Drake London|X181|Y
+2|Bijan Robinson|X181|Y
+2|Devaughn Vele|X181|Y
+2|Audric Estime|X181|Y
+2|Jam Miller|X181|Y
+2|Barion Brown|X181|Y
+2|Oscar Delp|X181|Y
+2|Zachariah Branch|X181|Y
+2|Bryce Lance|X181|Y
+2|Jordyn Tyson|X181|Y
+2|ATL|X181|Y
+2|NO|X181|Y
+2|Daniel Jones|X186|106.5
+2|Spencer Rattler|X186|124.5
+2|Kyle Pitts Sr.|X187|13.5
+2|Chris Olave|X187|37.5
+2|Drake London|X187|33.5
+2|Bijan Robinson|X187|8.5
+2|Devaughn Vele|X187|9.5
+2|Jordyn Tyson|X187|18.5
+2|Travis Etienne Jr.|X189|21.5
+2|Bijan Robinson|X189|36.5
+2|Audric Estime|X189|18.5
+2|Daniel Jones|X191|43.5
+2|Spencer Rattler|X191|52.5
+2|Kyle Pitts Sr.|X192|2.5
+2|Chris Olave|X192|15.5
+2|Drake London|X192|11.5
+2|Bijan Robinson|X192|0.5
+2|Devaughn Vele|X192|0.5
+2|Jordyn Tyson|X192|5.5
+2|Travis Etienne Jr.|X193|9.5
+2|Bijan Robinson|X193|17.5
+2|Audric Estime|X193|7.5
+2|Daniel Jones|PYm|150-400
+2|Spencer Rattler|PYm|150-420
+2|Juwan Johnson|CYm|10-110
+2|Noah Fant|CYm|8-70
+2|Travis Etienne Jr.|CYm|10-70
+2|Kyle Pitts Sr.|CYm|10-120
+2|Chris Olave|CYm|20-180
+2|Drake London|CYm|20-180
+2|Bijan Robinson|CYm|10-90
+2|Devaughn Vele|CYm|10-110
+2|Audric Estime|CYm|9-70
+2|Jordyn Tyson|CYm|10-130
+2|Daniel Jones|RYm|8-50
+2|Travis Etienne Jr.|RYm|15-120
+2|Spencer Rattler|RYm|10-70
+2|Bijan Robinson|RYm|30-170
+2|Audric Estime|RYm|10-130
+2|Travis Etienne Jr.|X197|25,40,50,60,61,70,80,90,100,110,120,130,140,150
+2|Bijan Robinson|X197|50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200,210
+2|Audric Estime|X197|25,40,50,55,60,70,80,90,100,110,120,130,140,150
+2|Daniel Jones|X198|1,2,3,4
+2|Spencer Rattler|X198|1,2,3,4
+2|Daniel Jones|X199|1,2,3
+2|Spencer Rattler|X199|1,2
+2|Daniel Jones|X200|22,24,26,28,30,32,33,34,36,38,40,42,44,46
+2|Spencer Rattler|X200|24,26,28,30,32,33,34,36,38,40,42,44,46,48
+2|Travis Etienne Jr.|X201|6,8,10,11,12,14,16,18
+2|Bijan Robinson|X201|10,12,14,16,18,20,22,24,26,28
+2|Audric Estime|X201|6,8,10,12,14,16,18
+2|Juwan Johnson|X202|2,3,4,5,6,7,8
+2|Noah Fant|X202|2,3,4,5
+2|Travis Etienne Jr.|X202|2,3,4,5,6
+2|Kyle Pitts Sr.|X202|2,3,4,5,6,7,8,9,10
+2|Chris Olave|X202|3,4,5,6,7,8,9,10,11,12
+2|Drake London|X202|2,3,4,5,6,7,8,9,10,11,12
+2|Bijan Robinson|X202|2,3,4,5,6,7,8,9
+2|Devaughn Vele|X202|2,3,4,5,6,7
+2|Audric Estime|X202|2,3,4,5,6
+2|Jordyn Tyson|X202|2,3,4,5,6,7,8,9,10
+2|Daniel Jones|X207|14,16,18,20,22,24,26,28,30
+2|Spencer Rattler|X207|14,16,18,20,22,24,26,28,30,32
+2|Daniel Jones|X209|150,160,170,180,190,200,210,220,230,234,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410
+2|Spencer Rattler|X209|160,170,180,190,200,210,220,230,240,250,260,262,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430,440,450
+3|Patrick Mahomes|PY|240.5
+3|Justin Herbert|PY|215.5
+3|Patrick Mahomes|X9|20.5
+3|Justin Herbert|X9|20.5
+3|Patrick Mahomes|PT|1.5
+3|Justin Herbert|PT|1.5
+3|Justin Herbert|X11|4.5
+3|Kenneth Walker III|X11|19.5
+3|Omarion Hampton|X11|15.5
+3|Emmett Johnson|X11|4.5
+3|Patrick Mahomes|RY|9.5
+3|Justin Herbert|RY|24.5
+3|Kenneth Walker III|RY|83.5
+3|Omarion Hampton|RY|59.5
+3|Emmett Johnson|RY|16.5
+3|Travis Kelce|CY|57.5
+3|David Njoku|CY|23.5
+3|Noah Gray|CY|14.5
+3|Charlie Kolar|CY|19.5
+3|Rashee Rice|CY|45.5
+3|Quentin Johnston|CY|47.5
+3|Kenneth Walker III|CY|15.5
+3|Ladd McConkey|CY|56.5
+3|Xavier Worthy|CY|9.5
+3|Omarion Hampton|CY|10.5
+3|Josh Downs|CY|36.5
+3|Emmett Johnson|CY|10.5
+3|Cyrus Allen|CY|18.5
+3|Travis Kelce|RC|4.5
+3|David Njoku|RC|2.5
+3|Noah Gray|RC|1.5
+3|Charlie Kolar|RC|2.5
+3|Rashee Rice|RC|4.5
+3|Quentin Johnston|RC|3.5
+3|Kenneth Walker III|RC|2.5
+3|Ladd McConkey|RC|4.5
+3|Xavier Worthy|RC|1.5
+3|Omarion Hampton|RC|1.5
+3|Josh Downs|RC|3.5
+3|Emmett Johnson|RC|1.5
+3|Cyrus Allen|RC|1.5
+3|Patrick Mahomes|X15|0.5
+3|Justin Herbert|X15|0.5
+3|Patrick Mahomes|X16|32.5
+3|Justin Herbert|X16|32.5
+3|Patrick Mahomes|X17|37.5
+3|Justin Herbert|X17|32.5
+3|Patrick Mahomes|X18|252.5
+3|Justin Herbert|X18|244.5
+3|Travis Kelce|X19|22.5
+3|David Njoku|X19|12.5
+3|Noah Gray|X19|10.5
+3|Charlie Kolar|X19|12.5
+3|Rashee Rice|X19|20.5
+3|Quentin Johnston|X19|20.5
+3|Kenneth Walker III|X19|8.5
+3|Ladd McConkey|X19|20.5
+3|Xavier Worthy|X19|8.5
+3|Omarion Hampton|X19|7.5
+3|Josh Downs|X19|17.5
+3|Emmett Johnson|X19|8.5
+3|Cyrus Allen|X19|14.5
+3|Kenneth Walker III|X20|104.5
+3|Omarion Hampton|X20|75.5
+3|Emmett Johnson|X20|32.5
+3|Patrick Mahomes|X21|7.5
+3|Justin Herbert|X21|11.5
+3|Kenneth Walker III|X21|16.5
+3|Omarion Hampton|X21|12.5
+3|Emmett Johnson|X21|8.5
+3|Justin Tucker|X22|7.5
+3|Cameron Dicker|X22|5.5
+3|Justin Tucker|X23|2.5
+3|Cameron Dicker|X23|1.5
+3|Justin Tucker|X24|1.5
+3|Cameron Dicker|X24|1.5
+3|Travis Kelce|X29|Y
+3|David Njoku|X29|Y
+3|Patrick Mahomes|X29|Y
+3|Justin Herbert|X29|Y
+3|Noah Gray|X29|Y
+3|Charlie Kolar|X29|Y
+3|Derius Davis|X29|Y
+3|Scott Matlock|X29|Y
+3|Rashee Rice|X29|Y
+3|Quentin Johnston|X29|Y
+3|KeAndre Lambert-Smith|X29|Y
+3|Kimani Vidal|X29|Y
+3|Jake Briningstool|X29|Y
+3|Kenneth Walker III|X29|Y
+3|Oronde Gadsden|X29|Y
+3|Keaton Mitchell|X29|Y
+3|Ladd McConkey|X29|Y
+3|Xavier Worthy|X29|Y
+3|Omarion Hampton|X29|Y
+3|Jaydn Ott|X29|Y
+3|Josh Downs|X29|Y
+3|Greg Desrosiers Jr.|X29|Y
+3|Emmett Johnson|X29|Y
+3|Cyrus Allen|X29|Y
+3|Andrew Armstrong|X29|Y
+3|KC|X29|Y
+3|LAC|X29|Y
 3|GAME|X29|Y
-3|Ameer Abdullah|X30|Y
-3|Stefon Diggs|X30|Y
-3|Austin Ekeler|X30|Y
-3|Jakobi Meyers|X30|Y
-3|Van Jefferson|X30|Y
-3|John Bates|X30|Y
-3|J.K. Dobbins|X30|Y
-3|Quintin Morris|X30|Y
-3|Trevor Lawrence|X30|Y
-3|Chig Okonkwo|X30|Y
-3|Colson Yankoff|X30|Y
-3|Chris Rodriguez Jr.|X30|Y
-3|Jayden Daniels|X30|Y
-3|Brenton Strange|X30|Y
-3|Parker Washington|X30|Y
-3|Jacory Croskey-Merritt|X30|Y
-3|Jaden Bradley|X30|Y
-3|Travis Hunter|X30|Y
-3|Nate Boerkircher|X30|Y
-3|Ben Sinnott|X30|Y
-3|Rachaad White|X30|Y
-3|Josh Cameron|X30|Y
-3|Bhayshul Tuten|X30|Y
-3|LeQuint Allen Jr.|X30|Y
-3|Tanner Koziol|X30|Y
-3|Antonio Williams|X30|Y
-3|CJ Williams|X30|Y
-3|WAS|X30|Y
-3|JAX|X30|Y
+3|Travis Kelce|X30|Y
+3|David Njoku|X30|Y
+3|Patrick Mahomes|X30|Y
+3|Justin Herbert|X30|Y
+3|Noah Gray|X30|Y
+3|Charlie Kolar|X30|Y
+3|Derius Davis|X30|Y
+3|Scott Matlock|X30|Y
+3|Rashee Rice|X30|Y
+3|Quentin Johnston|X30|Y
+3|KeAndre Lambert-Smith|X30|Y
+3|Kimani Vidal|X30|Y
+3|Jake Briningstool|X30|Y
+3|Kenneth Walker III|X30|Y
+3|Oronde Gadsden|X30|Y
+3|Keaton Mitchell|X30|Y
+3|Ladd McConkey|X30|Y
+3|Xavier Worthy|X30|Y
+3|Omarion Hampton|X30|Y
+3|Jaydn Ott|X30|Y
+3|Josh Downs|X30|Y
+3|Greg Desrosiers Jr.|X30|Y
+3|Emmett Johnson|X30|Y
+3|Cyrus Allen|X30|Y
+3|Andrew Armstrong|X30|Y
+3|KC|X30|Y
+3|LAC|X30|Y
 3|GAME|X30|Y
-3|Ameer Abdullah|X31|Y
-3|Stefon Diggs|X31|Y
-3|Austin Ekeler|X31|Y
-3|Jakobi Meyers|X31|Y
-3|Van Jefferson|X31|Y
-3|John Bates|X31|Y
-3|J.K. Dobbins|X31|Y
-3|Quintin Morris|X31|Y
-3|Trevor Lawrence|X31|Y
-3|Chig Okonkwo|X31|Y
-3|Colson Yankoff|X31|Y
-3|Chris Rodriguez Jr.|X31|Y
-3|Jayden Daniels|X31|Y
-3|Brenton Strange|X31|Y
-3|Parker Washington|X31|Y
-3|Jacory Croskey-Merritt|X31|Y
-3|Jaden Bradley|X31|Y
-3|Travis Hunter|X31|Y
-3|Nate Boerkircher|X31|Y
-3|Ben Sinnott|X31|Y
-3|Rachaad White|X31|Y
-3|Josh Cameron|X31|Y
-3|Bhayshul Tuten|X31|Y
-3|LeQuint Allen Jr.|X31|Y
-3|Tanner Koziol|X31|Y
-3|Antonio Williams|X31|Y
-3|CJ Williams|X31|Y
-3|WAS|X31|Y
-3|JAX|X31|Y
-3|Ameer Abdullah|X32|Y
-3|Stefon Diggs|X32|Y
-3|Austin Ekeler|X32|Y
-3|Jakobi Meyers|X32|Y
-3|Van Jefferson|X32|Y
-3|John Bates|X32|Y
-3|J.K. Dobbins|X32|Y
-3|Quintin Morris|X32|Y
-3|Trevor Lawrence|X32|Y
-3|Chig Okonkwo|X32|Y
-3|Colson Yankoff|X32|Y
-3|Chris Rodriguez Jr.|X32|Y
-3|Jayden Daniels|X32|Y
-3|Brenton Strange|X32|Y
-3|Parker Washington|X32|Y
-3|Jacory Croskey-Merritt|X32|Y
-3|Jaden Bradley|X32|Y
-3|Travis Hunter|X32|Y
-3|Nate Boerkircher|X32|Y
-3|Ben Sinnott|X32|Y
-3|Rachaad White|X32|Y
-3|Josh Cameron|X32|Y
-3|Bhayshul Tuten|X32|Y
-3|LeQuint Allen Jr.|X32|Y
-3|Tanner Koziol|X32|Y
-3|Antonio Williams|X32|Y
-3|CJ Williams|X32|Y
-3|WAS|X32|Y
-3|JAX|X32|Y
-3|Stefon Diggs|X33|Y
-3|Austin Ekeler|X33|Y
-3|Jakobi Meyers|X33|Y
-3|Van Jefferson|X33|Y
-3|John Bates|X33|Y
-3|J.K. Dobbins|X33|Y
-3|Trevor Lawrence|X33|Y
-3|Chig Okonkwo|X33|Y
-3|Chris Rodriguez Jr.|X33|Y
-3|Jayden Daniels|X33|Y
-3|Brenton Strange|X33|Y
-3|Parker Washington|X33|Y
-3|Jacory Croskey-Merritt|X33|Y
-3|Nate Boerkircher|X33|Y
-3|Ben Sinnott|X33|Y
-3|Josh Cameron|X33|Y
-3|Bhayshul Tuten|X33|Y
-3|Tanner Koziol|X33|Y
-3|Antonio Williams|X33|Y
-3|CJ Williams|X33|Y
-3|WAS|X33|Y
-3|JAX|X33|Y
-3|Ameer Abdullah|X66|Y
-3|Stefon Diggs|X66|Y
-3|Austin Ekeler|X66|Y
-3|Jakobi Meyers|X66|Y
-3|Van Jefferson|X66|Y
-3|John Bates|X66|Y
-3|J.K. Dobbins|X66|Y
-3|Quintin Morris|X66|Y
-3|Trevor Lawrence|X66|Y
-3|Chig Okonkwo|X66|Y
-3|Colson Yankoff|X66|Y
-3|Chris Rodriguez Jr.|X66|Y
-3|Jayden Daniels|X66|Y
-3|Brenton Strange|X66|Y
-3|Parker Washington|X66|Y
-3|Jacory Croskey-Merritt|X66|Y
-3|Jaden Bradley|X66|Y
-3|Travis Hunter|X66|Y
-3|Nate Boerkircher|X66|Y
-3|Ben Sinnott|X66|Y
-3|Rachaad White|X66|Y
-3|Josh Cameron|X66|Y
-3|Bhayshul Tuten|X66|Y
-3|LeQuint Allen Jr.|X66|Y
-3|Tanner Koziol|X66|Y
-3|Antonio Williams|X66|Y
-3|CJ Williams|X66|Y
-3|WAS|X66|Y
-3|JAX|X66|Y
-3|Ameer Abdullah|X67|Y
-3|Stefon Diggs|X67|Y
-3|Austin Ekeler|X67|Y
-3|Jakobi Meyers|X67|Y
-3|Van Jefferson|X67|Y
-3|John Bates|X67|Y
-3|J.K. Dobbins|X67|Y
-3|Quintin Morris|X67|Y
-3|Trevor Lawrence|X67|Y
-3|Chig Okonkwo|X67|Y
-3|Colson Yankoff|X67|Y
-3|Chris Rodriguez Jr.|X67|Y
-3|Jayden Daniels|X67|Y
-3|Brenton Strange|X67|Y
-3|Parker Washington|X67|Y
-3|Jacory Croskey-Merritt|X67|Y
-3|Jaden Bradley|X67|Y
-3|Travis Hunter|X67|Y
-3|Nate Boerkircher|X67|Y
-3|Ben Sinnott|X67|Y
-3|Rachaad White|X67|Y
-3|Josh Cameron|X67|Y
-3|Bhayshul Tuten|X67|Y
-3|LeQuint Allen Jr.|X67|Y
-3|Tanner Koziol|X67|Y
-3|Antonio Williams|X67|Y
-3|CJ Williams|X67|Y
-3|WAS|X67|Y
-3|JAX|X67|Y
-3|GAME|X72|21.5
-3|WAS|X74|3.5
-3|JAX|X74|-3.5
+3|Travis Kelce|X31|Y
+3|David Njoku|X31|Y
+3|Patrick Mahomes|X31|Y
+3|Justin Herbert|X31|Y
+3|Noah Gray|X31|Y
+3|Charlie Kolar|X31|Y
+3|Derius Davis|X31|Y
+3|Scott Matlock|X31|Y
+3|Rashee Rice|X31|Y
+3|Quentin Johnston|X31|Y
+3|KeAndre Lambert-Smith|X31|Y
+3|Kimani Vidal|X31|Y
+3|Jake Briningstool|X31|Y
+3|Kenneth Walker III|X31|Y
+3|Oronde Gadsden|X31|Y
+3|Keaton Mitchell|X31|Y
+3|Ladd McConkey|X31|Y
+3|Xavier Worthy|X31|Y
+3|Omarion Hampton|X31|Y
+3|Jaydn Ott|X31|Y
+3|Josh Downs|X31|Y
+3|Greg Desrosiers Jr.|X31|Y
+3|Emmett Johnson|X31|Y
+3|Cyrus Allen|X31|Y
+3|Andrew Armstrong|X31|Y
+3|KC|X31|Y
+3|LAC|X31|Y
+3|Travis Kelce|X32|Y
+3|David Njoku|X32|Y
+3|Patrick Mahomes|X32|Y
+3|Justin Herbert|X32|Y
+3|Noah Gray|X32|Y
+3|Charlie Kolar|X32|Y
+3|Derius Davis|X32|Y
+3|Scott Matlock|X32|Y
+3|Rashee Rice|X32|Y
+3|Quentin Johnston|X32|Y
+3|KeAndre Lambert-Smith|X32|Y
+3|Kimani Vidal|X32|Y
+3|Jake Briningstool|X32|Y
+3|Kenneth Walker III|X32|Y
+3|Oronde Gadsden|X32|Y
+3|Keaton Mitchell|X32|Y
+3|Ladd McConkey|X32|Y
+3|Xavier Worthy|X32|Y
+3|Omarion Hampton|X32|Y
+3|Jaydn Ott|X32|Y
+3|Josh Downs|X32|Y
+3|Greg Desrosiers Jr.|X32|Y
+3|Emmett Johnson|X32|Y
+3|Cyrus Allen|X32|Y
+3|Andrew Armstrong|X32|Y
+3|KC|X32|Y
+3|LAC|X32|Y
+3|Travis Kelce|X33|Y
+3|David Njoku|X33|Y
+3|Justin Herbert|X33|Y
+3|Noah Gray|X33|Y
+3|Derius Davis|X33|Y
+3|Rashee Rice|X33|Y
+3|Quentin Johnston|X33|Y
+3|Kenneth Walker III|X33|Y
+3|Ladd McConkey|X33|Y
+3|Xavier Worthy|X33|Y
+3|Omarion Hampton|X33|Y
+3|Josh Downs|X33|Y
+3|Emmett Johnson|X33|Y
+3|Cyrus Allen|X33|Y
+3|Andrew Armstrong|X33|Y
+3|KC|X33|Y
+3|LAC|X33|Y
+3|Travis Kelce|X66|Y
+3|David Njoku|X66|Y
+3|Patrick Mahomes|X66|Y
+3|Justin Herbert|X66|Y
+3|Noah Gray|X66|Y
+3|Charlie Kolar|X66|Y
+3|Derius Davis|X66|Y
+3|Scott Matlock|X66|Y
+3|Rashee Rice|X66|Y
+3|Quentin Johnston|X66|Y
+3|KeAndre Lambert-Smith|X66|Y
+3|Kimani Vidal|X66|Y
+3|Jake Briningstool|X66|Y
+3|Kenneth Walker III|X66|Y
+3|Oronde Gadsden|X66|Y
+3|Keaton Mitchell|X66|Y
+3|Ladd McConkey|X66|Y
+3|Xavier Worthy|X66|Y
+3|Omarion Hampton|X66|Y
+3|Jaydn Ott|X66|Y
+3|Josh Downs|X66|Y
+3|Greg Desrosiers Jr.|X66|Y
+3|Emmett Johnson|X66|Y
+3|Cyrus Allen|X66|Y
+3|Andrew Armstrong|X66|Y
+3|KC|X66|Y
+3|LAC|X66|Y
+3|Travis Kelce|X67|Y
+3|David Njoku|X67|Y
+3|Patrick Mahomes|X67|Y
+3|Justin Herbert|X67|Y
+3|Noah Gray|X67|Y
+3|Charlie Kolar|X67|Y
+3|Derius Davis|X67|Y
+3|Scott Matlock|X67|Y
+3|Rashee Rice|X67|Y
+3|Quentin Johnston|X67|Y
+3|KeAndre Lambert-Smith|X67|Y
+3|Kimani Vidal|X67|Y
+3|Jake Briningstool|X67|Y
+3|Kenneth Walker III|X67|Y
+3|Oronde Gadsden|X67|Y
+3|Keaton Mitchell|X67|Y
+3|Ladd McConkey|X67|Y
+3|Xavier Worthy|X67|Y
+3|Omarion Hampton|X67|Y
+3|Jaydn Ott|X67|Y
+3|Josh Downs|X67|Y
+3|Greg Desrosiers Jr.|X67|Y
+3|Emmett Johnson|X67|Y
+3|Cyrus Allen|X67|Y
+3|Andrew Armstrong|X67|Y
+3|KC|X67|Y
+3|LAC|X67|Y
+3|GAME|X72|22.5
+3|KC|X74|-4.5
+3|LAC|X74|4.5
 3|GAME|X75|7.5
-3|WAS|X77|0.5
-3|JAX|X77|-0.5
+3|KC|X77|-1.5
+3|LAC|X77|1.5
 3|GAME|X78|13.5
-3|WAS|X80|2.5
-3|JAX|X80|-2.5
+3|KC|X80|-3.5
+3|LAC|X80|3.5
 3|GAME|X81|8.5
-3|WAS|X83|0.5
-3|JAX|X83|-0.5
+3|KC|X83|-2.5
+3|LAC|X83|2.5
 3|GAME|X84|12.5
-3|WAS|X86|1.5
-3|JAX|X86|-1.5
-3|WAS|TT|7.5-27.5
-3|JAX|TT|15.5-35.5
-3|WAS|X99|9.5
-3|JAX|X99|13.5
-3|WAS|X104|1.5
-3|JAX|X104|2.5
-3|Ameer Abdullah|X181|Y
-3|Stefon Diggs|X181|Y
-3|Austin Ekeler|X181|Y
-3|Jakobi Meyers|X181|Y
-3|Van Jefferson|X181|Y
-3|John Bates|X181|Y
-3|J.K. Dobbins|X181|Y
-3|Quintin Morris|X181|Y
-3|Trevor Lawrence|X181|Y
-3|Chig Okonkwo|X181|Y
-3|Colson Yankoff|X181|Y
-3|Chris Rodriguez Jr.|X181|Y
-3|Jayden Daniels|X181|Y
-3|Brenton Strange|X181|Y
-3|Parker Washington|X181|Y
-3|Jacory Croskey-Merritt|X181|Y
-3|Jaden Bradley|X181|Y
-3|Travis Hunter|X181|Y
-3|Nate Boerkircher|X181|Y
-3|Ben Sinnott|X181|Y
-3|Rachaad White|X181|Y
-3|Josh Cameron|X181|Y
-3|Bhayshul Tuten|X181|Y
-3|LeQuint Allen Jr.|X181|Y
-3|Tanner Koziol|X181|Y
-3|Antonio Williams|X181|Y
-3|CJ Williams|X181|Y
-3|WAS|X181|Y
-3|JAX|X181|Y
-3|Trevor Lawrence|X186|123.5
-3|Jayden Daniels|X186|94.5
-3|Stefon Diggs|X187|17.5
-3|Jakobi Meyers|X187|21.5
-3|Chig Okonkwo|X187|12.5
-3|Brenton Strange|X187|17.5
-3|Parker Washington|X187|37.5
-3|Antonio Williams|X187|20.5
-3|J.K. Dobbins|X189|15.5
-3|Trevor Lawrence|X189|5.5
-3|Jayden Daniels|X189|11.5
-3|Jacory Croskey-Merritt|X189|22.5
-3|Bhayshul Tuten|X189|24.5
-3|Trevor Lawrence|X191|53.5
-3|Jayden Daniels|X191|40.5
-3|Stefon Diggs|X192|4.5
-3|Jakobi Meyers|X192|6.5
-3|Chig Okonkwo|X192|2.5
-3|Brenton Strange|X192|4.5
-3|Parker Washington|X192|14.5
-3|Antonio Williams|X192|5.5
-3|J.K. Dobbins|X193|6.5
-3|Trevor Lawrence|X193|0.5
-3|Jayden Daniels|X193|2.5
-3|Jacory Croskey-Merritt|X193|11.5
-3|Bhayshul Tuten|X193|11.5
-3|Trevor Lawrence|PYm|150-410
-3|Jayden Daniels|PYm|150-380
-3|Stefon Diggs|CYm|10-130
-3|Jakobi Meyers|CYm|10-140
-3|Chig Okonkwo|CYm|10-110
-3|Brenton Strange|CYm|10-130
-3|Parker Washington|CYm|20-190
-3|Antonio Williams|CYm|10-140
-3|Austin Ekeler|RYm|10-70
-3|J.K. Dobbins|RYm|10-110
-3|Trevor Lawrence|RYm|10-60
-3|Jayden Daniels|RYm|10-90
-3|Jacory Croskey-Merritt|RYm|15-130
-3|Bhayshul Tuten|RYm|20-130
-3|Trevor Lawrence|X198|1,2,3,4
-3|Jayden Daniels|X198|1,2,3
-3|Trevor Lawrence|X199|1,2
-3|Jayden Daniels|X199|1,2
-3|Trevor Lawrence|X200|22,24,26,28,30,31,32,34,36,38,40,42,44
-3|Jayden Daniels|X200|22,24,26,28,30,31,32,34,36,38,40,42,44
-3|J.K. Dobbins|X201|6,8,10,12,14,16
-3|Jacory Croskey-Merritt|X201|8,10,12,14,15,16,18,20,22,24
-3|Bhayshul Tuten|X201|10,12,14,15,16,18,20,22
-3|Stefon Diggs|X202|2,3,4,5,6,7,8,9,10
-3|Jakobi Meyers|X202|2,3,4,5,6,7,8,9,10
-3|Chig Okonkwo|X202|2,3,4,5,6,7,8,9
-3|Brenton Strange|X202|2,3,4,5,6,7,8
-3|Parker Washington|X202|3,4,5,6,7,8,9,10,11
-3|Antonio Williams|X202|2,3,4,5,6,7,8,9,10
-3|Trevor Lawrence|X207|14,16,18,20,22,24,26,28
-3|Jayden Daniels|X207|14,16,18,20,22,24,26,28,30
-3|Trevor Lawrence|X209|150,160,170,180,190,200,210,220,230,240,250,251,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430
-3|Jayden Daniels|X209|150,160,170,180,190,200,210,220,230,236,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410
-3|Trevor Lawrence|X211|10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
-3|Jayden Daniels|X211|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
-3|J.K. Dobbins|X212|5,10,15,20,25,30,35
-3|Trevor Lawrence|X212|5,10,15,20,25
-3|Jayden Daniels|X212|5,10,15,20,25,30
-3|Jacory Croskey-Merritt|X212|5,10,15,20,25,30,35,40,45,50
-3|Bhayshul Tuten|X212|5,10,15,20,25,30,35,40,45
-3|Stefon Diggs|X213|5,10,15,20,25,30,35,40,45
-3|Jakobi Meyers|X213|5,10,15,20,25,30,35,40,45,50
-4|Daniel Jones|PY|222.5
-4|Spencer Rattler|PY|241.5
-4|Daniel Jones|X9|19.5
-4|Spencer Rattler|X9|21.5
-4|Daniel Jones|PT|1.5
-4|Spencer Rattler|PT|1.5
-4|Travis Etienne Jr.|X11|10.5
-4|Bijan Robinson|X11|17.5
-4|Audric Estime|X11|9.5
-4|Daniel Jones|RY|7.5
-4|Travis Etienne Jr.|RY|43.5
-4|Spencer Rattler|RY|15.5
-4|Bijan Robinson|RY|72.5
-4|Audric Estime|RY|40.5
-4|Juwan Johnson|CY|30.5
-4|Noah Fant|CY|7.5
-4|Travis Etienne Jr.|CY|11.5
-4|Kyle Pitts Sr.|CY|32.5
-4|Chris Olave|CY|71.5
-4|Drake London|CY|72.5
-4|Bijan Robinson|CY|21.5
-4|Devaughn Vele|CY|24.5
-4|Audric Estime|CY|8.5
-4|Jordyn Tyson|CY|41.5
-4|Juwan Johnson|RC|3.5
-4|Noah Fant|RC|1.5
-4|Travis Etienne Jr.|RC|1.5
-4|Kyle Pitts Sr.|RC|3.5
-4|Chris Olave|RC|5.5
-4|Drake London|RC|5.5
-4|Bijan Robinson|RC|3.5
-4|Devaughn Vele|RC|2.5
-4|Audric Estime|RC|1.5
-4|Jordyn Tyson|RC|4.5
-4|Daniel Jones|X15|0.5
-4|Spencer Rattler|X15|0.5
-4|Daniel Jones|X16|32.5
-4|Spencer Rattler|X16|32.5
-4|Daniel Jones|X18|233.5
-4|Spencer Rattler|X18|261.5
-4|Juwan Johnson|X19|15.5
-4|Travis Etienne Jr.|X19|7.5
-4|Kyle Pitts Sr.|X19|14.5
-4|Chris Olave|X19|27.5
-4|Drake London|X19|24.5
-4|Bijan Robinson|X19|11.5
-4|Devaughn Vele|X19|13.5
-4|Jordyn Tyson|X19|18.5
-4|Travis Etienne Jr.|X20|60.5
-4|Bijan Robinson|X20|99.5
-4|Audric Estime|X20|54.5
-4|Austin Hooper|X29|Y
-4|Alvin Kamara|X29|Y
-4|Daniel Jones|X29|Y
-4|Olamide Zaccheaus|X29|Y
-4|Juwan Johnson|X29|Y
-4|Charlie Woerner|X29|Y
-4|Khalil Herbert|X29|Y
-4|Noah Fant|X29|Y
-4|Travis Etienne Jr.|X29|Y
-4|Brian Robinson Jr.|X29|Y
-4|Nick Muse|X29|Y
-4|Kyle Pitts Sr.|X29|Y
-4|Chris Olave|X29|Y
-4|Jahan Dotson|X29|Y
-4|Zamir White|X29|Y
-4|Cedric Tillman|X29|Y
-4|Chris Blair|X29|Y
-4|Spencer Rattler|X29|Y
-4|Drake London|X29|Y
-4|Bijan Robinson|X29|Y
-4|Devaughn Vele|X29|Y
-4|Audric Estime|X29|Y
-4|Jam Miller|X29|Y
-4|Barion Brown|X29|Y
-4|Oscar Delp|X29|Y
-4|Zachariah Branch|X29|Y
-4|Bryce Lance|X29|Y
-4|Jordyn Tyson|X29|Y
-4|ATL|X29|Y
-4|NO|X29|Y
+3|KC|X86|-1.5
+3|LAC|X86|1.5
+3|KC|TT|16.5-36.5
+3|LAC|TT|7.5-27.5
+3|KC|X99|13.5
+3|LAC|X99|8.5
+3|KC|X104|2.5
+3|LAC|X104|1.5
+3|Travis Kelce|X181|Y
+3|David Njoku|X181|Y
+3|Patrick Mahomes|X181|Y
+3|Justin Herbert|X181|Y
+3|Noah Gray|X181|Y
+3|Charlie Kolar|X181|Y
+3|Derius Davis|X181|Y
+3|Scott Matlock|X181|Y
+3|Rashee Rice|X181|Y
+3|Quentin Johnston|X181|Y
+3|KeAndre Lambert-Smith|X181|Y
+3|Kimani Vidal|X181|Y
+3|Jake Briningstool|X181|Y
+3|Kenneth Walker III|X181|Y
+3|Oronde Gadsden|X181|Y
+3|Keaton Mitchell|X181|Y
+3|Ladd McConkey|X181|Y
+3|Xavier Worthy|X181|Y
+3|Omarion Hampton|X181|Y
+3|Jaydn Ott|X181|Y
+3|Josh Downs|X181|Y
+3|Greg Desrosiers Jr.|X181|Y
+3|Emmett Johnson|X181|Y
+3|Cyrus Allen|X181|Y
+3|Andrew Armstrong|X181|Y
+3|KC|X181|Y
+3|LAC|X181|Y
+3|Patrick Mahomes|X186|129.5
+3|Justin Herbert|X186|100.5
+3|Travis Kelce|X187|28.5
+3|David Njoku|X187|9.5
+3|Noah Gray|X187|5.5
+3|Charlie Kolar|X187|7.5
+3|Rashee Rice|X187|23.5
+3|Quentin Johnston|X187|19.5
+3|Kenneth Walker III|X187|7.5
+3|Ladd McConkey|X187|25.5
+3|Josh Downs|X187|18.5
+3|Patrick Mahomes|X189|3.5
+3|Justin Herbert|X189|9.5
+3|Kenneth Walker III|X189|39.5
+3|Omarion Hampton|X189|30.5
+3|Emmett Johnson|X189|5.5
+3|Patrick Mahomes|X191|54.5
+3|Justin Herbert|X191|41.5
+3|Travis Kelce|X192|9.5
+3|David Njoku|X192|0.5
+3|Noah Gray|X192|0.5
+3|Charlie Kolar|X192|0.5
+3|Rashee Rice|X192|7.5
+3|Quentin Johnston|X192|0.5
+3|Kenneth Walker III|X192|0.5
+3|Ladd McConkey|X192|8.5
+3|Josh Downs|X192|3.5
+3|Patrick Mahomes|X193|0.5
+3|Justin Herbert|X193|2.5
+3|Kenneth Walker III|X193|21.5
+3|Omarion Hampton|X193|17.5
+3|Emmett Johnson|X193|0.5
+3|Patrick Mahomes|PYm|160-410
+3|Justin Herbert|PYm|150-390
+3|Travis Kelce|CYm|15-160
+3|David Njoku|CYm|10-90
+3|Noah Gray|CYm|10-80
+3|Charlie Kolar|CYm|10-80
+3|Rashee Rice|CYm|10-140
+3|Quentin Johnston|CYm|10-140
+3|Kenneth Walker III|CYm|10-80
+3|Ladd McConkey|CYm|15-160
+3|Xavier Worthy|CYm|10-70
+3|Omarion Hampton|CYm|10-80
+3|Josh Downs|CYm|10-120
+3|Emmett Johnson|CYm|10-80
+3|Cyrus Allen|CYm|10-90
+3|Patrick Mahomes|RYm|10-60
+3|Justin Herbert|RYm|10-90
+3|Kenneth Walker III|RYm|40-190
+3|Omarion Hampton|RYm|25-150
+3|Emmett Johnson|RYm|10-90
+3|Kenneth Walker III|X197|60,70,80,90,100,105,110,120,130,140,150,160,170,180,190,200,210
+3|Omarion Hampton|X197|40,50,60,70,76,80,90,100,110,120,130,140,150,160,170
+3|Emmett Johnson|X197|25,33,40,50,60,70,80,90,100,110,120
+3|Patrick Mahomes|X198|1,2,3,4,5
+3|Justin Herbert|X198|1,2,3,4
+3|Patrick Mahomes|X199|1,2
+3|Justin Herbert|X199|1,2,3
+3|Patrick Mahomes|X200|24,26,28,30,32,33,34,36,38,40,42,44,46
+3|Justin Herbert|X200|24,26,28,30,32,33,34,36,38,40,42,44,46
+3|Justin Herbert|X201|4,5,6,8,10
+3|Kenneth Walker III|X201|12,14,16,18,20,22,24,26,28,30
+3|Omarion Hampton|X201|10,12,14,16,18,20,22,24,26
+3|Emmett Johnson|X201|2,4,5,6,8,10
+3|Travis Kelce|X202|2,3,4,5,6,7,8,9,10,11
+3|David Njoku|X202|2,3,4,5,6,7,8
+3|Noah Gray|X202|2,3,4,5
+3|Charlie Kolar|X202|2,3,4,5,6,7
+3|Rashee Rice|X202|2,3,4,5,6,7,8,9,10
+3|Quentin Johnston|X202|2,3,4,5,6,7,8,9,10
+3|Kenneth Walker III|X202|2,3,4,5,6,7
+4|Anthony Richardson Sr.|PY|170.5
+4|Shedeur Sanders|PY|217.5
+4|Anthony Richardson Sr.|X9|16.5
+4|Shedeur Sanders|X9|20.5
+4|Anthony Richardson Sr.|PT|0.5
+4|Shedeur Sanders|PT|1.5
+4|Jonathan Taylor|X11|14.5
+4|Quinshon Judkins|X11|11.5
+4|Seth McGowan|X11|5.5
+4|Dylan Sampson|X11|8.5
+4|Jonathan Taylor|RY|52.5
+4|Anthony Richardson Sr.|RY|45.5
+4|Shedeur Sanders|RY|21.5
+4|Quinshon Judkins|RY|49.5
+4|Seth McGowan|RY|19.5
+4|Dylan Sampson|RY|30.5
+4|Laquon Treadwell|CY|20.5
+4|Ashton Dulin|CY|15.5
+4|Jerry Jeudy|CY|14.5
+4|Jonathan Taylor|CY|18.5
+4|Anthony Gould|CY|32.5
+4|Tyler Warren|CY|47.5
+4|Quinshon Judkins|CY|7.5
+4|Denzel Boston|CY|39.5
+4|KC Concepcion|CY|40.5
+4|Dylan Sampson|CY|20.5
+4|Harold Fannin Jr.|CY|50.5
+4|Laquon Treadwell|RC|1.5
+4|Ashton Dulin|RC|1.5
+4|Jerry Jeudy|RC|1.5
+4|Jonathan Taylor|RC|2.5
+4|Anthony Gould|RC|2.5
+4|Tyler Warren|RC|4.5
+4|Quinshon Judkins|RC|1.5
+4|Denzel Boston|RC|2.5
+4|KC Concepcion|RC|3.5
+4|Dylan Sampson|RC|3.5
+4|Harold Fannin Jr.|RC|4.5
+4|Anthony Richardson Sr.|X15|0.5
+4|Shedeur Sanders|X15|0.5
+4|Anthony Richardson Sr.|X16|29.5
+4|Shedeur Sanders|X16|30.5
+4|Anthony Richardson Sr.|X17|31.5
+4|Shedeur Sanders|X17|33.5
+4|Anthony Richardson Sr.|X18|219.5
+4|Shedeur Sanders|X18|242.5
+4|Laquon Treadwell|X19|14.5
+4|Ashton Dulin|X19|12.5
+4|Jerry Jeudy|X19|11.5
+4|Jonathan Taylor|X19|9.5
+4|Anthony Gould|X19|20.5
+4|Tyler Warren|X19|17.5
+4|Denzel Boston|X19|20.5
+4|KC Concepcion|X19|18.5
+4|Dylan Sampson|X19|9.5
+4|Harold Fannin Jr.|X19|18.5
+4|Jonathan Taylor|X20|76.5
+4|Quinshon Judkins|X20|61.5
+4|Dylan Sampson|X20|55.5
+4|Jonathan Taylor|X21|12.5
+4|Quinshon Judkins|X21|12.5
+4|Dylan Sampson|X21|9.5
+4|Pharaoh Brown|X29|Y
+4|Laquon Treadwell|X29|Y
+4|Harrison Bryant|X29|Y
+4|Quez Watkins|X29|Y
+4|Ashton Dulin|X29|Y
+4|Tylan Wallace|X29|Y
+4|Jerry Jeudy|X29|Y
+4|Jonathan Taylor|X29|Y
+4|Blake Whiteheart|X29|Y
+4|Anthony Richardson Sr.|X29|Y
+4|Anthony Gould|X29|Y
+4|Tyler Warren|X29|Y
+4|Shedeur Sanders|X29|Y
+4|Raheim Sanders|X29|Y
+4|Malachi Corley|X29|Y
+4|Deion Burks|X29|Y
+4|Carsen Ryan|X29|Y
+4|Quinshon Judkins|X29|Y
+4|Seth McGowan|X29|Y
+4|Dillon Bell|X29|Y
+4|Drew Ogletree|X29|Y
+4|Isaiah Bond|X29|Y
+4|Denzel Boston|X29|Y
+4|KC Concepcion|X29|Y
+4|DJ Giddens|X29|Y
+4|Zaire Mitchell-Paden|X29|Y
+4|Dylan Sampson|X29|Y
+4|Harold Fannin Jr.|X29|Y
+4|CLE|X29|Y
+4|IND|X29|Y
 4|GAME|X29|Y
-4|Austin Hooper|X30|Y
-4|Alvin Kamara|X30|Y
-4|Daniel Jones|X30|Y
-4|Olamide Zaccheaus|X30|Y
-4|Juwan Johnson|X30|Y
-4|Charlie Woerner|X30|Y
-4|Khalil Herbert|X30|Y
-4|Noah Fant|X30|Y
-4|Travis Etienne Jr.|X30|Y
-4|Brian Robinson Jr.|X30|Y
-4|Nick Muse|X30|Y
-4|Kyle Pitts Sr.|X30|Y
-4|Chris Olave|X30|Y
-4|Jahan Dotson|X30|Y
-4|Zamir White|X30|Y
-4|Cedric Tillman|X30|Y
-4|Chris Blair|X30|Y
-4|Spencer Rattler|X30|Y
-4|Drake London|X30|Y
-4|Bijan Robinson|X30|Y
-4|Devaughn Vele|X30|Y
-4|Audric Estime|X30|Y
-4|Jam Miller|X30|Y
-4|Barion Brown|X30|Y
-4|Oscar Delp|X30|Y
-4|Zachariah Branch|X30|Y
-4|Bryce Lance|X30|Y
-4|Jordyn Tyson|X30|Y
-4|ATL|X30|Y
-4|NO|X30|Y
+4|Pharaoh Brown|X30|Y
+4|Laquon Treadwell|X30|Y
+4|Harrison Bryant|X30|Y
+4|Quez Watkins|X30|Y
+4|Ashton Dulin|X30|Y
+4|Tylan Wallace|X30|Y
+4|Jerry Jeudy|X30|Y
+4|Jonathan Taylor|X30|Y
+4|Blake Whiteheart|X30|Y
+4|Anthony Richardson Sr.|X30|Y
+4|Anthony Gould|X30|Y
+4|Tyler Warren|X30|Y
+4|Shedeur Sanders|X30|Y
+4|Raheim Sanders|X30|Y
+4|Malachi Corley|X30|Y
+4|Deion Burks|X30|Y
+4|Carsen Ryan|X30|Y
+4|Quinshon Judkins|X30|Y
+4|Seth McGowan|X30|Y
+4|Dillon Bell|X30|Y
+4|Drew Ogletree|X30|Y
+4|Isaiah Bond|X30|Y
+4|Denzel Boston|X30|Y
+4|KC Concepcion|X30|Y
+4|DJ Giddens|X30|Y
+4|Zaire Mitchell-Paden|X30|Y
+4|Dylan Sampson|X30|Y
+4|Harold Fannin Jr.|X30|Y
+4|CLE|X30|Y
+4|IND|X30|Y
 4|GAME|X30|Y
-4|Austin Hooper|X31|Y
-4|Alvin Kamara|X31|Y
-4|Daniel Jones|X31|Y
-4|Olamide Zaccheaus|X31|Y
-4|Juwan Johnson|X31|Y
-4|Charlie Woerner|X31|Y
-4|Khalil Herbert|X31|Y
-4|Noah Fant|X31|Y
-4|Travis Etienne Jr.|X31|Y
-4|Brian Robinson Jr.|X31|Y
-4|Nick Muse|X31|Y
-4|Kyle Pitts Sr.|X31|Y
-4|Chris Olave|X31|Y
-4|Jahan Dotson|X31|Y
-4|Zamir White|X31|Y
-4|Cedric Tillman|X31|Y
-4|Chris Blair|X31|Y
-4|Spencer Rattler|X31|Y
-4|Drake London|X31|Y
-4|Bijan Robinson|X31|Y
-4|Devaughn Vele|X31|Y
-4|Audric Estime|X31|Y
-4|Jam Miller|X31|Y
-4|Barion Brown|X31|Y
-4|Oscar Delp|X31|Y
-4|Zachariah Branch|X31|Y
-4|Bryce Lance|X31|Y
-4|Jordyn Tyson|X31|Y
-4|ATL|X31|Y
-4|NO|X31|Y
-4|Austin Hooper|X32|Y
-4|Alvin Kamara|X32|Y
-4|Daniel Jones|X32|Y
-4|Olamide Zaccheaus|X32|Y
-4|Juwan Johnson|X32|Y
-4|Charlie Woerner|X32|Y
-4|Khalil Herbert|X32|Y
-4|Noah Fant|X32|Y
-4|Travis Etienne Jr.|X32|Y
-4|Brian Robinson Jr.|X32|Y
-4|Kyle Pitts Sr.|X32|Y
-4|Chris Olave|X32|Y
-4|Jahan Dotson|X32|Y
-4|Zamir White|X32|Y
-4|Cedric Tillman|X32|Y
-4|Chris Blair|X32|Y
-4|Spencer Rattler|X32|Y
-4|Drake London|X32|Y
-4|Bijan Robinson|X32|Y
-4|Devaughn Vele|X32|Y
-4|Audric Estime|X32|Y
-4|Jam Miller|X32|Y
-4|Barion Brown|X32|Y
-4|Oscar Delp|X32|Y
-4|Zachariah Branch|X32|Y
-4|Bryce Lance|X32|Y
-4|Jordyn Tyson|X32|Y
-4|ATL|X32|Y
-4|NO|X32|Y
-4|Alvin Kamara|X33|Y
-4|Daniel Jones|X33|Y
-4|Juwan Johnson|X33|Y
-4|Charlie Woerner|X33|Y
-4|Khalil Herbert|X33|Y
-4|Noah Fant|X33|Y
-4|Travis Etienne Jr.|X33|Y
-4|Brian Robinson Jr.|X33|Y
-4|Kyle Pitts Sr.|X33|Y
-4|Chris Olave|X33|Y
-4|Jahan Dotson|X33|Y
-4|Spencer Rattler|X33|Y
-4|Drake London|X33|Y
-4|Bijan Robinson|X33|Y
-4|Devaughn Vele|X33|Y
-4|Audric Estime|X33|Y
-4|Zachariah Branch|X33|Y
-4|Jordyn Tyson|X33|Y
-4|ATL|X33|Y
-4|NO|X33|Y
-4|Austin Hooper|X66|Y
-4|Alvin Kamara|X66|Y
-4|Daniel Jones|X66|Y
-4|Olamide Zaccheaus|X66|Y
-4|Juwan Johnson|X66|Y
-4|Charlie Woerner|X66|Y
-4|Khalil Herbert|X66|Y
-4|Noah Fant|X66|Y
-4|Travis Etienne Jr.|X66|Y
-4|Brian Robinson Jr.|X66|Y
-4|Nick Muse|X66|Y
-4|Kyle Pitts Sr.|X66|Y
-4|Chris Olave|X66|Y
-4|Jahan Dotson|X66|Y
-4|Zamir White|X66|Y
-4|Cedric Tillman|X66|Y
-4|Chris Blair|X66|Y
-4|Spencer Rattler|X66|Y
-4|Drake London|X66|Y
-4|Bijan Robinson|X66|Y
-4|Devaughn Vele|X66|Y
-4|Audric Estime|X66|Y
-4|Jam Miller|X66|Y
-4|Barion Brown|X66|Y
-4|Oscar Delp|X66|Y
-4|Zachariah Branch|X66|Y
-4|Bryce Lance|X66|Y
-4|Jordyn Tyson|X66|Y
-4|ATL|X66|Y
-4|NO|X66|Y
-4|Austin Hooper|X67|Y
-4|Alvin Kamara|X67|Y
-4|Daniel Jones|X67|Y
-4|Olamide Zaccheaus|X67|Y
-4|Juwan Johnson|X67|Y
-4|Charlie Woerner|X67|Y
-4|Khalil Herbert|X67|Y
-4|Noah Fant|X67|Y
-4|Travis Etienne Jr.|X67|Y
-4|Brian Robinson Jr.|X67|Y
-4|Nick Muse|X67|Y
-4|Kyle Pitts Sr.|X67|Y
-4|Chris Olave|X67|Y
-4|Jahan Dotson|X67|Y
-4|Zamir White|X67|Y
-4|Cedric Tillman|X67|Y
-4|Chris Blair|X67|Y
-4|Spencer Rattler|X67|Y
-4|Drake London|X67|Y
-4|Bijan Robinson|X67|Y
-4|Devaughn Vele|X67|Y
-4|Audric Estime|X67|Y
-4|Jam Miller|X67|Y
-4|Barion Brown|X67|Y
-4|Oscar Delp|X67|Y
-4|Zachariah Branch|X67|Y
-4|Bryce Lance|X67|Y
-4|Jordyn Tyson|X67|Y
-4|ATL|X67|Y
-4|NO|X67|Y
-4|GAME|X72|22.5
-4|ATL|X74|0.5
-4|NO|X74|-0.5
-4|GAME|X75|8.5
-4|ATL|X77|0.5
-4|NO|X77|-0.5
-4|GAME|X78|13.5
-4|ATL|X80|0.5
-4|NO|X80|-0.5
-4|GAME|X81|8.5
-4|ATL|X83|0.5
-4|NO|X83|-0.5
-4|GAME|X84|12.5
-4|ATL|X86|0.5
-4|NO|X86|-0.5
-4|ATL|TT|11.5-31.5
-4|NO|TT|13.5-33.5
-4|ATL|X99|10.5
-4|NO|X99|12.5
-4|ATL|X104|2.5
-4|NO|X104|2.5
-4|Austin Hooper|X181|Y
-4|Alvin Kamara|X181|Y
-4|Daniel Jones|X181|Y
-4|Olamide Zaccheaus|X181|Y
-4|Juwan Johnson|X181|Y
-4|Charlie Woerner|X181|Y
-4|Khalil Herbert|X181|Y
-4|Noah Fant|X181|Y
-4|Travis Etienne Jr.|X181|Y
-4|Brian Robinson Jr.|X181|Y
-4|Nick Muse|X181|Y
-4|Kyle Pitts Sr.|X181|Y
-4|Chris Olave|X181|Y
-4|Jahan Dotson|X181|Y
-4|Zamir White|X181|Y
-4|Cedric Tillman|X181|Y
-4|Chris Blair|X181|Y
-4|Spencer Rattler|X181|Y
-4|Drake London|X181|Y
-4|Bijan Robinson|X181|Y
-4|Devaughn Vele|X181|Y
-4|Audric Estime|X181|Y
-4|Jam Miller|X181|Y
-4|Barion Brown|X181|Y
-4|Oscar Delp|X181|Y
-4|Zachariah Branch|X181|Y
-4|Bryce Lance|X181|Y
-4|Jordyn Tyson|X181|Y
-4|ATL|X181|Y
-4|NO|X181|Y
-4|Daniel Jones|X186|106.5
-4|Spencer Rattler|X186|124.5
-4|Kyle Pitts Sr.|X187|13.5
-4|Chris Olave|X187|37.5
-4|Drake London|X187|33.5
-4|Bijan Robinson|X187|8.5
-4|Devaughn Vele|X187|9.5
-4|Jordyn Tyson|X187|19.5
-4|Travis Etienne Jr.|X189|21.5
-4|Bijan Robinson|X189|36.5
-4|Audric Estime|X189|18.5
-4|Daniel Jones|X191|43.5
-4|Spencer Rattler|X191|52.5
-4|Kyle Pitts Sr.|X192|2.5
-4|Chris Olave|X192|15.5
-4|Drake London|X192|11.5
-4|Bijan Robinson|X192|0.5
-4|Devaughn Vele|X192|0.5
-4|Jordyn Tyson|X192|5.5
-4|Travis Etienne Jr.|X193|9.5
-4|Bijan Robinson|X193|17.5
-4|Audric Estime|X193|7.5
-4|Daniel Jones|PYm|150-400
-4|Spencer Rattler|PYm|150-420
-4|Juwan Johnson|CYm|10-110
-4|Noah Fant|CYm|8-70
-4|Travis Etienne Jr.|CYm|10-70
-4|Kyle Pitts Sr.|CYm|10-120
-4|Chris Olave|CYm|20-180
-4|Drake London|CYm|20-180
-4|Bijan Robinson|CYm|10-90
-4|Devaughn Vele|CYm|10-110
-4|Audric Estime|CYm|9-70
-4|Jordyn Tyson|CYm|10-130
-4|Daniel Jones|RYm|8-50
-4|Travis Etienne Jr.|RYm|15-120
-4|Spencer Rattler|RYm|10-70
-4|Bijan Robinson|RYm|30-170
-4|Audric Estime|RYm|10-130
-4|Travis Etienne Jr.|X197|25,40,50,60,61,70,80,90,100,110,120,130,140,150
-4|Bijan Robinson|X197|50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200,210
-4|Audric Estime|X197|25,40,50,55,60,70,80,90,100,110,120,130,140,150
-4|Daniel Jones|X198|1,2,3,4
-4|Spencer Rattler|X198|1,2,3,4
-4|Daniel Jones|X199|1,2,3
-4|Spencer Rattler|X199|1,2
-4|Daniel Jones|X200|22,24,26,28,30,32,33,34,36,38,40,42,44,46
-4|Spencer Rattler|X200|24,26,28,30,32,33,34,36,38,40,42,44,46,48
-4|Travis Etienne Jr.|X201|6,8,10,11,12,14,16,18
-4|Bijan Robinson|X201|10,12,14,16,18,20,22,24,26,28
-4|Audric Estime|X201|6,8,10,12,14,16,18
-4|Juwan Johnson|X202|2,3,4,5,6,7,8
-4|Noah Fant|X202|2,3,4,5
-4|Travis Etienne Jr.|X202|2,3,4,5,6
-4|Kyle Pitts Sr.|X202|2,3,4,5,6,7,8,9,10
-4|Chris Olave|X202|3,4,5,6,7,8,9,10,11,12
-4|Drake London|X202|2,3,4,5,6,7,8,9,10,11,12
-4|Bijan Robinson|X202|2,3,4,5,6,7,8,9
-4|Devaughn Vele|X202|2,3,4,5,6,7
-4|Audric Estime|X202|2,3,4,5,6
-4|Jordyn Tyson|X202|2,3,4,5,6,7,8,9,10
-4|Daniel Jones|X207|14,16,18,20,22,24,26,28,30
-4|Spencer Rattler|X207|14,16,18,20,22,24,26,28,30,32
-4|Daniel Jones|X209|150,160,170,180,190,200,210,220,230,234,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410
-4|Spencer Rattler|X209|160,170,180,190,200,210,220,230,240,250,260,262,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430,440,450
-1|Anthony Richardson Sr.|X209|150,160,170,180,190,200,210,220,222,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390
-1|Shedeur Sanders|X209|150,160,170,180,190,200,210,220,230,240,243,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400
-1|Anthony Richardson Sr.|X211|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100
-1|Shedeur Sanders|X211|10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
-1|Jonathan Taylor|X212|5,10,15,20,25,30,35,40,45
-1|Anthony Richardson Sr.|X212|5,10,15,20,25,30,35,40
-1|Shedeur Sanders|X212|5,10,15,20,25,30
-1|Quinshon Judkins|X212|5,10,15,20,25,30,35,40
-1|Dylan Sampson|X212|5,10,15,20,25,30
-1|Laquon Treadwell|X213|5,10,15,20,25,30
-1|Jonathan Taylor|X213|5,10,15,20,25
-1|Anthony Gould|X213|5,10,15,20,25,30,35,40
-1|Tyler Warren|X213|5,10,15,20,25,30,35,40,45,50
-1|Denzel Boston|X213|5,10,15,20,25,30,35,40,45,50
-1|KC Concepcion|X213|5,10,15,20,25,30,35,40,45
-1|Dylan Sampson|X213|5,10,15,20,25
-1|Harold Fannin Jr.|X213|5,10,15,20,25,30,35,40,45,50
-1|Anthony Richardson Sr.|X214|40,45,50,55,60,65,70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160
-1|Shedeur Sanders|X214|70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200
-1|Jonathan Taylor|X215|10,15,20,25,30,35,40,45,50,55,60,65
-1|Anthony Richardson Sr.|X215|5,10,15,20,25,30,35,40,45,50,55
-1|Shedeur Sanders|X215|5,10,15,20,25,30,35,40
-1|Quinshon Judkins|X215|10,15,20,25,30,35,40,45,50,55,60
-1|Dylan Sampson|X215|5,10,15,20,25,30,35,40
-1|Laquon Treadwell|X216|5,10,15,20,25,30,35,40,45
-1|Jonathan Taylor|X216|5,10,15,20,25,30,35
-1|Anthony Gould|X216|5,10,15,20,25,30,35,40,45,50,55
-1|Tyler Warren|X216|5,10,15,20,25,30,35,40,45,50,55,60,65
-1|Denzel Boston|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70
-1|KC Concepcion|X216|5,10,15,20,25,30,35,40,45,50,55,60,65
-1|Dylan Sampson|X216|5,10,15,20,25,30,35,40
-1|Harold Fannin Jr.|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75
-1|CLE|X312|-2.5
-1|IND|X312|2.5
-1|GAME|X313|19.5
-2|Xavier Worthy|X202|2,3,4,5
-2|Omarion Hampton|X202|2,3,4,5,6
-2|Josh Downs|X202|2,3,4,5,6,7,8
-2|Emmett Johnson|X202|2,3,4,5
-2|Cyrus Allen|X202|2,3,4,5
-2|Justin Tucker|X203|4,6,8,10,13
-2|Cameron Dicker|X203|4,6,8,10,13
-2|Justin Tucker|X205|1,2,3,4
-2|Cameron Dicker|X205|1,2,3,4
-2|Patrick Mahomes|X207|14,16,18,20,21,22,24,26,28,30
-2|Justin Herbert|X207|14,16,18,20,21,22,24,26,28,30
-2|Patrick Mahomes|X209|160,170,180,190,200,210,220,230,240,250,253,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430
-2|Justin Herbert|X209|150,160,170,180,190,200,210,220,230,240,243,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420
-2|Patrick Mahomes|X211|10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
-2|Justin Herbert|X211|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
-2|Patrick Mahomes|X212|5,10,15,20
-2|Justin Herbert|X212|5,10,15,20,25,30
-2|Kenneth Walker III|X212|5,10,15,20,25,30,35,40,45,50
-2|Omarion Hampton|X212|5,10,15,20,25,30,35,40,45,50
-2|Emmett Johnson|X212|5,10,15
-2|Travis Kelce|X213|5,10,15,20,25,30,35,40,45,50
-2|David Njoku|X213|5,10,15,20,25,30
-2|Noah Gray|X213|5,10,15,20,25,30
-2|Charlie Kolar|X213|5,10,15,20,25,30
-2|Rashee Rice|X213|5,10,15,20,25,30,35,40,45,50
-2|Quentin Johnston|X213|5,10,15,20,25,30,35,40,45
-2|Kenneth Walker III|X213|5,10,15,20,25
-2|Ladd McConkey|X213|5,10,15,20,25,30,35,40,45,50
-2|Josh Downs|X213|5,10,15,20,25,30,35,40,45
-2|Patrick Mahomes|X214|85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200,205,210,215,220
-2|Justin Herbert|X214|55,60,65,70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185
-2|Patrick Mahomes|X215|5,10,15,20,25,30
-2|Justin Herbert|X215|5,10,15,20,25,30,35,40
-2|Kenneth Walker III|X215|20,25,30,35,40,45,50,55,60,65,70,75,80,85,90
-2|Omarion Hampton|X215|15,20,25,30,35,40,45,50,55,60,65,70
-2|Emmett Johnson|X215|5,10,15,20,25
-2|Travis Kelce|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80
-2|David Njoku|X216|5,10,15,20,25,30,35,40
-2|Noah Gray|X216|5,10,15,20,25,30,35
-2|Charlie Kolar|X216|5,10,15,20,25,30,35,40
-2|Rashee Rice|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70
-2|Quentin Johnston|X216|5,10,15,20,25,30,35,40,45,50,55,60,65
-2|Kenneth Walker III|X216|5,10,15,20,25,30,35
-2|Ladd McConkey|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75
-2|Josh Downs|X216|5,10,15,20,25,30,35,40,45,50,55,60,65
-2|KC|X312|-3.5
-2|LAC|X312|3.5
-2|GAME|X313|20.5
-3|Chig Okonkwo|X213|5,10,15,20,25,30,35
-3|Brenton Strange|X213|5,10,15,20,25,30,35,40,45
-3|Parker Washington|X213|5,10,15,20,25,30,35,40,45,50
-3|Antonio Williams|X213|5,10,15,20,25,30,35,40,45,50
-3|Trevor Lawrence|X214|75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200,205,210,215,220
-3|Jayden Daniels|X214|55,60,65,70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180
-3|J.K. Dobbins|X215|5,10,15,20,25,30,35,40,45,50
-3|Trevor Lawrence|X215|5,10,15,20,25,30
-3|Jayden Daniels|X215|5,10,15,20,25,30,35,40
-3|Jacory Croskey-Merritt|X215|10,15,20,25,30,35,40,45,50,55,60
-3|Bhayshul Tuten|X215|10,15,20,25,30,35,40,45,50,55,60,65
-3|Stefon Diggs|X216|5,10,15,20,25,30,35,40,45,50,55,60
-3|Jakobi Meyers|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70
-3|Chig Okonkwo|X216|5,10,15,20,25,30,35,40,45,50
-3|Brenton Strange|X216|5,10,15,20,25,30,35,40,45,50,55,60,65
-3|Parker Washington|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100
-3|Antonio Williams|X216|5,10,15,20,25,30,35,40,45,50,55,60,65
-3|WAS|X312|3.5
-3|JAX|X312|-3.5
+4|Pharaoh Brown|X31|Y
+4|Laquon Treadwell|X31|Y
+4|Harrison Bryant|X31|Y
+4|Quez Watkins|X31|Y
+4|Ashton Dulin|X31|Y
+4|Tylan Wallace|X31|Y
+4|Jerry Jeudy|X31|Y
+4|Jonathan Taylor|X31|Y
+4|Blake Whiteheart|X31|Y
+4|Anthony Richardson Sr.|X31|Y
+4|Anthony Gould|X31|Y
+4|Tyler Warren|X31|Y
+4|Shedeur Sanders|X31|Y
+4|Raheim Sanders|X31|Y
+4|Malachi Corley|X31|Y
+4|Deion Burks|X31|Y
+4|Carsen Ryan|X31|Y
+4|Quinshon Judkins|X31|Y
+4|Seth McGowan|X31|Y
+4|Dillon Bell|X31|Y
+4|Drew Ogletree|X31|Y
+4|Isaiah Bond|X31|Y
+4|Denzel Boston|X31|Y
+4|KC Concepcion|X31|Y
+4|DJ Giddens|X31|Y
+4|Zaire Mitchell-Paden|X31|Y
+4|Dylan Sampson|X31|Y
+4|Harold Fannin Jr.|X31|Y
+4|CLE|X31|Y
+4|IND|X31|Y
+4|Pharaoh Brown|X32|Y
+4|Laquon Treadwell|X32|Y
+4|Harrison Bryant|X32|Y
+4|Quez Watkins|X32|Y
+4|Ashton Dulin|X32|Y
+4|Tylan Wallace|X32|Y
+4|Jerry Jeudy|X32|Y
+4|Jonathan Taylor|X32|Y
+4|Blake Whiteheart|X32|Y
+4|Anthony Richardson Sr.|X32|Y
+4|Anthony Gould|X32|Y
+4|Tyler Warren|X32|Y
+4|Shedeur Sanders|X32|Y
+4|Raheim Sanders|X32|Y
+4|Malachi Corley|X32|Y
+4|Deion Burks|X32|Y
+4|Carsen Ryan|X32|Y
+4|Quinshon Judkins|X32|Y
+4|Seth McGowan|X32|Y
+4|Dillon Bell|X32|Y
+4|Drew Ogletree|X32|Y
+4|Isaiah Bond|X32|Y
+4|Denzel Boston|X32|Y
+4|KC Concepcion|X32|Y
+4|DJ Giddens|X32|Y
+4|Dylan Sampson|X32|Y
+4|Harold Fannin Jr.|X32|Y
+4|CLE|X32|Y
+4|IND|X32|Y
+4|Laquon Treadwell|X33|Y
+4|Ashton Dulin|X33|Y
+4|Jerry Jeudy|X33|Y
+4|Jonathan Taylor|X33|Y
+4|Anthony Richardson Sr.|X33|Y
+4|Anthony Gould|X33|Y
+4|Tyler Warren|X33|Y
+4|Shedeur Sanders|X33|Y
+4|Raheim Sanders|X33|Y
+4|Quinshon Judkins|X33|Y
+4|Seth McGowan|X33|Y
+4|Denzel Boston|X33|Y
+4|KC Concepcion|X33|Y
+4|Dylan Sampson|X33|Y
+4|Harold Fannin Jr.|X33|Y
+4|CLE|X33|Y
+4|IND|X33|Y
+4|Pharaoh Brown|X66|Y
+4|Laquon Treadwell|X66|Y
+4|Harrison Bryant|X66|Y
+4|Quez Watkins|X66|Y
+4|Ashton Dulin|X66|Y
+4|Tylan Wallace|X66|Y
+4|Jerry Jeudy|X66|Y
+4|Jonathan Taylor|X66|Y
+4|Blake Whiteheart|X66|Y
+4|Anthony Richardson Sr.|X66|Y
+4|Anthony Gould|X66|Y
+4|Tyler Warren|X66|Y
+4|Shedeur Sanders|X66|Y
+4|Raheim Sanders|X66|Y
+4|Malachi Corley|X66|Y
+4|Deion Burks|X66|Y
+4|Carsen Ryan|X66|Y
+4|Quinshon Judkins|X66|Y
+4|Seth McGowan|X66|Y
+4|Dillon Bell|X66|Y
+4|Drew Ogletree|X66|Y
+4|Isaiah Bond|X66|Y
+4|Denzel Boston|X66|Y
+4|KC Concepcion|X66|Y
+4|DJ Giddens|X66|Y
+4|Zaire Mitchell-Paden|X66|Y
+4|Dylan Sampson|X66|Y
+4|Harold Fannin Jr.|X66|Y
+4|CLE|X66|Y
+4|IND|X66|Y
+4|Pharaoh Brown|X67|Y
+4|Laquon Treadwell|X67|Y
+4|Harrison Bryant|X67|Y
+4|Quez Watkins|X67|Y
+4|Ashton Dulin|X67|Y
+4|Tylan Wallace|X67|Y
+4|Jerry Jeudy|X67|Y
+4|Jonathan Taylor|X67|Y
+4|Blake Whiteheart|X67|Y
+4|Anthony Richardson Sr.|X67|Y
+4|Anthony Gould|X67|Y
+4|Tyler Warren|X67|Y
+4|Shedeur Sanders|X67|Y
+4|Raheim Sanders|X67|Y
+4|Malachi Corley|X67|Y
+4|Deion Burks|X67|Y
+4|Carsen Ryan|X67|Y
+4|Quinshon Judkins|X67|Y
+4|Seth McGowan|X67|Y
+4|Dillon Bell|X67|Y
+4|Drew Ogletree|X67|Y
+4|Isaiah Bond|X67|Y
+4|Denzel Boston|X67|Y
+4|KC Concepcion|X67|Y
+4|DJ Giddens|X67|Y
+4|Zaire Mitchell-Paden|X67|Y
+4|Dylan Sampson|X67|Y
+4|Harold Fannin Jr.|X67|Y
+4|CLE|X67|Y
+4|IND|X67|Y
+4|GAME|X72|20.5
+4|CLE|X74|-3.5
+4|IND|X74|3.5
+4|GAME|X75|7.5
+4|CLE|X77|-0.5
+4|IND|X77|0.5
+4|GAME|X78|12.5
+4|CLE|X80|-2.5
+4|IND|X80|2.5
+4|GAME|X81|7.5
+4|CLE|X83|-0.5
+4|IND|X83|0.5
+4|GAME|X84|11.5
+4|CLE|X86|-1.5
+4|IND|X86|1.5
+4|CLE|TT|13.5-33.5
+4|IND|TT|7.5-26.5
+4|CLE|X99|12.5
+4|IND|X99|7.5
+4|CLE|X104|2.5
+4|IND|X104|1.5
+4|Pharaoh Brown|X181|Y
+4|Laquon Treadwell|X181|Y
+4|Harrison Bryant|X181|Y
+4|Quez Watkins|X181|Y
+4|Ashton Dulin|X181|Y
+4|Tylan Wallace|X181|Y
+4|Jerry Jeudy|X181|Y
+4|Jonathan Taylor|X181|Y
+4|Blake Whiteheart|X181|Y
+4|Anthony Richardson Sr.|X181|Y
+4|Anthony Gould|X181|Y
+4|Tyler Warren|X181|Y
+4|Shedeur Sanders|X181|Y
+4|Raheim Sanders|X181|Y
+4|Malachi Corley|X181|Y
+4|Deion Burks|X181|Y
+4|Carsen Ryan|X181|Y
+4|Quinshon Judkins|X181|Y
+4|Seth McGowan|X181|Y
+4|Dillon Bell|X181|Y
+4|Drew Ogletree|X181|Y
+4|Isaiah Bond|X181|Y
+4|Denzel Boston|X181|Y
+4|KC Concepcion|X181|Y
+4|DJ Giddens|X181|Y
+4|Zaire Mitchell-Paden|X181|Y
+4|Dylan Sampson|X181|Y
+4|Harold Fannin Jr.|X181|Y
+4|CLE|X181|Y
+4|IND|X181|Y
+4|Anthony Richardson Sr.|X186|76.5
+4|Shedeur Sanders|X186|113.5
+4|Laquon Treadwell|X187|6.5
+4|Jonathan Taylor|X187|7.5
+4|Anthony Gould|X187|12.5
+4|Tyler Warren|X187|20.5
+4|Denzel Boston|X187|19.5
+4|KC Concepcion|X187|20.5
+4|Dylan Sampson|X187|9.5
+4|Harold Fannin Jr.|X187|25.5
+4|Jonathan Taylor|X189|27.5
+4|Anthony Richardson Sr.|X189|20.5
+4|Shedeur Sanders|X189|9.5
+4|Quinshon Judkins|X189|23.5
+4|Dylan Sampson|X189|14.5
+4|Anthony Richardson Sr.|X191|32.5
+4|Shedeur Sanders|X191|46.5
+4|Laquon Treadwell|X192|0.5
+4|Jonathan Taylor|X192|0.5
+4|Anthony Gould|X192|0.5
+4|Tyler Warren|X192|7.5
+4|Denzel Boston|X192|0.5
+4|KC Concepcion|X192|5.5
+4|Dylan Sampson|X192|1.5
+4|Harold Fannin Jr.|X192|8.5
+4|Jonathan Taylor|X193|12.5
+4|Anthony Richardson Sr.|X193|7.5
+4|Shedeur Sanders|X193|1.5
+4|Quinshon Judkins|X193|10.5
+4|Dylan Sampson|X193|6.5
+4|Anthony Richardson Sr.|PYm|150-330
+4|Shedeur Sanders|PYm|150-380
+4|Laquon Treadwell|CYm|10-90
+4|Ashton Dulin|CYm|10-90
+4|Jerry Jeudy|CYm|10-80
+4|Jonathan Taylor|CYm|10-80
+4|Anthony Gould|CYm|10-120
+4|Tyler Warren|CYm|10-140
+4|Quinshon Judkins|CYm|8-50
+4|Denzel Boston|CYm|10-130
+4|KC Concepcion|CYm|10-120
+4|Dylan Sampson|CYm|10-80
+4|Harold Fannin Jr.|CYm|15-140
+4|Jonathan Taylor|RYm|15-150
+4|Anthony Richardson Sr.|RYm|15-120
+4|Shedeur Sanders|RYm|10-80
+4|Quinshon Judkins|RYm|20-130
+4|Seth McGowan|RYm|10-70
+4|Dylan Sampson|RYm|10-100
+4|Jonathan Taylor|X197|40,50,60,70,77,80,90,100,110,120,130,140,150,160,170,180
+4|Quinshon Judkins|X197|25,40,50,60,62,70,80,90,100,110,120,130,140,150
+4|Dylan Sampson|X197|25,40,50,56,60,70,80,90,100,110,120,130
+4|Anthony Richardson Sr.|X198|1,2,3
+4|Shedeur Sanders|X198|1,2,3,4
+4|Anthony Richardson Sr.|X199|1,2,3
+4|Shedeur Sanders|X199|1,2
+4|Anthony Richardson Sr.|X200|20,22,24,26,28,30,32,34,36,38,40,42,44
+4|Shedeur Sanders|X200|22,24,26,28,30,31,32,34,36,38,40,42,44
+4|Jonathan Taylor|X201|8,10,12,14,15,16,18,20,22,24
+4|Quinshon Judkins|X201|8,10,12,14,16,18,20
+4|Seth McGowan|X201|4,6,8,10,12
+4|Dylan Sampson|X201|6,8,9,10,12,14,16
+4|Laquon Treadwell|X202|2,3,4,5,6
+4|Ashton Dulin|X202|2,3,4,5
+4|Jerry Jeudy|X202|2,3,4,5
+4|Jonathan Taylor|X202|2,3,4,5,6,7,8
+4|Anthony Gould|X202|2,3,4,5,6,7
+4|Tyler Warren|X202|2,3,4,5,6,7,8,9,10,11,12
+4|Quinshon Judkins|X202|2,3,4,5
+4|Denzel Boston|X202|2,3,4,5,6,7,8
+4|KC Concepcion|X202|2,3,4,5,6,7,8,9
+4|Dylan Sampson|X202|2,3,4,5,6,7,8,9
+4|Harold Fannin Jr.|X202|3,4,5,6,7,8,9,10,11
+4|Anthony Richardson Sr.|X207|10,12,14,16,17,18,20,22,24,26
+4|Shedeur Sanders|X207|14,16,18,20,21,22,24,26,28,30
+1|Bhayshul Tuten|X212|5,10,15,20,25,30,35,40,45
+1|Stefon Diggs|X213|5,10,15,20,25,30,35,40
+1|Jakobi Meyers|X213|5,10,15,20,25,30,35,40,45,50
+1|Chig Okonkwo|X213|5,10,15,20,25,30,35
+1|Brenton Strange|X213|5,10,15,20,25,30,35,40,45
+1|Parker Washington|X213|5,10,15,20,25,30,35,40,45,50
+1|Antonio Williams|X213|5,10,15,20,25,30,35,40,45,50
+1|Trevor Lawrence|X214|75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200,205,210,215,220
+1|Jayden Daniels|X214|55,60,65,70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180
+1|J.K. Dobbins|X215|5,10,15,20,25,30,35,40,45,50
+1|Trevor Lawrence|X215|5,10,15,20,25,30
+1|Jayden Daniels|X215|5,10,15,20,25,30,35,40
+1|Jacory Croskey-Merritt|X215|10,15,20,25,30,35,40,45,50,55,60
+1|Bhayshul Tuten|X215|10,15,20,25,30,35,40,45,50,55,60,65
+1|Stefon Diggs|X216|5,10,15,20,25,30,35,40,45,50,55,60
+1|Jakobi Meyers|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70
+1|Chig Okonkwo|X216|5,10,15,20,25,30,35,40,45,50
+1|Brenton Strange|X216|5,10,15,20,25,30,35,40,45,50,55,60,65
+1|Parker Washington|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100
+1|Antonio Williams|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70
+1|WAS|X312|3.5
+1|JAX|X312|-3.5
+1|GAME|X313|20.5
+2|Daniel Jones|X211|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105
+2|Spencer Rattler|X211|10,15,20,25,30,35,40,45,50,55,60,65,70,80,90,95,100,110
+2|Travis Etienne Jr.|X212|5,10,40
+2|Bijan Robinson|X212|10,15,20,50
+2|Audric Estime|X212|5,10,15,30
+2|Kyle Pitts Sr.|X213|5,10,15,20,25,35,40
+2|Chris Olave|X213|15,20,25,35,45,50
+2|Drake London|X213|5,10,15,20,25,30,35,40,45,50
+2|Bijan Robinson|X213|5,10,20,25
+2|Devaughn Vele|X213|5,15,25,35
+2|Jordyn Tyson|X213|5,25
+2|Daniel Jones|X214|65,85,110,115,125,145,150,155,180,185,200
+2|Spencer Rattler|X214|75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200,205,210,215,220
+2|Travis Etienne Jr.|X215|10,25,30,35,40,45,50,60
+2|Bijan Robinson|X215|40,85
+2|Audric Estime|X215|5,10,15,20,25,30,35,40,50
+2|Kyle Pitts Sr.|X216|15,25,35,40,45,50,55
+2|Chris Olave|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,85,90,95
+2|Drake London|X216|10,15,20,25,30,35,45,50,55,60,65,70,75,80,85,90
+2|Bijan Robinson|X216|5,10,15,20,25,30,35
+2|Devaughn Vele|X216|10
+2|Jordyn Tyson|X216|5,10,20,25,30,40,55,65
+2|ATL|X312|1.5
+2|NO|X312|-1.5
+2|GAME|X313|22.5
+3|Ladd McConkey|X202|2,3,4,5,6,7,8,9,10,11
+3|Xavier Worthy|X202|2,3,4
+3|Omarion Hampton|X202|2,3,4,5,6,7
+3|Josh Downs|X202|2,3,4,5,6,7,8
+3|Emmett Johnson|X202|2,3,4,5
+3|Cyrus Allen|X202|2,3,4,5
+3|Justin Tucker|X203|4,6,8,10,13
+3|Cameron Dicker|X203|4,6,8,10,13
+3|Justin Tucker|X205|1,2,3,4
+3|Cameron Dicker|X205|1,2,3,4
+3|Patrick Mahomes|X207|16,18,20,21,22,24,26,28,30
+3|Justin Herbert|X207|14,16,18,20,21,22,24,26,28,30
+3|Patrick Mahomes|X209|150,160,170,180,190,200,210,220,230,240,250,253,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430
+3|Justin Herbert|X209|150,160,170,180,190,200,210,220,230,240,245,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420
+3|Patrick Mahomes|X211|10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
+3|Justin Herbert|X211|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
+3|Patrick Mahomes|X212|5,10,15,20
+3|Justin Herbert|X212|5,10,15,20,25,30
+3|Kenneth Walker III|X212|5,10,15,20,25,30,35,40,45,50
+3|Omarion Hampton|X212|5,10,15,20,25,30,35,40,45,50
+3|Emmett Johnson|X212|5,10,15
+3|Travis Kelce|X213|5,10,15,20,25,30,35,40,45,50
+3|David Njoku|X213|5,10,15,20,25,30
+3|Noah Gray|X213|5,10,15,20,25,30
+3|Charlie Kolar|X213|5,10,15,20,25,30
+3|Rashee Rice|X213|5,10,15,20,25,30,35,40,45,50
+3|Quentin Johnston|X213|5,10,15,20,25,30,35,40,45
+3|Kenneth Walker III|X213|5,10,15,20,25
+3|Ladd McConkey|X213|5,10,15,20,25,30,35,40,45,50
+3|Josh Downs|X213|5,10,15,20,25,30,35,40,45
+3|Patrick Mahomes|X214|80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200,205,210,215,220
+3|Justin Herbert|X214|60,65,70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190
+3|Patrick Mahomes|X215|5,10,15,20,25
+3|Justin Herbert|X215|5,10,15,20,25,30,35,40
+3|Kenneth Walker III|X215|20,25,30,35,40,45,50,55,60,65,70,75,80,85,90
+3|Omarion Hampton|X215|15,20,25,30,35,40,45,50,55,60,65,70
+3|Emmett Johnson|X215|5,10,15,20,25
+3|Travis Kelce|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85
+3|David Njoku|X216|5,10,15,20,25,30,35,40
+3|Noah Gray|X216|5,10,15,20,25,30,35
+3|Charlie Kolar|X216|5,10,15,20,25,30,35,40
+3|Rashee Rice|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70
+3|Quentin Johnston|X216|5,10,15,20,25,30,35,40,45,50,55,60,65
+3|Kenneth Walker III|X216|5,10,15,20,25,30,35
+3|Ladd McConkey|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75
+3|Josh Downs|X216|5,10,15,20,25,30,35,40,45,50,55,60,65
+3|KC|X312|-3.5
+3|LAC|X312|3.5
 3|GAME|X313|20.5
-4|Daniel Jones|X211|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105
-4|Spencer Rattler|X211|10,15,20,25,30,35,40,45,50,55,60,65,70,80,90,95,100,110
-4|Travis Etienne Jr.|X212|5,10,40
-4|Bijan Robinson|X212|10,15,20,50
-4|Audric Estime|X212|5,10,15,30
-4|Kyle Pitts Sr.|X213|5,10,15,20,25,35,40
-4|Chris Olave|X213|15,20,25,35,45,50
-4|Drake London|X213|5,10,15,20,25,30,35,40,45,50
-4|Bijan Robinson|X213|5,10,20,25
-4|Devaughn Vele|X213|5,15,25,35
-4|Jordyn Tyson|X213|5,25
-4|Daniel Jones|X214|65,85,110,115,125,145,150,155,180,185,200
-4|Spencer Rattler|X214|75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200,205,210,215,220
-4|Travis Etienne Jr.|X215|10,25,30,35,40,45,50,60
-4|Bijan Robinson|X215|40,85
-4|Audric Estime|X215|5,10,15,20,25,30,35,40,50
-4|Kyle Pitts Sr.|X216|15,25,35,40,45,50,55
-4|Chris Olave|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,85,90,95
-4|Drake London|X216|10,15,20,25,30,35,45,50,55,60,65,70,75,85,90
-4|Bijan Robinson|X216|5,10,15,20,25,30,35
-4|Devaughn Vele|X216|10
-4|Jordyn Tyson|X216|5,10,20,25,30,40,55,65
-4|ATL|X312|1.5
-4|NO|X312|-1.5
-4|GAME|X313|22.5
+4|Anthony Richardson Sr.|X209|150,160,170,180,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390
+4|Shedeur Sanders|X209|150,160,170,180,190,200,210,220,230,240,243,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400
+4|Anthony Richardson Sr.|X211|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100
+4|Shedeur Sanders|X211|10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
+4|Jonathan Taylor|X212|5,10,15,20,25,30,35,40,45
+4|Anthony Richardson Sr.|X212|5,10,15,20,25,30,35,40
+4|Shedeur Sanders|X212|5,10,15,20,25,30
+4|Quinshon Judkins|X212|5,10,15,20,25,30,35,40
+4|Dylan Sampson|X212|5,10,15,20,25,30
+4|Laquon Treadwell|X213|5,10,15,20,25,30
+4|Jonathan Taylor|X213|5,10,15,20,25
+4|Anthony Gould|X213|5,10,15,20,25,30,35,40
+4|Tyler Warren|X213|5,10,15,20,25,30,35,40,45,50
+4|Denzel Boston|X213|5,10,15,20,25,30,35,40,45,50
+4|KC Concepcion|X213|5,10,15,20,25,30,35,40,45
+4|Dylan Sampson|X213|5,10,15,20,25
+4|Harold Fannin Jr.|X213|5,10,15,20,25,30,35,40,45,50
+4|Anthony Richardson Sr.|X214|40,45,50,55,60,65,70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155
+4|Shedeur Sanders|X214|70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200
+4|Jonathan Taylor|X215|10,15,20,25,30,35,40,45,50,55,60,65
+4|Anthony Richardson Sr.|X215|5,10,15,20,25,30,35,40,45,50,55
+4|Shedeur Sanders|X215|5,10,15,20,25,30,35,40
+4|Quinshon Judkins|X215|10,15,20,25,30,35,40,45,50,55,60
+4|Dylan Sampson|X215|5,10,15,20,25,30,35,40
+4|Laquon Treadwell|X216|5,10,15,20,25,30,35,40,45
+4|Jonathan Taylor|X216|5,10,15,20,25,30,35
+4|Anthony Gould|X216|5,10,15,20,25,30,35,40,45,50,55
+4|Tyler Warren|X216|5,10,15,20,25,30,35,40,45,50,55,60,65
+4|Denzel Boston|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70
+4|KC Concepcion|X216|5,10,15,20,25,30,35,40,45,50,55,60,65
+4|Dylan Sampson|X216|5,10,15,20,25,30,35,40
+4|Harold Fannin Jr.|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75
+4|CLE|X312|-2.5
+4|IND|X312|2.5
+4|GAME|X313|19.5
 5|Dak Prescott|PY|251.5
-5|Jameis Winston|PY|230.5
+5|Jameis Winston|PY|229.5
 5|Dak Prescott|X9|22.5
 5|Jameis Winston|X9|19.5
 5|Dak Prescott|PT|1.5
@@ -2070,9 +2156,9 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 5|Tyrone Tracy Jr.|X11|9.5
 5|Javonte Williams|X11|15.5
 5|Cam Skattebo|X11|12.5
-5|Dak Prescott|RY|9.5
+5|Dak Prescott|RY|8.5
 5|Jameis Winston|RY|8.5
-5|Tyrone Tracy Jr.|RY|43.5
+5|Tyrone Tracy Jr.|RY|44.5
 5|Javonte Williams|RY|56.5
 5|Tyler Goodson|RY|21.5
 5|Cam Skattebo|RY|49.5
@@ -2092,7 +2178,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 5|Jameis Winston|X16|30.5
 5|Dak Prescott|X17|38.5
 5|Jameis Winston|X17|37.5
-5|Dak Prescott|X18|264.5
+5|Dak Prescott|X18|263.5
 5|Jameis Winston|X18|242.5
 5|Tyrone Tracy Jr.|X19|7.5
 5|Isaiah Likely|X19|21.5
@@ -2121,6 +2207,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 5|James Mitchell|X29|Y
 5|Hunter Luepke|X29|Y
 5|George Pickens|X29|Y
+5|Jonathan Mingo|X29|Y
 5|Xavier Gipson|X29|Y
 5|Theo Johnson|X29|Y
 5|Tyler Goodson|X29|Y
@@ -2148,6 +2235,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 5|James Mitchell|X30|Y
 5|Hunter Luepke|X30|Y
 5|George Pickens|X30|Y
+5|Jonathan Mingo|X30|Y
 5|Xavier Gipson|X30|Y
 5|Theo Johnson|X30|Y
 5|Tyler Goodson|X30|Y
@@ -2175,6 +2263,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 5|James Mitchell|X31|Y
 5|Hunter Luepke|X31|Y
 5|George Pickens|X31|Y
+5|Jonathan Mingo|X31|Y
 5|Xavier Gipson|X31|Y
 5|Theo Johnson|X31|Y
 5|Tyler Goodson|X31|Y
@@ -2201,6 +2290,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 5|James Mitchell|X32|Y
 5|Hunter Luepke|X32|Y
 5|George Pickens|X32|Y
+5|Jonathan Mingo|X32|Y
 5|Xavier Gipson|X32|Y
 5|Theo Johnson|X32|Y
 5|Tyler Goodson|X32|Y
@@ -2214,7 +2304,6 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 5|NYG|X32|Y
 5|Dak Prescott|X33|Y
 5|Jameis Winston|X33|Y
-5|Patrick Ricard|X33|Y
 5|KaVontae Turpin|X33|Y
 5|Darnell Mooney|X33|Y
 5|Devin Singletary|X33|Y
@@ -2223,10 +2312,11 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 5|Brevyn Spann-Ford|X33|Y
 5|Isaiah Likely|X33|Y
 5|Javonte Williams|X33|Y
-5|James Mitchell|X33|Y
 5|George Pickens|X33|Y
+5|Jonathan Mingo|X33|Y
 5|Xavier Gipson|X33|Y
 5|Tyler Goodson|X33|Y
+5|Thomas Fidone II|X33|Y
 5|Malik Nabers|X33|Y
 5|Malachi Fields|X33|Y
 5|Jalin Hyatt|X33|Y
@@ -2249,6 +2339,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 5|James Mitchell|X66|Y
 5|Hunter Luepke|X66|Y
 5|George Pickens|X66|Y
+5|Jonathan Mingo|X66|Y
 5|Xavier Gipson|X66|Y
 5|Theo Johnson|X66|Y
 5|Tyler Goodson|X66|Y
@@ -2275,6 +2366,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 5|James Mitchell|X67|Y
 5|Hunter Luepke|X67|Y
 5|George Pickens|X67|Y
+5|Jonathan Mingo|X67|Y
 5|Xavier Gipson|X67|Y
 5|Theo Johnson|X67|Y
 5|Tyler Goodson|X67|Y
@@ -2322,6 +2414,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 5|James Mitchell|X181|Y
 5|Hunter Luepke|X181|Y
 5|George Pickens|X181|Y
+5|Jonathan Mingo|X181|Y
 5|Xavier Gipson|X181|Y
 5|Theo Johnson|X181|Y
 5|Tyler Goodson|X181|Y
@@ -2333,8 +2426,8 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 5|Ryan Flournoy|X181|Y
 5|DAL|X181|Y
 5|NYG|X181|Y
-5|Dak Prescott|X191|53.5
-5|Jameis Winston|X191|44.5
+5|Dak Prescott|X191|52.5
+5|Jameis Winston|X191|45.5
 5|Isaiah Likely|X192|7.5
 5|Malik Nabers|X192|12.5
 5|Javonte Williams|X193|14.5
@@ -2342,10 +2435,10 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 5|Jameis Winston|PYm|150-400
 5|Tyrone Tracy Jr.|CYm|10-70
 5|Isaiah Likely|CYm|15-160
-5|Javonte Williams|CYm|10-70
+5|Javonte Williams|CYm|10-60
 5|Malik Nabers|CYm|25-190
 5|Cam Skattebo|CYm|8-60
-5|Dak Prescott|RYm|10-60
+5|Dak Prescott|RYm|9-60
 5|Jameis Winston|RYm|9-70
 5|Tyrone Tracy Jr.|RYm|15-120
 5|Javonte Williams|RYm|20-150
@@ -2364,13 +2457,13 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 5|Javonte Williams|X201|10,12,14,16,18,20,22,24
 5|Cam Skattebo|X201|8,10,12,13,14,16,18,20
 5|Tyrone Tracy Jr.|X202|2,3,4,5,6
-5|Isaiah Likely|X202|3,4,5,6,7,8,9,10,11,12
+5|Isaiah Likely|X202|3,4,5,6,7,8,9,10,11
 5|Javonte Williams|X202|2,3,4,5,6
 5|Malik Nabers|X202|3,4,5,6,7,8,9,10,11,12,13
 5|Cam Skattebo|X202|2,3,4,5
 5|Dak Prescott|X207|16,18,20,22,23,24,26,28,30,32
-5|Jameis Winston|X207|14,16,18,20,22,24,26,28,30
-5|Dak Prescott|X209|160,170,180,190,200,210,220,230,240,250,260,265,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430,440
+5|Jameis Winston|X207|14,16,18,20,22,24,26,28
+5|Dak Prescott|X209|160,170,180,190,200,210,220,230,240,250,260,264,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430,440
 5|Jameis Winston|X209|150,160,170,180,190,200,210,220,230,240,243,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410
 5|Dak Prescott|X211|10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
 5|Jameis Winston|X211|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
@@ -2380,7 +2473,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 5|DAL|X312|-1.5
 5|NYG|X312|1.5
 5|GAME|X313|26.5
-6|Cam Ward|PY|208.5
+6|Cam Ward|PY|209.5
 6|Drew Allar|PY|195.5
 6|Cam Ward|X9|22.5
 6|Drew Allar|X9|18.5
@@ -2420,7 +2513,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 6|Germie Bernard|X19|15.5
 6|Tony Pollard|X20|96.5
 6|Rico Dowdle|X20|44.5
-6|Jaylen Warren|X20|76.5
+6|Jaylen Warren|X20|75.5
 6|Tony Pollard|X21|14.5
 6|Jaylen Warren|X21|13.5
 6|Robert Tonyan|X29|Y
@@ -2530,7 +2623,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 6|PIT|X99|9.5
 6|TEN|X104|1.5
 6|PIT|X104|1.5
-6|Cam Ward|X186|103.5
+6|Cam Ward|X186|104.5
 6|Drew Allar|X186|94.5
 6|DK Metcalf|X187|21.5
 6|Jaylen Warren|X187|5.5
@@ -2538,7 +2631,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 6|Tony Pollard|X189|37.5
 6|Rico Dowdle|X189|13.5
 6|Jaylen Warren|X189|30.5
-6|Cam Ward|X191|46.5
+6|Cam Ward|X191|47.5
 6|Drew Allar|X191|39.5
 6|DK Metcalf|X192|6.5
 6|Jaylen Warren|X192|0.5
@@ -2550,7 +2643,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 6|Drew Allar|PYm|150-350
 6|Tony Pollard|CYm|10-80
 6|Michael Pittman Jr.|CYm|7-70
-6|Rico Dowdle|CYm|9-60
+6|Rico Dowdle|CYm|9-70
 6|DK Metcalf|CYm|10-150
 6|Roman Wilson|CYm|8-80
 6|Jaylen Warren|CYm|10-70
@@ -2561,9 +2654,9 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 6|Jaylen Warren|RYm|25-140
 6|Cam Ward|RYm|10-70
 6|Drew Allar|RYm|10-70
-6|Tony Pollard|X197|50,60,70,80,90,97,100,110,120,130,140,150,160,170,180,190,200,210
+6|Tony Pollard|X197|50,60,70,80,90,97,100,110,120,130,140,150,160,170,180,190,200
 6|Rico Dowdle|X197|25,40,45,50,60,70,80,90,100,110,120
-6|Jaylen Warren|X197|40,50,60,70,77,80,90,100,110,120,130,140,150,160,170
+6|Jaylen Warren|X197|40,50,60,70,76,80,90,100,110,120,130,140,150,160,170
 6|Cam Ward|X198|1,2,3,4
 6|Drew Allar|X198|1,2,3,4
 6|Cam Ward|X199|1,2
@@ -2603,6 +2696,381 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 6|TEN|X312|1.5
 6|PIT|X312|-1.5
 6|GAME|X313|18.5
+7|Josh Allen|PY|233.5
+7|Kyle McCord|PY|181.5
+7|Josh Allen|X9|20.5
+7|Kyle McCord|X9|18.5
+7|Josh Allen|PT|1.5
+7|Kyle McCord|PT|0.5
+7|Josh Allen|X11|5.5
+7|James Cook III|X11|18.5
+7|Ollie Gordon II|X11|13.5
+7|Josh Allen|RY|23.5
+7|James Cook III|RY|87.5
+7|Ray Davis|RY|13.5
+7|Kyle McCord|RY|7.5
+7|Ollie Gordon II|RY|48.5
+7|Ty Johnson|CY|14.5
+7|DJ Moore|CY|54.5
+7|Dawson Knox|CY|10.5
+7|Greg Dulcich|CY|26.5
+7|Khalil Shakir|CY|55.5
+7|James Cook III|CY|11.5
+7|Dalton Kincaid|CY|39.5
+7|Keon Coleman|CY|27.5
+7|Kevin Coleman Jr.|CY|12.5
+7|Ollie Gordon II|CY|15.5
+7|Caleb Douglas|CY|52.5
+7|Chris Bell|CY|27.5
+7|Ty Johnson|RC|2.5
+7|DJ Moore|RC|4.5
+7|Dawson Knox|RC|1.5
+7|Greg Dulcich|RC|3.5
+7|Khalil Shakir|RC|4.5
+7|James Cook III|RC|1.5
+7|Dalton Kincaid|RC|3.5
+7|Keon Coleman|RC|2.5
+7|Kevin Coleman Jr.|RC|1.5
+7|Ollie Gordon II|RC|2.5
+7|Caleb Douglas|RC|4.5
+7|Chris Bell|RC|2.5
+7|Josh Allen|X15|0.5
+7|Kyle McCord|X15|0.5
+7|Josh Allen|X16|28.5
+7|Kyle McCord|X16|33.5
+7|Josh Allen|X17|36.5
+7|Kyle McCord|X17|29.5
+7|Josh Allen|X18|261.5
+7|Kyle McCord|X18|191.5
+7|Ty Johnson|X19|9.5
+7|DJ Moore|X19|21.5
+7|Dawson Knox|X19|9.5
+7|Greg Dulcich|X19|13.5
+7|Khalil Shakir|X19|21.5
+7|James Cook III|X19|8.5
+7|Dalton Kincaid|X19|19.5
+7|Keon Coleman|X19|18.5
+7|Kevin Coleman Jr.|X19|9.5
+7|Ollie Gordon II|X19|8.5
+7|Caleb Douglas|X19|19.5
+7|Chris Bell|X19|14.5
+7|James Cook III|X20|103.5
+7|Ollie Gordon II|X20|67.5
+7|Josh Allen|X21|11.5
+7|James Cook III|X21|18.5
+7|Kyle McCord|X21|5.5
+7|Ollie Gordon II|X21|12.5
+7|Daniel Carlson|X22|4.5
+7|Tyler Bass|X22|8.5
+7|Daniel Carlson|X23|1.5
+7|Tyler Bass|X23|3.5
+7|Daniel Carlson|X24|1.5
+7|Tyler Bass|X24|1.5
+7|Ty Johnson|X29|Y
+7|DJ Moore|X29|Y
+7|Josh Allen|X29|Y
+7|Dawson Knox|X29|Y
+7|Greg Dortch|X29|Y
+7|Tyrell Shavers|X29|Y
+7|Jalen Reagor|X29|Y
+7|Jalen Tolbert|X29|Y
+7|Greg Dulcich|X29|Y
+7|Khalil Shakir|X29|Y
+7|James Cook III|X29|Y
+7|Dalton Kincaid|X29|Y
+7|Ray Davis|X29|Y
+7|Kyle McCord|X29|Y
+7|Jackson Hawes|X29|Y
+7|Keon Coleman|X29|Y
+7|Jaylen Wright|X29|Y
+7|Skyler Bell|X29|Y
+7|DJ Herman|X29|Y
+7|Kaytron Allen|X29|Y
+7|Kevin Coleman Jr.|X29|Y
+7|Tre Watson|X29|Y
+7|Keleki Latu|X29|Y
+7|Ollie Gordon II|X29|Y
+7|Zach Davidson|X29|Y
+7|Caleb Douglas|X29|Y
+7|Chris Bell|X29|Y
+7|Will Kacmarek|X29|Y
+7|BUF|X29|Y
+7|MIA|X29|Y
+7|GAME|X29|Y
+7|Ty Johnson|X30|Y
+7|DJ Moore|X30|Y
+7|Josh Allen|X30|Y
+7|Dawson Knox|X30|Y
+7|Greg Dortch|X30|Y
+7|Tyrell Shavers|X30|Y
+7|Jalen Reagor|X30|Y
+7|Jalen Tolbert|X30|Y
+7|Greg Dulcich|X30|Y
+7|Khalil Shakir|X30|Y
+7|James Cook III|X30|Y
+7|Dalton Kincaid|X30|Y
+7|Ray Davis|X30|Y
+7|Kyle McCord|X30|Y
+7|Jackson Hawes|X30|Y
+7|Keon Coleman|X30|Y
+7|Jaylen Wright|X30|Y
+7|Skyler Bell|X30|Y
+7|DJ Herman|X30|Y
+7|Kaytron Allen|X30|Y
+7|Kevin Coleman Jr.|X30|Y
+7|Tre Watson|X30|Y
+7|Keleki Latu|X30|Y
+7|Ollie Gordon II|X30|Y
+7|Zach Davidson|X30|Y
+7|Caleb Douglas|X30|Y
+7|Chris Bell|X30|Y
+7|Will Kacmarek|X30|Y
+7|BUF|X30|Y
+7|MIA|X30|Y
+7|GAME|X30|Y
+7|Ty Johnson|X31|Y
+7|DJ Moore|X31|Y
+7|Josh Allen|X31|Y
+7|Dawson Knox|X31|Y
+7|Greg Dortch|X31|Y
+7|Tyrell Shavers|X31|Y
+7|Jalen Reagor|X31|Y
+7|Jalen Tolbert|X31|Y
+7|Greg Dulcich|X31|Y
+7|Khalil Shakir|X31|Y
+7|James Cook III|X31|Y
+7|Dalton Kincaid|X31|Y
+7|Ray Davis|X31|Y
+7|Kyle McCord|X31|Y
+7|Jackson Hawes|X31|Y
+7|Keon Coleman|X31|Y
+7|Jaylen Wright|X31|Y
+7|Skyler Bell|X31|Y
+7|DJ Herman|X31|Y
+7|Kaytron Allen|X31|Y
+7|Kevin Coleman Jr.|X31|Y
+7|Tre Watson|X31|Y
+7|Keleki Latu|X31|Y
+7|Ollie Gordon II|X31|Y
+7|Zach Davidson|X31|Y
+7|Caleb Douglas|X31|Y
+7|Chris Bell|X31|Y
+7|Will Kacmarek|X31|Y
+7|BUF|X31|Y
+7|MIA|X31|Y
+7|Ty Johnson|X32|Y
+7|DJ Moore|X32|Y
+7|Josh Allen|X32|Y
+7|Dawson Knox|X32|Y
+7|Greg Dortch|X32|Y
+7|Tyrell Shavers|X32|Y
+7|Jalen Reagor|X32|Y
+7|Jalen Tolbert|X32|Y
+7|Greg Dulcich|X32|Y
+7|Khalil Shakir|X32|Y
+7|James Cook III|X32|Y
+7|Dalton Kincaid|X32|Y
+7|Ray Davis|X32|Y
+7|Kyle McCord|X32|Y
+7|Jackson Hawes|X32|Y
+7|Keon Coleman|X32|Y
+7|Jaylen Wright|X32|Y
+7|Skyler Bell|X32|Y
+7|DJ Herman|X32|Y
+7|Kaytron Allen|X32|Y
+7|Kevin Coleman Jr.|X32|Y
+7|Keleki Latu|X32|Y
+7|Ollie Gordon II|X32|Y
+7|Zach Davidson|X32|Y
+7|Caleb Douglas|X32|Y
+7|Chris Bell|X32|Y
+7|Will Kacmarek|X32|Y
+7|BUF|X32|Y
+7|MIA|X32|Y
+7|Ty Johnson|X33|Y
+7|DJ Moore|X33|Y
+7|Josh Allen|X33|Y
+7|Dawson Knox|X33|Y
+7|Greg Dortch|X33|Y
+7|Tyrell Shavers|X33|Y
+7|Greg Dulcich|X33|Y
+7|Khalil Shakir|X33|Y
+7|James Cook III|X33|Y
+7|Dalton Kincaid|X33|Y
+7|Ray Davis|X33|Y
+7|Jackson Hawes|X33|Y
+7|Keon Coleman|X33|Y
+7|Skyler Bell|X33|Y
+7|Kaytron Allen|X33|Y
+7|Kevin Coleman Jr.|X33|Y
+7|Keleki Latu|X33|Y
+7|Ollie Gordon II|X33|Y
+7|Zach Davidson|X33|Y
+7|Caleb Douglas|X33|Y
+7|Chris Bell|X33|Y
+7|BUF|X33|Y
+7|MIA|X33|Y
+7|Ty Johnson|X66|Y
+7|DJ Moore|X66|Y
+7|Josh Allen|X66|Y
+7|Dawson Knox|X66|Y
+7|Greg Dortch|X66|Y
+7|Tyrell Shavers|X66|Y
+7|Jalen Reagor|X66|Y
+7|Jalen Tolbert|X66|Y
+7|Greg Dulcich|X66|Y
+7|Khalil Shakir|X66|Y
+7|James Cook III|X66|Y
+7|Dalton Kincaid|X66|Y
+7|Ray Davis|X66|Y
+7|Kyle McCord|X66|Y
+7|Jackson Hawes|X66|Y
+7|Keon Coleman|X66|Y
+7|Jaylen Wright|X66|Y
+7|Skyler Bell|X66|Y
+7|DJ Herman|X66|Y
+7|Kaytron Allen|X66|Y
+7|Kevin Coleman Jr.|X66|Y
+7|Tre Watson|X66|Y
+7|Keleki Latu|X66|Y
+7|Ollie Gordon II|X66|Y
+7|Zach Davidson|X66|Y
+7|Caleb Douglas|X66|Y
+7|Chris Bell|X66|Y
+7|Will Kacmarek|X66|Y
+7|BUF|X66|Y
+7|MIA|X66|Y
+7|Ty Johnson|X67|Y
+7|DJ Moore|X67|Y
+7|Josh Allen|X67|Y
+7|Dawson Knox|X67|Y
+7|Greg Dortch|X67|Y
+7|Tyrell Shavers|X67|Y
+7|Jalen Reagor|X67|Y
+7|Jalen Tolbert|X67|Y
+7|Greg Dulcich|X67|Y
+7|Khalil Shakir|X67|Y
+7|James Cook III|X67|Y
+7|Dalton Kincaid|X67|Y
+7|Ray Davis|X67|Y
+7|Kyle McCord|X67|Y
+7|Jackson Hawes|X67|Y
+7|Keon Coleman|X67|Y
+7|Jaylen Wright|X67|Y
+7|Skyler Bell|X67|Y
+7|DJ Herman|X67|Y
+7|Kaytron Allen|X67|Y
+7|Kevin Coleman Jr.|X67|Y
+7|Tre Watson|X67|Y
+7|Keleki Latu|X67|Y
+7|Ollie Gordon II|X67|Y
+7|Zach Davidson|X67|Y
+7|Caleb Douglas|X67|Y
+7|Chris Bell|X67|Y
+7|Will Kacmarek|X67|Y
+7|BUF|X67|Y
+7|MIA|X67|Y
+7|GAME|X72|23.5
+7|BUF|X74|-10.5
+7|MIA|X74|10.5
+7|GAME|X75|9.5
+7|BUF|X77|-3.5
+7|MIA|X77|3.5
+7|GAME|X78|14.5
+7|BUF|X80|-6.5
+7|MIA|X80|6.5
+7|GAME|X81|7.5
+7|BUF|X83|-2.5
+7|MIA|X83|2.5
+7|GAME|X84|10.5
+7|BUF|X86|-3.5
+7|MIA|X86|3.5
+7|BUF|TT|19.5-39.5
+7|MIA|TT|7.5-23.5
+7|BUF|X99|16.5
+7|MIA|X99|6.5
+7|BUF|X104|3.5
+7|MIA|X104|1.5
+7|Ty Johnson|X181|Y
+7|DJ Moore|X181|Y
+7|Josh Allen|X181|Y
+7|Dawson Knox|X181|Y
+7|Greg Dortch|X181|Y
+7|Tyrell Shavers|X181|Y
+7|Jalen Reagor|X181|Y
+7|Jalen Tolbert|X181|Y
+7|Greg Dulcich|X181|Y
+7|Khalil Shakir|X181|Y
+7|James Cook III|X181|Y
+7|Dalton Kincaid|X181|Y
+7|Ray Davis|X181|Y
+7|Kyle McCord|X181|Y
+7|Jackson Hawes|X181|Y
+7|Keon Coleman|X181|Y
+7|Jaylen Wright|X181|Y
+7|Skyler Bell|X181|Y
+7|DJ Herman|X181|Y
+7|Kaytron Allen|X181|Y
+7|Kevin Coleman Jr.|X181|Y
+7|Tre Watson|X181|Y
+7|Keleki Latu|X181|Y
+7|Ollie Gordon II|X181|Y
+7|Zach Davidson|X181|Y
+7|Caleb Douglas|X181|Y
+7|Chris Bell|X181|Y
+7|Will Kacmarek|X181|Y
+7|BUF|X181|Y
+7|MIA|X181|Y
+7|Josh Allen|PYm|150-400
+7|Kyle McCord|PYm|150-350
+7|Ty Johnson|CYm|10-70
+7|DJ Moore|CYm|10-150
+7|Dawson Knox|CYm|10-70
+7|Greg Dulcich|CYm|10-100
+7|Khalil Shakir|CYm|15-160
+7|James Cook III|CYm|10-70
+7|Dalton Kincaid|CYm|10-130
+7|Keon Coleman|CYm|10-110
+7|Kevin Coleman Jr.|CYm|10-80
+7|Ollie Gordon II|CYm|10-70
+7|Caleb Douglas|CYm|10-150
+7|Chris Bell|CYm|10-110
+7|Josh Allen|RYm|10-100
+7|James Cook III|RYm|40-190
+7|Ray Davis|RYm|15-70
+7|Kyle McCord|RYm|8-40
+7|Ollie Gordon II|RYm|20-130
+7|James Cook III|X197|50,60,70,80,90,100,104,110,120,130,140,150,160,170,180,190,200,210
+7|Ollie Gordon II|X197|40,50,60,68,70,80,90,100,110,120,130,140,150,160
+7|Josh Allen|X198|1,2,3,4,5
+7|Kyle McCord|X198|1,2,3
+7|Josh Allen|X199|1,2
+7|Kyle McCord|X199|1,2,3
+7|Josh Allen|X200|20,22,24,26,28,29,30,32,34,36,38,40,42
+7|Kyle McCord|X200|24,26,28,30,32,34,36,38,40,42,44,46,48
+7|Josh Allen|X201|4,6,8,10
+7|James Cook III|X201|12,14,16,18,19,20,22,24,26,28
+7|Ollie Gordon II|X201|8,10,12,14,16,18,20,22
+7|Ty Johnson|X202|2,3,4,5,6,7
+7|DJ Moore|X202|2,3,4,5,6,7,8,9,10
+7|Dawson Knox|X202|2,3,4,5
+7|Greg Dulcich|X202|2,3,4,5,6,7,8
+7|Khalil Shakir|X202|2,3,4,5,6,7,8,9,10,11,12
+7|James Cook III|X202|2,3,4,5,6
+7|Dalton Kincaid|X202|2,3,4,5,6,7,8,9
+7|Keon Coleman|X202|2,3,4,5,6,7
+7|Kevin Coleman Jr.|X202|2,3,4,5,6
+7|Ollie Gordon II|X202|2,3,4,5,6,7
+7|Caleb Douglas|X202|2,3,4,5,6,7,8,9,10,11
+7|Chris Bell|X202|2,3,4,5,6,7,8
+7|Daniel Carlson|X203|4,6,8,10
+7|Tyler Bass|X203|4,6,8,10,13
+7|Daniel Carlson|X205|1,2,3
+7|Tyler Bass|X205|1,2,3,4
+7|Josh Allen|X207|14,16,18,20,21,22,24,26,28,30
+7|Kyle McCord|X207|12,14,16,18,19,20,22,24,26,28
+7|Josh Allen|X209|160,170,180,190,200,210,220,230,240,250,260,262,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430
+7|Kyle McCord|X209|150,160,170,180,190,192,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360
 8|Kirk Cousins|PY|235.5
 8|Kirk Cousins|X9|23.5
 8|Kirk Cousins|PT|1.5
@@ -2611,7 +3079,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 8|Breece Hall|X11|11.5
 8|Braelon Allen|X11|12.5
 8|Aaron Jones Sr.|RY|36.5
-8|Jordan Mason|RY|43.5
+8|Jordan Mason|RY|45.5
 8|Breece Hall|RY|40.5
 8|Braelon Allen|RY|53.5
 8|Aaron Jones Sr.|CY|17.5
@@ -2923,8 +3391,8 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 8|Mason Taylor|X187|6.5
 8|Kenyon Sadiq|X187|7.5
 8|Aaron Jones Sr.|X189|17.5
-8|Jordan Mason|X189|21.5
-8|Breece Hall|X189|19.5
+8|Jordan Mason|X189|22.5
+8|Breece Hall|X189|21.5
 8|Braelon Allen|X189|25.5
 8|Kirk Cousins|X191|51.5
 8|Aaron Jones Sr.|X192|0.5
@@ -2938,7 +3406,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 8|Mason Taylor|X192|0.5
 8|Kenyon Sadiq|X192|0.5
 8|Aaron Jones Sr.|X193|7.5
-8|Jordan Mason|X193|9.5
+8|Jordan Mason|X193|10.5
 8|Breece Hall|X193|10.5
 8|Braelon Allen|X193|9.5
 8|Kirk Cousins|PYm|150-400
@@ -2949,7 +3417,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 8|Jordan Addison|CYm|10-130
 8|Garrett Wilson|CYm|15-150
 8|Adonai Mitchell|CYm|10-90
-8|Braelon Allen|CYm|7-60
+8|Braelon Allen|CYm|7-50
 8|Omar Cooper Jr.|CYm|10-100
 8|Mason Taylor|CYm|10-80
 8|Kenyon Sadiq|CYm|10-90
@@ -2985,316 +3453,15 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 8|Kirk Cousins|X207|16,18,20,22,24,26,28,30,32,34
 8|Kirk Cousins|X211|10,15,20,25,30,35,45,55,60,70,75,80,90,110
 8|Aaron Jones Sr.|X212|10,15,20,25,30
-8|Jordan Mason|X212|5,10,15,20,25,40
+8|Jordan Mason|X212|5,10,15,20,25,30,35,40,45
 8|Breece Hall|X212|5,10,15,20,25,30,35,40
 8|Braelon Allen|X212|5,10,15,20,25,30,35,40
 8|Aaron Jones Sr.|X213|5,10,15,20,25
 8|T.J. Hockenson|X213|5,10
-8|Justin Jefferson|X213|15,20,45
-7|Josh Allen|PY|233.5
-7|Kyle McCord|PY|180.5
-7|Josh Allen|X9|20.5
-7|Kyle McCord|X9|18.5
-7|Josh Allen|PT|1.5
-7|Kyle McCord|PT|0.5
-7|Josh Allen|X11|6.5
-7|James Cook III|X11|19.5
-7|Ollie Gordon II|X11|13.5
-7|Josh Allen|RY|22.5
-7|James Cook III|RY|90.5
-7|Kyle McCord|RY|8.5
-7|Ollie Gordon II|RY|48.5
-7|Ty Johnson|CY|13.5
-7|DJ Moore|CY|56.5
-7|Dawson Knox|CY|10.5
-7|Greg Dulcich|CY|25.5
-7|Khalil Shakir|CY|56.5
-7|James Cook III|CY|12.5
-7|Dalton Kincaid|CY|41.5
-7|Keon Coleman|CY|28.5
-7|Kevin Coleman Jr.|CY|11.5
-7|Ollie Gordon II|CY|15.5
-7|Caleb Douglas|CY|51.5
-7|Chris Bell|CY|27.5
-7|Ty Johnson|RC|1.5
-7|DJ Moore|RC|4.5
-7|Dawson Knox|RC|1.5
-7|Greg Dulcich|RC|3.5
-7|Khalil Shakir|RC|4.5
-7|James Cook III|RC|1.5
-7|Dalton Kincaid|RC|3.5
-7|Keon Coleman|RC|2.5
-7|Kevin Coleman Jr.|RC|1.5
-7|Ollie Gordon II|RC|2.5
-7|Caleb Douglas|RC|4.5
-7|Chris Bell|RC|2.5
-7|Josh Allen|X15|0.5
-7|Kyle McCord|X15|0.5
-7|Josh Allen|X16|29.5
-7|Kyle McCord|X16|33.5
-7|Josh Allen|X17|36.5
-7|Kyle McCord|X17|29.5
-7|Josh Allen|X18|261.5
-7|Kyle McCord|X18|191.5
-7|Ty Johnson|X19|8.5
-7|DJ Moore|X19|22.5
-7|Dawson Knox|X19|9.5
-7|Greg Dulcich|X19|12.5
-7|Khalil Shakir|X19|21.5
-7|James Cook III|X19|8.5
-7|Dalton Kincaid|X19|19.5
-7|Keon Coleman|X19|18.5
-7|Kevin Coleman Jr.|X19|9.5
-7|Ollie Gordon II|X19|8.5
-7|Caleb Douglas|X19|19.5
-7|Chris Bell|X19|14.5
-7|James Cook III|X20|107.5
-7|Ollie Gordon II|X20|68.5
-7|Josh Allen|X21|11.5
-7|James Cook III|X21|18.5
-7|Kyle McCord|X21|5.5
-7|Ollie Gordon II|X21|12.5
-7|Daniel Carlson|X22|4.5
-7|Tyler Bass|X22|8.5
-7|Daniel Carlson|X23|1.5
-7|Tyler Bass|X23|3.5
-7|Daniel Carlson|X24|1.5
-7|Tyler Bass|X24|1.5
-7|DJ Moore|X29|Y
-7|Josh Allen|X29|Y
-7|Jalen Reagor|X29|Y
-7|Jalen Tolbert|X29|Y
-7|Greg Dulcich|X29|Y
-7|Khalil Shakir|X29|Y
-7|James Cook III|X29|Y
-7|Dalton Kincaid|X29|Y
-7|Kyle McCord|X29|Y
-7|Keon Coleman|X29|Y
-7|Jaylen Wright|X29|Y
-7|DJ Herman|X29|Y
-7|Kaytron Allen|X29|Y
-7|Kevin Coleman Jr.|X29|Y
-7|Tre Watson|X29|Y
-7|Ollie Gordon II|X29|Y
-7|Caleb Douglas|X29|Y
-7|Chris Bell|X29|Y
-7|Will Kacmarek|X29|Y
-7|BUF|X29|Y
-7|MIA|X29|Y
-7|GAME|X29|Y
-7|DJ Moore|X30|Y
-7|Josh Allen|X30|Y
-7|Jalen Reagor|X30|Y
-7|Jalen Tolbert|X30|Y
-7|Greg Dulcich|X30|Y
-7|Khalil Shakir|X30|Y
-7|James Cook III|X30|Y
-7|Dalton Kincaid|X30|Y
-7|Kyle McCord|X30|Y
-7|Keon Coleman|X30|Y
-7|Jaylen Wright|X30|Y
-7|DJ Herman|X30|Y
-7|Kaytron Allen|X30|Y
-7|Kevin Coleman Jr.|X30|Y
-7|Tre Watson|X30|Y
-7|Ollie Gordon II|X30|Y
-7|Caleb Douglas|X30|Y
-7|Chris Bell|X30|Y
-7|Will Kacmarek|X30|Y
-7|BUF|X30|Y
-7|MIA|X30|Y
-7|GAME|X30|Y
-7|DJ Moore|X31|Y
-7|Josh Allen|X31|Y
-7|Jalen Reagor|X31|Y
-7|Jalen Tolbert|X31|Y
-7|Greg Dulcich|X31|Y
-7|Khalil Shakir|X31|Y
-7|James Cook III|X31|Y
-7|Dalton Kincaid|X31|Y
-7|Kyle McCord|X31|Y
-7|Keon Coleman|X31|Y
-7|Jaylen Wright|X31|Y
-7|DJ Herman|X31|Y
-7|Kaytron Allen|X31|Y
-7|Kevin Coleman Jr.|X31|Y
-7|Tre Watson|X31|Y
-7|Ollie Gordon II|X31|Y
-7|Caleb Douglas|X31|Y
-7|Chris Bell|X31|Y
-7|Will Kacmarek|X31|Y
-7|BUF|X31|Y
-7|MIA|X31|Y
-7|DJ Moore|X32|Y
-7|Josh Allen|X32|Y
-7|Jalen Reagor|X32|Y
-7|Jalen Tolbert|X32|Y
-7|Greg Dulcich|X32|Y
-7|Khalil Shakir|X32|Y
-7|James Cook III|X32|Y
-7|Dalton Kincaid|X32|Y
-7|Kyle McCord|X32|Y
-7|Keon Coleman|X32|Y
-7|Jaylen Wright|X32|Y
-7|DJ Herman|X32|Y
-7|Kaytron Allen|X32|Y
-7|Kevin Coleman Jr.|X32|Y
-7|Tre Watson|X32|Y
-7|Ollie Gordon II|X32|Y
-7|Caleb Douglas|X32|Y
-7|Chris Bell|X32|Y
-7|Will Kacmarek|X32|Y
-7|BUF|X32|Y
-7|MIA|X32|Y
-7|DJ Moore|X33|Y
-7|Josh Allen|X33|Y
-7|Greg Dulcich|X33|Y
-7|Khalil Shakir|X33|Y
-7|James Cook III|X33|Y
-7|Dalton Kincaid|X33|Y
-7|Keon Coleman|X33|Y
-7|Kaytron Allen|X33|Y
-7|Ollie Gordon II|X33|Y
-7|Caleb Douglas|X33|Y
-7|Chris Bell|X33|Y
-7|BUF|X33|Y
-7|MIA|X33|Y
-7|DJ Moore|X66|Y
-7|Josh Allen|X66|Y
-7|Jalen Reagor|X66|Y
-7|Jalen Tolbert|X66|Y
-7|Greg Dulcich|X66|Y
-7|Khalil Shakir|X66|Y
-7|James Cook III|X66|Y
-7|Dalton Kincaid|X66|Y
-7|Kyle McCord|X66|Y
-7|Keon Coleman|X66|Y
-7|Jaylen Wright|X66|Y
-7|DJ Herman|X66|Y
-7|Kaytron Allen|X66|Y
-7|Kevin Coleman Jr.|X66|Y
-7|Tre Watson|X66|Y
-7|Ollie Gordon II|X66|Y
-7|Caleb Douglas|X66|Y
-7|Chris Bell|X66|Y
-7|Will Kacmarek|X66|Y
-7|BUF|X66|Y
-7|MIA|X66|Y
-7|DJ Moore|X67|Y
-7|Josh Allen|X67|Y
-7|Jalen Reagor|X67|Y
-7|Jalen Tolbert|X67|Y
-7|Greg Dulcich|X67|Y
-7|Khalil Shakir|X67|Y
-7|James Cook III|X67|Y
-7|Dalton Kincaid|X67|Y
-7|Kyle McCord|X67|Y
-7|Keon Coleman|X67|Y
-7|Jaylen Wright|X67|Y
-7|DJ Herman|X67|Y
-7|Kaytron Allen|X67|Y
-7|Kevin Coleman Jr.|X67|Y
-7|Tre Watson|X67|Y
-7|Ollie Gordon II|X67|Y
-7|Caleb Douglas|X67|Y
-7|Chris Bell|X67|Y
-7|Will Kacmarek|X67|Y
-7|BUF|X67|Y
-7|MIA|X67|Y
-7|GAME|X72|23.5
-7|BUF|X74|-10.5
-7|MIA|X74|10.5
-7|GAME|X75|9.5
-7|BUF|X77|-3.5
-7|MIA|X77|3.5
-7|GAME|X78|14.5
-7|BUF|X80|-6.5
-7|MIA|X80|6.5
-7|GAME|X81|7.5
-7|BUF|X83|-2.5
-7|MIA|X83|2.5
-7|GAME|X84|10.5
-7|BUF|X86|-3.5
-7|MIA|X86|3.5
-7|BUF|TT|19.5-39.5
-7|MIA|TT|7.5-23.5
-7|BUF|X99|16.5
-7|MIA|X99|6.5
-7|BUF|X104|3.5
-7|MIA|X104|1.5
-7|DJ Moore|X181|Y
-7|Josh Allen|X181|Y
-7|Jalen Reagor|X181|Y
-7|Jalen Tolbert|X181|Y
-7|Greg Dulcich|X181|Y
-7|Khalil Shakir|X181|Y
-7|James Cook III|X181|Y
-7|Dalton Kincaid|X181|Y
-7|Kyle McCord|X181|Y
-7|Keon Coleman|X181|Y
-7|Jaylen Wright|X181|Y
-7|DJ Herman|X181|Y
-7|Kaytron Allen|X181|Y
-7|Kevin Coleman Jr.|X181|Y
-7|Tre Watson|X181|Y
-7|Ollie Gordon II|X181|Y
-7|Caleb Douglas|X181|Y
-7|Chris Bell|X181|Y
-7|Will Kacmarek|X181|Y
-7|BUF|X181|Y
-7|MIA|X181|Y
-7|Josh Allen|PYm|150-400
-7|Kyle McCord|PYm|150-340
-7|Ty Johnson|CYm|10-70
-7|DJ Moore|CYm|10-150
-7|Dawson Knox|CYm|10-70
-7|Greg Dulcich|CYm|10-100
-7|Khalil Shakir|CYm|15-160
-7|James Cook III|CYm|10-70
-7|Dalton Kincaid|CYm|10-130
-7|Keon Coleman|CYm|10-110
-7|Kevin Coleman Jr.|CYm|10-80
-7|Ollie Gordon II|CYm|10-70
-7|Caleb Douglas|CYm|10-150
-7|Chris Bell|CYm|10-110
-7|Josh Allen|RYm|10-90
-7|James Cook III|RYm|50-190
-7|Kyle McCord|RYm|9-40
-7|Ollie Gordon II|RYm|20-130
-7|James Cook III|X197|60,70,80,90,100,108,110,120,130,140,150,160,170,180,190,200,210
-7|Ollie Gordon II|X197|40,50,60,69,70,80,90,100,110,120,130,140,150,160
-7|Josh Allen|X198|1,2,3,4,5
-7|Kyle McCord|X198|1,2,3
-7|Josh Allen|X199|1,2
-7|Kyle McCord|X199|1,2,3
-7|Josh Allen|X200|22,24,26,28,30,32,34,36,38,40,42
-7|Kyle McCord|X200|24,26,28,30,32,34,36,38,40,42,44,46,48
-7|Josh Allen|X201|4,6,7,8,10
-7|James Cook III|X201|14,16,18,20,22,24,26,28,30
-7|Ollie Gordon II|X201|8,10,12,14,16,18,20,22
-7|Ty Johnson|X202|2,3,4,5,6
-7|DJ Moore|X202|2,3,4,5,6,7,8,9,10
-7|Dawson Knox|X202|2,3,4,5
-7|Greg Dulcich|X202|2,3,4,5,6,7,8
-7|Khalil Shakir|X202|2,3,4,5,6,7,8,9,10,11,12
-7|James Cook III|X202|2,3,4,5,6
-7|Dalton Kincaid|X202|2,3,4,5,6,7,8,9
-7|Keon Coleman|X202|2,3,4,5,6,7
-7|Kevin Coleman Jr.|X202|2,3,4,5,6
-7|Ollie Gordon II|X202|2,3,4,5,6,7
-7|Caleb Douglas|X202|2,3,4,5,6,7,8,9,10,11
-7|Chris Bell|X202|2,3,4,5,6,7,8
-7|Daniel Carlson|X203|4,6,8,10
-7|Tyler Bass|X203|4,6,8,10,13
-7|Daniel Carlson|X205|1,2,3
-7|Tyler Bass|X205|1,2,3,4
-7|Josh Allen|X207|14,16,18,20,21,22,24,26,28,30
-7|Kyle McCord|X207|12,14,16,18,19,20,22,24,26,28
-7|Josh Allen|X209|160,170,180,190,200,210,220,230,240,250,260,262,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430
-7|Kyle McCord|X209|150,160,170,180,190,192,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360
 7|BUF|X312|-6.5
 7|MIA|X312|6.5
 7|GAME|X313|19.5
+8|Justin Jefferson|X213|15,20,45
 8|Breece Hall|X213|5,10,20
 8|Jordan Addison|X213|5,10,15,20,25,30,35,40,45
 8|Garrett Wilson|X213|5,10,15,25,40
@@ -3304,7 +3471,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 8|Kenyon Sadiq|X213|5,10,20,30
 8|Kirk Cousins|X214|90,95,105,115,120,125,130,155,160,175,180,210
 8|Aaron Jones Sr.|X215|5,15,20,25,30,35,45,50
-8|Jordan Mason|X215|10,15,20,25,30,35,40,45,50,55
+8|Jordan Mason|X215|10,15,20,25,30,35,40,45,50,55,60
 8|Breece Hall|X215|10,15,20,25,30,35,40,45,50,55
 8|Braelon Allen|X215|10,15,20,25,30,35,40,45,50,55,60,65
 8|Aaron Jones Sr.|X216|5,10,25,35
@@ -3332,10 +3499,10 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 9|Baker Mayfield|RY|15.5
 9|Blake Corum|RY|81.5
 9|Kyren Williams|RY|20.5
-9|Sean Tucker|RY|76.5
+9|Sean Tucker|RY|78.5
 9|Josh Williams|RY|10.5
 9|Tyler Higbee|CY|27.5
-9|Chris Godwin Jr.|CY|18.5
+9|Chris Godwin Jr.|CY|19.5
 9|Colby Parkinson|CY|32.5
 9|Cade Otton|CY|22.5
 9|Tutu Atwell|CY|13.5
@@ -3382,7 +3549,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 9|Ted Hurst III|X19|17.5
 9|Blake Corum|X20|94.5
 9|Kyren Williams|X20|48.5
-9|Sean Tucker|X20|90.5
+9|Sean Tucker|X20|92.5
 9|Josh Williams|X20|27.5
 9|Baker Mayfield|X21|9.5
 9|Blake Corum|X21|16.5
@@ -3625,7 +3792,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 9|Konata Mumpfield|X187|24.5
 9|Ted Hurst III|X187|13.5
 9|Baker Mayfield|X189|6.5
-9|Blake Corum|X189|39.5
+9|Blake Corum|X189|40.5
 9|Kyren Williams|X189|8.5
 9|Matthew Stafford|X191|46.5
 9|Baker Mayfield|X191|41.5
@@ -3648,11 +3815,11 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 9|Chris Godwin Jr.|CYm|10-80
 9|Colby Parkinson|CYm|10-110
 9|Cade Otton|CYm|10-90
-9|Tutu Atwell|CYm|10-80
+9|Tutu Atwell|CYm|10-90
 9|Blake Corum|CYm|9-70
 9|Kyren Williams|CYm|10-90
 9|Jalen McMillan|CYm|10-70
-9|Sean Tucker|CYm|8-80
+9|Sean Tucker|CYm|8-70
 9|Emeka Egbuka|CYm|10-120
 9|Josh Williams|CYm|10-70
 9|Konata Mumpfield|CYm|15-150
@@ -3664,7 +3831,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 9|Josh Williams|RYm|10-60
 9|Blake Corum|X197|50,60,70,80,90,95,100,110,120,130,140,150,160,170,180,190,200
 9|Kyren Williams|X197|25,40,49,50,60,70,80,90,100,110,120,130
-9|Sean Tucker|X197|40,50,60,70,80,90,91,100,110,120,130,140,150,160,170,180,190,200
+9|Sean Tucker|X197|50,60,70,80,90,93,100,110,120,130,140,150,160,170,180,190,200
 9|Josh Williams|X197|25,28,40,50,60,70,80,90
 9|Matthew Stafford|X198|1,2,3,4
 9|Baker Mayfield|X198|1,2,3,4
@@ -3704,13 +3871,13 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 10|Chuba Hubbard|X11|17.5
 10|Zach Charbonnet|X11|16.5
 10|Sam Darnold|RY|5.5
-10|Chuba Hubbard|RY|72.5
+10|Chuba Hubbard|RY|70.5
 10|Zach Charbonnet|RY|67.5
-10|Jonathon Brooks|RY|13.5
+10|Jonathon Brooks|RY|12.5
 10|Bryce Young|RY|4.5
 10|Cooper Kupp|CY|16.5
 10|Rashid Shaheed|CY|16.5
-10|Chuba Hubbard|CY|17.5
+10|Chuba Hubbard|CY|18.5
 10|Zach Charbonnet|CY|11.5
 10|Jaxon Smith-Njigba|CY|109.5
 10|AJ Barner|CY|21.5
@@ -3719,7 +3886,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 10|Cooper Kupp|RC|1.5
 10|Rashid Shaheed|RC|1.5
 10|Chuba Hubbard|RC|3.5
-10|Zach Charbonnet|RC|1.5
+10|Zach Charbonnet|RC|2.5
 10|Jaxon Smith-Njigba|RC|7.5
 10|AJ Barner|RC|2.5
 10|Tetairoa McMillan|RC|5.5
@@ -3738,7 +3905,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 10|AJ Barner|X19|12.5
 10|Tetairoa McMillan|X19|24.5
 10|Jalen Coker|X19|18.5
-10|Chuba Hubbard|X20|95.5
+10|Chuba Hubbard|X20|93.5
 10|Zach Charbonnet|X20|83.5
 10|Eric Saubert|X29|Y
 10|Cooper Kupp|X29|Y
@@ -3857,6 +4024,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 10|Tommy Tremble|X33|Y
 10|Zach Charbonnet|X33|Y
 10|Jaxon Smith-Njigba|X33|Y
+10|John Metchie III|X33|Y
 10|AJ Barner|X33|Y
 10|Jonathon Brooks|X33|Y
 10|Mitchell Evans|X33|Y
@@ -3976,8 +4144,8 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 10|Jaxon Smith-Njigba|X187|55.5
 10|AJ Barner|X187|9.5
 10|Tetairoa McMillan|X187|30.5
-10|Jalen Coker|X187|17.5
-10|Chuba Hubbard|X189|36.5
+10|Jalen Coker|X187|18.5
+10|Chuba Hubbard|X189|35.5
 10|Zach Charbonnet|X189|34.5
 10|Sam Darnold|X191|50.5
 10|Bryce Young|X191|48.5
@@ -3989,7 +4157,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 10|AJ Barner|X192|0.5
 10|Tetairoa McMillan|X192|12.5
 10|Jalen Coker|X192|4.5
-10|Chuba Hubbard|X193|19.5
+10|Chuba Hubbard|X193|18.5
 10|Zach Charbonnet|X193|15.5
 10|Sam Darnold|PYm|150-380
 10|Bryce Young|PYm|150-410
@@ -4006,7 +4174,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 10|Zach Charbonnet|RYm|25-160
 10|Jonathon Brooks|RYm|10-70
 10|Bryce Young|RYm|5-40
-10|Chuba Hubbard|X197|50,60,70,80,90,96,100,110,120,130,140,150,160,170,180,190,200,210
+10|Chuba Hubbard|X197|50,60,70,80,90,94,100,110,120,130,140,150,160,170,180,190,200
 10|Zach Charbonnet|X197|40,50,60,70,80,84,90,100,110,120,130,140,150,160,170,180
 10|Sam Darnold|X198|1,2,3,4
 10|Bryce Young|X198|1,2,3,4
@@ -4041,7 +4209,54 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 10|Tetairoa McMillan|X213|5,10,15,20,25,30,35,40,45,50
 10|Jalen Coker|X213|5,10,15,20,25,30,35,40,45
 10|Sam Darnold|X214|70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200,205
-11|Carson Beck|PY|209.5
+9|Matthew Stafford|X211|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
+9|Baker Mayfield|X211|45
+9|Baker Mayfield|X212|5,10,15
+9|Blake Corum|X212|10,20
+9|Kyren Williams|X212|5,10,15,20
+9|Tyler Higbee|X213|5,10,15,25,30,35
+9|Chris Godwin Jr.|X213|5,15
+9|Colby Parkinson|X213|5,10,15,20,25,30,35,40
+9|Cade Otton|X213|5,10
+9|Blake Corum|X213|5
+9|Kyren Williams|X213|5,10,15,20,25,30
+9|Jalen McMillan|X213|5
+9|Emeka Egbuka|X213|5,15,20,30,35,40
+9|Konata Mumpfield|X213|5,10,15,25,30,35,40,45,50
+9|Ted Hurst III|X213|5,20
+9|Matthew Stafford|X214|65,70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200,205
+9|Baker Mayfield|X214|70,95,115,120,135,155,160,175
+9|Baker Mayfield|X215|5,10,15,20,25
+9|Blake Corum|X215|25,30,35,40,45,50,55,60,65,70,75,80,85
+9|Kyren Williams|X215|10
+9|Tyler Higbee|X216|10,15,20,30,35,45,50
+9|Chris Godwin Jr.|X216|5,10,15,20,25,30,35,40
+9|Colby Parkinson|X216|5,10,15,20,25,30,35,40,45,50,55
+9|Cade Otton|X216|10,35,40
+9|Blake Corum|X216|5,10,15
+9|Kyren Williams|X216|5,10,15,20,25,30,35,40,45
+9|Jalen McMillan|X216|5,20,30
+9|Emeka Egbuka|X216|10,15,20,25,30,35,45,50,55
+9|Konata Mumpfield|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75
+9|Ted Hurst III|X216|5,10,15,20,30,35,45,50,55
+9|LAR|X312|-2.5
+9|TB|X312|2.5
+9|GAME|X313|19.5
+10|Bryce Young|X214|70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200
+10|Chuba Hubbard|X215|15,20,25,30,35,40,45,50,55,60,65,70,75,80,85
+10|Zach Charbonnet|X215|15,20,25,30,35,40,45,50,55,60,65,70,75,80,85
+10|Cooper Kupp|X216|5,10,15,20,25,30,35,40
+10|Rashid Shaheed|X216|5,10,15,20,25,30,35,40
+10|Chuba Hubbard|X216|5,10,15,20,25,30,35
+10|Zach Charbonnet|X216|5,10,15,20,25,30
+10|Jaxon Smith-Njigba|X216|10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100
+10|AJ Barner|X216|5,10,15,20,25,30,35,40,45
+10|Tetairoa McMillan|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85
+10|Jalen Coker|X216|5,10,15,20,25,30,35,40,45,50,55,60
+10|SEA|X312|-1.5
+10|CAR|X312|1.5
+10|GAME|X313|21.5
+11|Carson Beck|PY|208.5
 11|Fernando Mendoza|PY|239.5
 11|Carson Beck|X9|20.5
 11|Fernando Mendoza|X9|20.5
@@ -4053,31 +4268,31 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 11|Fernando Mendoza|RY|17.5
 11|Jeremiyah Love|RY|58.5
 11|Trey McBride|CY|59.5
-11|Tre Tucker|CY|28.5
-11|Brock Bowers|CY|86.5
-11|Harrison Wallace III|CY|51.5
-11|Reggie Virgil|CY|30.5
+11|Tre Tucker|CY|27.5
+11|Brock Bowers|CY|83.5
+11|Harrison Wallace III|CY|52.5
+11|Reggie Virgil|CY|32.5
 11|Jeremiyah Love|CY|10.5
-11|Ashton Jeanty|CY|32.5
+11|Ashton Jeanty|CY|40.5
 11|Trey McBride|RC|6.5
 11|Tre Tucker|RC|2.5
 11|Brock Bowers|RC|7.5
 11|Harrison Wallace III|RC|4.5
 11|Reggie Virgil|RC|2.5
 11|Jeremiyah Love|RC|2.5
-11|Ashton Jeanty|RC|3.5
+11|Ashton Jeanty|RC|4.5
 11|Carson Beck|X15|0.5
 11|Fernando Mendoza|X15|0.5
-11|Carson Beck|X16|32.5
+11|Carson Beck|X16|33.5
 11|Fernando Mendoza|X16|30.5
 11|Fernando Mendoza|X18|260.5
 11|Trey McBride|X19|19.5
 11|Tre Tucker|X19|16.5
 11|Brock Bowers|X19|24.5
 11|Harrison Wallace III|X19|20.5
-11|Reggie Virgil|X19|15.5
+11|Reggie Virgil|X19|16.5
 11|Jeremiyah Love|X19|7.5
-11|Ashton Jeanty|X19|15.5
+11|Ashton Jeanty|X19|17.5
 11|Jeremiyah Love|X20|73.5
 11|Ian Thomas|X29|Y
 11|Hunter Long|X29|Y
@@ -4182,14 +4397,16 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 11|LV|X32|Y
 11|ARI|X32|Y
 11|Ian Thomas|X33|Y
+11|Connor Heyward|X33|Y
 11|Simi Fehoko|X33|Y
 11|Trey McBride|X33|Y
 11|Tyler Allgeier|X33|Y
 11|Jalen Nailor|X33|Y
+11|Dareke Young|X33|Y
+11|Bam Knight|X33|Y
 11|Tre Tucker|X33|Y
 11|Carson Beck|X33|Y
 11|Brock Bowers|X33|Y
-11|Dont'e Thornton Jr.|X33|Y
 11|Jack Bech|X33|Y
 11|Harrison Wallace III|X33|Y
 11|Fernando Mendoza|X33|Y
@@ -4255,7 +4472,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 11|GAME|X75|9.5
 11|LV|X77|-0.5
 11|ARI|X77|0.5
-11|GAME|X78|14.5
+11|GAME|X78|13.5
 11|LV|X80|-2.5
 11|ARI|X80|2.5
 11|GAME|X81|9.5
@@ -4295,24 +4512,24 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 11|Carter Runyon|X181|Y
 11|LV|X181|Y
 11|ARI|X181|Y
-11|Carson Beck|X186|96.5
+11|Carson Beck|X186|95.5
 11|Fernando Mendoza|X186|127.5
 11|Trey McBride|X187|25.5
 11|Tre Tucker|X187|13.5
-11|Brock Bowers|X187|45.5
+11|Brock Bowers|X187|43.5
 11|Harrison Wallace III|X187|21.5
-11|Reggie Virgil|X187|12.5
-11|Ashton Jeanty|X187|15.5
+11|Reggie Virgil|X187|13.5
+11|Ashton Jeanty|X187|18.5
 11|Tyler Allgeier|X189|17.5
 11|Jeremiyah Love|X189|28.5
-11|Carson Beck|X191|40.5
+11|Carson Beck|X191|39.5
 11|Fernando Mendoza|X191|55.5
 11|Trey McBride|X192|8.5
 11|Tre Tucker|X192|0.5
-11|Brock Bowers|X192|16.5
+11|Brock Bowers|X192|15.5
 11|Harrison Wallace III|X192|6.5
 11|Reggie Virgil|X192|0.5
-11|Ashton Jeanty|X192|3.5
+11|Ashton Jeanty|X192|4.5
 11|Tyler Allgeier|X193|8.5
 11|Jeremiyah Love|X193|11.5
 11|Carson Beck|PYm|150-370
@@ -4323,7 +4540,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 11|Harrison Wallace III|CYm|15-140
 11|Reggie Virgil|CYm|10-110
 11|Jeremiyah Love|CYm|10-70
-11|Ashton Jeanty|CYm|10-110
+11|Ashton Jeanty|CYm|10-140
 11|Tyler Allgeier|RYm|10-120
 11|Fernando Mendoza|RYm|10-70
 11|Jeremiyah Love|RYm|15-170
@@ -4332,7 +4549,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 11|Fernando Mendoza|X198|1,2,3,4,5
 11|Carson Beck|X199|1,2,3
 11|Fernando Mendoza|X199|1,2
-11|Carson Beck|X200|24,26,28,30,32,33,34,36,38,40,42,44,46,48
+11|Carson Beck|X200|24,26,28,30,32,34,36,38,40,42,44,46,48
 11|Fernando Mendoza|X200|22,24,26,28,30,31,32,34,36,38,40,42,44
 11|Tyler Allgeier|X201|6,8,9,10,12,14,16
 11|Jeremiyah Love|X201|8,10,12,14,16,18,20,22
@@ -4346,71 +4563,23 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 11|Carson Beck|X207|14,16,18,20,21,22,24,26,28,30
 11|Fernando Mendoza|X207|14,16,18,20,21,22,24,26,28,30
 11|Fernando Mendoza|X209|160,170,180,190,200,210,220,230,240,250,260,261,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430
-11|Carson Beck|X211|5,10,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105
+11|Carson Beck|X211|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105
 11|Fernando Mendoza|X211|10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
 11|Tyler Allgeier|X212|5,10,15,20,25,30,35,40,45
 11|Jeremiyah Love|X212|5,10,15,20,25,30,35,40,45,50
 11|Trey McBride|X213|5,10,15,20,25,30,35,40,45,50
-11|Tre Tucker|X213|5,10,15,20,25,30,35,40
+11|Tre Tucker|X213|5,10,15,20,25,30,35,40,45
 11|Brock Bowers|X213|5,10,15,20,25,30,35,40,45,50
 11|Harrison Wallace III|X213|5,10,15,20,25,30,35,40,45
 11|Reggie Virgil|X213|5,10,15,20,25,30,35,40
-11|Ashton Jeanty|X213|5,10,15,20,25,30,35
+11|Ashton Jeanty|X213|5,10,15,20,25,30,35,40,45
 11|Carson Beck|X214|60,65,70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175
-11|Fernando Mendoza|X214|80,85,90,95,100,105,110,115,125,130,145,150,155,160,165,170,175,180,185,190,195,200,205,210,215
+11|Fernando Mendoza|X214|80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200,205,210,215,220
 11|Tyler Allgeier|X215|5,10,15,20,25,30,35,40,45,50,55
 11|Jeremiyah Love|X215|10,15,20,25,30,35,40,45,50,55,60,65,70,75
 11|Trey McBride|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75
-11|Tre Tucker|X216|5,10,15,20,25,30,35,45,55
-9|Matthew Stafford|X211|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
-9|Baker Mayfield|X211|45
-9|Baker Mayfield|X212|5,10,15
-9|Blake Corum|X212|10,20
-9|Kyren Williams|X212|5,10,15,20
-9|Tyler Higbee|X213|5,10,15,25,30,35
-9|Chris Godwin Jr.|X213|5,15
-9|Colby Parkinson|X213|5,10,15,20,25,30,35,40
-9|Cade Otton|X213|5,10
-9|Blake Corum|X213|5
-9|Kyren Williams|X213|5,10,15,20,25,30
-9|Jalen McMillan|X213|5
-9|Emeka Egbuka|X213|5,15,20,30,35,40
-9|Konata Mumpfield|X213|5,10,15,25,30,35,40,45,50
-9|Ted Hurst III|X213|5,20
-9|Matthew Stafford|X214|65,70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200,205
-9|Baker Mayfield|X214|70,95,115,120,135,155,160,175
-9|Baker Mayfield|X215|5,10,15,20,25
-9|Blake Corum|X215|25,30,35,40,45,50,55,60,65,70,75,80,85
-9|Kyren Williams|X215|10
-9|Tyler Higbee|X216|10,15,20,30,35,45,50
-9|Chris Godwin Jr.|X216|5,10,15,20,25,30,35
-9|Colby Parkinson|X216|5,10,15,20,25,30,35,40,45,50,55
-9|Cade Otton|X216|10,35,40
-9|Blake Corum|X216|5,10,15
-9|Kyren Williams|X216|5,10,15,20,25,30,35,40,45
-9|Jalen McMillan|X216|5,20,30
-9|Emeka Egbuka|X216|10,15,20,25,30,35,45,50,55
-9|Konata Mumpfield|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75
-9|Ted Hurst III|X216|5,10,15,20,30,35,45,50,55
-9|LAR|X312|-2.5
-9|TB|X312|2.5
-9|GAME|X313|19.5
-10|Bryce Young|X214|70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200
-10|Chuba Hubbard|X215|15,20,25,30,35,40,45,50,55,60,65,70,75,80,85
-10|Zach Charbonnet|X215|15,20,25,30,35,40,45,50,55,60,65,70,75,80,85
-10|Cooper Kupp|X216|5,10,15,20,25,30,35,40
-10|Rashid Shaheed|X216|5,10,15,20,25,30,35,40
-10|Chuba Hubbard|X216|5,10,15,20,25,30,35
-10|Zach Charbonnet|X216|5,10,15,20,25,30
-10|Jaxon Smith-Njigba|X216|10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100
-10|AJ Barner|X216|5,10,15,20,25,30,35,40,45
-10|Tetairoa McMillan|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85
-10|Jalen Coker|X216|5,10,15,20,25,30,35,40,45,50,55,60
-10|SEA|X312|-1.5
-10|CAR|X312|1.5
-10|GAME|X313|21.5
 12|Jared Goff|PY|249.5
-12|Caleb Williams|PY|254.5
+12|Caleb Williams|PY|255.5
 12|Jared Goff|X9|21.5
 12|Caleb Williams|X9|21.5
 12|Jared Goff|PT|1.5
@@ -4423,12 +4592,12 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 12|D'Andre Swift|RY|72.5
 12|Jahmyr Gibbs|RY|93.5
 12|Caleb Williams|RY|22.5
-12|Kalif Raymond|CY|26.5
+12|Kalif Raymond|CY|27.5
 12|D'Andre Swift|CY|22.5
 12|Amon-Ra St. Brown|CY|77.5
 12|Jameson Williams|CY|66.5
 12|Jahmyr Gibbs|CY|30.5
-12|Sam LaPorta|CY|36.5
+12|Sam LaPorta|CY|37.5
 12|Rome Odunze|CY|52.5
 12|Luther Burden III|CY|47.5
 12|Sam Roush|CY|10.5
@@ -4441,16 +4610,18 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 12|Jahmyr Gibbs|RC|3.5
 12|Sam LaPorta|RC|3.5
 12|Rome Odunze|RC|3.5
-12|Luther Burden III|RC|3.5
+12|Luther Burden III|RC|4.5
 12|Sam Roush|RC|1.5
 12|Colston Loveland|RC|4.5
 12|Isaac TeSlaa|RC|1.5
+12|Jared Goff|X15|0.5
+12|Caleb Williams|X15|0.5
 12|Jared Goff|X16|34.5
 12|Caleb Williams|X16|34.5
 12|Jared Goff|X18|254.5
 12|Caleb Williams|X18|282.5
 12|Kalif Raymond|X19|14.5
-12|D'Andre Swift|X19|11.5
+12|D'Andre Swift|X19|10.5
 12|Amon-Ra St. Brown|X19|22.5
 12|Jameson Williams|X19|29.5
 12|Jahmyr Gibbs|X19|12.5
@@ -4460,7 +4631,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 12|Sam Roush|X19|8.5
 12|Colston Loveland|X19|18.5
 12|Isaac TeSlaa|X19|9.5
-12|D'Andre Swift|X20|101.5
+12|D'Andre Swift|X20|100.5
 12|Jahmyr Gibbs|X20|129.5
 12|Kalif Raymond|X29|Y
 12|Jared Goff|X29|Y
@@ -4663,9 +4834,9 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 12|Jared Goff|X191|49.5
 12|Caleb Williams|X191|58.5
 12|Kalif Raymond|X192|0.5
-12|D'Andre Swift|X192|1.5
+12|D'Andre Swift|X192|0.5
 12|Amon-Ra St. Brown|X192|13.5
-12|Jameson Williams|X192|8.5
+12|Jameson Williams|X192|9.5
 12|Jahmyr Gibbs|X192|2.5
 12|Sam LaPorta|X192|3.5
 12|Rome Odunze|X192|4.5
@@ -4677,14 +4848,14 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 12|Jared Goff|PYm|160-430
 12|Caleb Williams|PYm|170-430
 12|Kalif Raymond|CYm|10-110
-12|D'Andre Swift|CYm|10-100
+12|D'Andre Swift|CYm|10-90
 12|Amon-Ra St. Brown|CYm|25-190
 12|Jameson Williams|CYm|15-180
 12|Jahmyr Gibbs|CYm|10-110
 12|Sam LaPorta|CYm|10-120
 12|Rome Odunze|CYm|10-160
 12|Luther Burden III|CYm|10-150
-12|Sam Roush|CYm|10-70
+12|Sam Roush|CYm|10-80
 12|Colston Loveland|CYm|10-150
 12|Isaac TeSlaa|CYm|10-70
 12|Jared Goff|RYm|2-30
@@ -4692,10 +4863,12 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 12|D'Andre Swift|RYm|30-180
 12|Jahmyr Gibbs|RYm|40-200
 12|Caleb Williams|RYm|10-80
-12|D'Andre Swift|X197|50,60,70,80,90,100,102,110,120,130,140,150,160,170,180,190,200,210
+12|D'Andre Swift|X197|50,60,70,80,90,100,101,110,120,130,140,150,160,170,180,190,200,210
 12|Jahmyr Gibbs|X197|70,80,90,100,110,120,130,140,150,160,170,180,190,200,210,220,230,240,250
 12|Jared Goff|X198|1,2,3,4
 12|Caleb Williams|X198|1,2,3,4,5
+12|Jared Goff|X199|1
+12|Caleb Williams|X199|1,2
 12|Jared Goff|X200|24,26,28,30,32,34,35,36,38,40,42,44,46,48,50
 12|Caleb Williams|X200|26,28,30,32,34,35,36,38,40,42,44,46,48,50
 12|D'Andre Swift|X201|10,12,14,16,18,20,22,24,26,28
@@ -4716,10 +4889,11 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 12|Caleb Williams|X207|16,18,20,22,24,26,28,30,32
 12|Jared Goff|X209|150,160,170,180,190,200,210,220,230,240,250,255,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430,440
 12|Caleb Williams|X209|180,190,200,210,220,230,240,250,260,270,280,283,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430,440,450,460
-11|Brock Bowers|X216|10,15,25,30,35,40,50,55,60,65,75,90,95,100
+11|Tre Tucker|X216|5,10,15,20,25,30,35,40,45,50,55
+11|Brock Bowers|X216|10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100
 11|Harrison Wallace III|X216|5,10,15,20,25,30,35,40,45,50,55,60,65
-11|Reggie Virgil|X216|5,10,15,20,25,30,35,40,45,50
-11|Ashton Jeanty|X216|5,10,15,20,25,30,35,40,45,50,55
+11|Reggie Virgil|X216|5,10,15,20,25,30,35,40,45,50,55
+11|Ashton Jeanty|X216|5,10,15,20,25,30,35,40,45,50,55,60,65
 11|LV|X312|-2.5
 11|ARI|X312|2.5
 11|GAME|X313|22.5
@@ -4761,7 +4935,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 13|Brock Purdy|PT|1.5
 13|Tanner McKee|PT|0.5
 13|Christian McCaffrey|X11|14.5
-13|Christian McCaffrey|RY|62.5
+13|Christian McCaffrey|RY|63.5
 13|Brock Purdy|RY|12.5
 13|Kaelon Black|RY|36.5
 13|George Kittle|CY|57.5
@@ -4922,8 +5096,8 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 13|PHI|X66|Y
 13|SF|X66|Y
 13|GAME|X72|21.5
-13|PHI|X74|10.5
-13|SF|X74|-10.5
+13|PHI|X74|9.5
+13|SF|X74|-9.5
 13|GAME|X75|7.5
 13|PHI|X77|3.5
 13|SF|X77|-3.5
@@ -4961,7 +5135,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 13|Makai Lemon|X202|2,3,4,5,6,7,8,9,10
 13|Brock Purdy|X207|14,16,18,20,21,22,24,26,28
 13|Tanner McKee|X207|10,12,14,16,17,18,20,22,24,26
-13|Brock Purdy|X209|160,170,180,190,200,210,220,230,240,250,260,265,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430,440,450
+13|Brock Purdy|X209|160,170,180,190,200,210,220,230,240,250,260,265,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430,440
 13|PHI|X312|6.5
 13|SF|X312|-6.5
 13|GAME|X313|19.5
@@ -5175,7 +5349,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 14|DEN|X86|-0.5
 14|NE|X86|0.5
 14|DEN|TT|10.5-30.5
-14|NE|TT|7.5-27.5
+14|NE|TT|8.5-28.5
 14|DEN|X99|10.5
 14|NE|X99|9.5
 14|DEN|X104|2.5
@@ -5329,9 +5503,9 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 14|DEN|X312|-1.5
 14|NE|X312|1.5
 14|GAME|X313|18.5
-15|Jordan Love|PY|250.5
-15|C.J. Stroud|PY|237.5
-15|Jordan Love|X9|21.5
+15|Jordan Love|PY|247.5
+15|C.J. Stroud|PY|235.5
+15|Jordan Love|X9|20.5
 15|C.J. Stroud|X9|22.5
 15|Jordan Love|PT|1.5
 15|C.J. Stroud|PT|1.5
@@ -5339,19 +5513,19 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 15|Woody Marks|X11|12.5
 15|Chris Brooks|RY|6.5
 15|Jordan Love|RY|4.5
-15|Josh Jacobs|RY|64.5
+15|Josh Jacobs|RY|63.5
 15|Woody Marks|RY|41.5
 15|C.J. Stroud|RY|11.5
 15|Jonnu Smith|CY|20.5
 15|Dalton Schultz|CY|20.5
 15|Josh Jacobs|CY|13.5
-15|Christian Watson|CY|68.5
+15|Christian Watson|CY|67.5
 15|Nico Collins|CY|49.5
-15|Tank Dell|CY|26.5
+15|Tank Dell|CY|25.5
 15|Woody Marks|CY|12.5
-15|Savion Williams|CY|41.5
+15|Savion Williams|CY|40.5
 15|Marvin Harrison Jr.|CY|37.5
-15|Xavier Hutchinson|CY|29.5
+15|Xavier Hutchinson|CY|28.5
 15|Matthew Golden|CY|56.5
 15|Jonnu Smith|RC|2.5
 15|Dalton Schultz|RC|2.5
@@ -5368,8 +5542,8 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 15|C.J. Stroud|X15|0.5
 15|Jordan Love|X16|35.5
 15|C.J. Stroud|X16|37.5
-15|Jordan Love|X18|258.5
-15|C.J. Stroud|X18|253.5
+15|Jordan Love|X18|255.5
+15|C.J. Stroud|X18|250.5
 15|Jonnu Smith|X19|10.5
 15|Dalton Schultz|X19|11.5
 15|Josh Jacobs|X19|8.5
@@ -5506,17 +5680,14 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 15|HOU|X32|Y
 15|Jonnu Smith|X33|Y
 15|Dalton Schultz|X33|Y
-15|Foster Moreau|X33|Y
 15|Jordan Love|X33|Y
 15|Josh Jacobs|X33|Y
 15|Christian Watson|X33|Y
 15|Nico Collins|X33|Y
-15|Bo Melton|X33|Y
 15|Emari Demercado|X33|Y
-15|Tank Dell|X33|Y
 15|Woody Marks|X33|Y
+15|Mark Redman|X33|Y
 15|Savion Williams|X33|Y
-15|C.J. Stroud|X33|Y
 15|Marvin Harrison Jr.|X33|Y
 15|Xavier Hutchinson|X33|Y
 15|Matthew Golden|X33|Y
@@ -5558,17 +5729,17 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 15|GAME|X75|7.5
 15|GB|X77|-0.5
 15|HOU|X77|0.5
-15|GAME|X78|12.5
-15|GB|X80|-0.5
-15|HOU|X80|0.5
+15|GAME|X78|13.5
+15|GB|X80|-1.5
+15|HOU|X80|1.5
 15|GAME|X81|7.5
 15|GB|X83|-0.5
 15|HOU|X83|0.5
-15|GAME|X84|11.5
+15|GAME|X84|10.5
 15|GB|X86|-0.5
 15|HOU|X86|0.5
 15|GB|TT|12.5-32.5
-15|HOU|TT|9.5-29.5
+15|HOU|TT|8.5-28.5
 15|GB|X99|10.5
 15|HOU|X99|9.5
 15|GB|X104|2.5
@@ -5608,17 +5779,17 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 15|Dalton Schultz|X187|7.5
 15|Josh Jacobs|X187|6.5
 15|Christian Watson|X187|33.5
-15|Nico Collins|X187|22.5
+15|Nico Collins|X187|21.5
 15|Tank Dell|X187|10.5
 15|Woody Marks|X187|4.5
 15|Savion Williams|X187|19.5
 15|Marvin Harrison Jr.|X187|15.5
 15|Xavier Hutchinson|X187|11.5
-15|Matthew Golden|X187|27.5
+15|Matthew Golden|X187|26.5
 15|Josh Jacobs|X189|31.5
 15|Woody Marks|X189|20.5
 15|C.J. Stroud|X189|2.5
-15|Jordan Love|X191|52.5
+15|Jordan Love|X191|53.5
 15|C.J. Stroud|X191|43.5
 15|Jonnu Smith|X192|0.5
 15|Dalton Schultz|X192|0.5
@@ -5639,7 +5810,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 15|Jonnu Smith|CYm|10-80
 15|Dalton Schultz|CYm|10-90
 15|Josh Jacobs|CYm|10-70
-15|Christian Watson|CYm|20-190
+15|Christian Watson|CYm|15-180
 15|Nico Collins|CYm|10-140
 15|Tank Dell|CYm|10-100
 15|Woody Marks|CYm|10-70
@@ -5649,7 +5820,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 15|Matthew Golden|CYm|15-160
 15|Chris Brooks|RYm|7-50
 15|Jordan Love|RYm|5-50
-15|Josh Jacobs|RYm|30-150
+15|Josh Jacobs|RYm|25-160
 15|Woody Marks|RYm|15-120
 15|C.J. Stroud|RYm|10-60
 15|Josh Jacobs|X197|40,50,60,70,80,82,90,100,110,120,130,140,150,160,170,180
@@ -5665,18 +5836,18 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 15|Jonnu Smith|X202|2,3,4,5,6,7,8
 15|Dalton Schultz|X202|2,3,4,5,6,7,8
 15|Josh Jacobs|X202|2,3,4,5,6,7
-15|Christian Watson|X202|2,3,4,5,6,7,8,9,10,11
-15|Nico Collins|X202|2,3,4,5,6,7,8,9,10,11
+15|Christian Watson|X202|2,3,4,5,6,7,8,9,10
+15|Nico Collins|X202|2,3,4,5,6,7,8,9,10
 15|Tank Dell|X202|2,3,4,5,6,7
 15|Woody Marks|X202|2,3,4,5,6,7
 15|Savion Williams|X202|2,3,4,5,6,7,8,9
 15|Marvin Harrison Jr.|X202|2,3,4,5,6,7,8,9
 15|Xavier Hutchinson|X202|2,3,4,5,6,7,8
 15|Matthew Golden|X202|2,3,4,5,6,7,8,9,10
-15|Jordan Love|X207|14,16,18,20,22,24,26,28,30,32
-15|C.J. Stroud|X207|16,18,20,22,23,24,26,28,30,32,34
-15|Jordan Love|X209|150,160,170,180,190,200,210,220,230,240,250,259,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430
-15|C.J. Stroud|X209|150,160,170,180,190,200,210,220,230,240,250,254,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430
+15|Jordan Love|X207|14,16,18,20,21,22,24,26,28,30
+15|C.J. Stroud|X207|16,18,20,22,23,24,26,28,30,32
+15|Jordan Love|X209|150,160,170,180,190,200,210,220,230,240,250,256,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430
+15|C.J. Stroud|X209|150,160,170,180,190,200,210,220,230,240,250,251,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430,440
 15|Jordan Love|X211|10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
 15|C.J. Stroud|X211|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110
 15|Josh Jacobs|X212|5,10,15,20,25,30,35,40,45,50
@@ -5702,8 +5873,8 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 15|Josh Jacobs|X216|5,10,15,20,25
 15|Christian Watson|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95
 15|Nico Collins|X216|5,10,15,20,25,30,35,40,45,50,55,60,65,70
-15|Tank Dell|X216|5,10,15,20,25,30,35,40,45
-15|Woody Marks|X216|5,10,15,20,25
+15|Tank Dell|X216|5,10,15,20,25,30,35,40,45,50
+15|Woody Marks|X216|5,10,15,20,25,30
 15|Savion Williams|X216|5,10,15,20,25,30,35,40,45,50,55,60,65
 15|Marvin Harrison Jr.|X216|5,10,15,20,25,30,35,40,45,50,55,60
 15|Xavier Hutchinson|X216|5,10,15,20,25,30,35,40,45,50
@@ -5712,129 +5883,129 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 15|HOU|X312|1.5
 15|GAME|X313|19.5
 0|CIN|TTL|21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5,33.5,34.5,35.5,36.5,37.5,38.5,39.5,40.5,41.5
-0|BAL|TTL|10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5
-0|Jacoby Brissett|PYmL|150,160,170,180,190,200,210,220,230,235,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420
-0|Joe Burrow|PYmL|190,200,210,220,230,240,250,260,270,280,284,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430,440,450
+0|BAL|TTL|9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5
+0|Jacoby Brissett|PYmL|150,160,170,180,190,200,210,220,230,233,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420
+0|Joe Burrow|PYmL|200,210,220,230,240,250,260,270,280,282,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430,440,450
 0|Derrick Henry|CYmL|8,10,15,20,25,30,40,50
-0|Mike Gesicki|CYmL|10,15,18,20,25,30,40,50,60,70,80,90,100
+0|Mike Gesicki|CYmL|10,15,18,20,25,30,40,50,60,70,80,90
 0|Mark Andrews|CYmL|10,15,20,25,27,30,40,50,60,70,80,90,100
 0|Samaje Perine|CYmL|8,10,15,20,25,30,40,50,60
-0|Drew Sample|CYmL|8,10,15,20,25,30,40,50,60
+0|Drew Sample|CYmL|8,10,15,20,25,30,40,50,60,70
 0|Justice Hill|CYmL|10,15,20,25,30,40,50,60,70,80,90
-0|Tee Higgins|CYmL|20,25,30,40,50,60,70,71,80,90,100,110,120,130,140,150,160,170,180
-0|Chase Brown|CYmL|10,15,20,25,30,40,50,60,70,80,90
+0|Tee Higgins|CYmL|20,25,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180
+0|Chase Brown|CYmL|10,15,20,25,30,40,50,60,70,80
 0|Ja'Marr Chase|CYmL|40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200
 0|Andrei Iosivas|CYmL|10,11,15,20,25,30,40,50,60,70
-0|Zay Flowers|CYmL|20,25,30,40,50,60,70,77,80,90,100,110,120,130,140,150,160,170,180,190,200
-0|Matt Hibner|CYmL|10,14,15,20,25,30,40,50,60,70
-0|Ja'Kobi Lane|CYmL|10,15,20,25,30,40,49,50,60,70,80,90,100,110,120,130,140,150,160
+0|Zay Flowers|CYmL|20,25,30,40,50,60,70,76,80,90,100,110,120,130,140,150,160,170,180,190,200
+0|Matt Hibner|CYmL|10,15,20,25,30,40,50,60,70,80
+0|Ja'Kobi Lane|CYmL|10,15,20,25,30,40,50,60,70,80,90,100,110,120,130,140,150,160
 0|Jack Endries|CYmL|10,15,20,25,30,40,50,60,70
 0|Jacoby Brissett|RYmL|9,10,15,20,25,30,40,50
-0|Derrick Henry|RYmL|15,20,25,30,40,46,50,60,70,80,90,100,110,120,130,140,150
+0|Derrick Henry|RYmL|15,20,25,30,40,44,50,60,70,80,90,100,110,120,130,140,150
 0|Samaje Perine|RYmL|10,15,20,25,30,33,40,50,60,70,80,90,100,110,120
 0|Joe Burrow|RYmL|8,10,15,20,25,30,40,50
 0|Justice Hill|RYmL|10,15,20,25,30,39,40,50,60,70,80,90,100,110,120,130
-0|Chase Brown|RYmL|15,20,25,30,40,49,50,60,70,80,90,100,110,120,130,140
-1|CLE|TTL|13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5,33.5
-1|IND|TTL|7.5,8.5,9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5
-1|Anthony Richardson Sr.|PYmL|150,160,170,173,180,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340
-1|Shedeur Sanders|PYmL|150,160,170,180,190,200,210,218,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380
-1|Laquon Treadwell|CYmL|10,15,20,21,25,30,40,50,60,70,80,90,100
-1|Ashton Dulin|CYmL|10,15,16,20,25,30,40,50,60,70,80,90
-1|Jerry Jeudy|CYmL|10,15,20,25,30,40,50,60,70,80
-1|Jonathan Taylor|CYmL|10,15,19,20,25,30,40,50,60,70,80
-1|Anthony Gould|CYmL|10,15,20,25,30,33,40,50,60,70,80,90,100,110,120
-1|Tyler Warren|CYmL|10,15,20,25,30,40,48,50,60,70,80,90,100,110,120,130,140
-1|Quinshon Judkins|CYmL|8,10,15,20,25,30,40,50
-1|Denzel Boston|CYmL|10,15,20,25,30,40,50,60,70,80,90,100,110,120,130
-1|KC Concepcion|CYmL|10,15,20,25,30,40,41,50,60,70,80,90,100,110,120
-1|Dylan Sampson|CYmL|10,15,20,21,25,30,40,50,60,70,80
-1|Harold Fannin Jr.|CYmL|15,20,25,30,40,50,51,60,70,80,90,100,110,120,130,140
-1|Jonathan Taylor|RYmL|15,20,25,30,40,50,53,60,70,80,90,100,110,120,130,140,150
-1|Anthony Richardson Sr.|RYmL|15,20,25,30,40,46,50,60,70,80,90,100,110,120
-1|Shedeur Sanders|RYmL|10,15,20,22,25,30,40,50,60,70,80
-1|Quinshon Judkins|RYmL|20,25,30,40,50,60,70,80,90,100,110,120,130
-1|Seth McGowan|RYmL|10,15,20,25,30,40,50,60,70
-1|Dylan Sampson|RYmL|10,15,20,25,30,31,40,50,60,70,80,90,100
-2|KC|TTL|15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5,33.5,34.5,35.5
-2|LAC|TTL|7.5,8.5,9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5
-2|Patrick Mahomes|PYmL|160,170,180,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410
-2|Justin Herbert|PYmL|150,160,170,180,190,200,210,215,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390
-2|Travis Kelce|CYmL|15,20,25,30,40,50,56,60,70,80,90,100,110,120,130,140,150,160
-2|David Njoku|CYmL|10,15,20,24,25,30,40,50,60,70,80,90
-2|Noah Gray|CYmL|10,14,15,20,25,30,40,50,60,70,80
-2|Charlie Kolar|CYmL|10,15,20,21,25,30,40,50,60,70,80
-2|Rashee Rice|CYmL|10,15,20,25,30,40,45,50,60,70,80,90,100,110,120,130
-2|Quentin Johnston|CYmL|10,15,20,25,30,40,45,50,60,70,80,90,100,110,120,130,140
-2|Kenneth Walker III|CYmL|10,15,16,20,25,30,40,50,60,70,80
-2|Ladd McConkey|CYmL|15,20,25,30,40,50,56,60,70,80,90,100,110,120,130,140,150,160
-2|Xavier Worthy|CYmL|10,15,20,25,30,40,50,60,70,80
-2|Omarion Hampton|CYmL|9,10,15,20,25,30,40,50,60,70
-2|Josh Downs|CYmL|10,15,20,25,30,37,40,50,60,70,80,90,100,110,120
-2|Emmett Johnson|CYmL|10,11,15,20,25,30,40,50,60,70
-2|Cyrus Allen|CYmL|10,15,18,20,25,30,40,50,60,70,80,90
-2|Patrick Mahomes|RYmL|10,15,20,25,30,40,50,60
-2|Justin Herbert|RYmL|10,15,20,25,30,40,50,60,70,80,90
-2|Kenneth Walker III|RYmL|40,50,60,70,80,84,90,100,110,120,130,140,150,160,170,180
-2|Omarion Hampton|RYmL|25,30,40,50,60,70,80,90,100,110,120,130,140,150
-2|Emmett Johnson|RYmL|10,15,17,20,25,30,40,50,60,70,80
-3|WAS|TTL|7.5,8.5,9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5
-3|JAX|TTL|15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5,33.5,34.5,35.5
-3|Trevor Lawrence|PYmL|150,160,170,180,190,200,210,220,230,235,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410
-3|Jayden Daniels|PYmL|150,160,170,180,190,200,205,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380
-3|Stefon Diggs|CYmL|10,15,20,25,30,40,43,50,60,70,80,90,100,110,120,130
-3|Jakobi Meyers|CYmL|10,15,20,25,30,40,46,50,60,70,80,90,100,110,120,130,140
-3|Chig Okonkwo|CYmL|10,15,20,25,30,31,40,50,60,70,80,90,100,110
-3|Brenton Strange|CYmL|10,15,20,25,30,37,40,50,60,70,80,90,100,110,120,130
-3|Parker Washington|CYmL|20,25,30,40,50,60,70,75,80,90,100,110,120,130,140,150,160,170,180,190
-3|Antonio Williams|CYmL|10,15,20,25,30,40,50,60,70,80,90,100,110,120,130,140
-3|Austin Ekeler|RYmL|10,15,20,25,30,40,50,60,70
-3|J.K. Dobbins|RYmL|10,15,20,25,30,37,40,50,60,70,80,90,100,110
-3|Trevor Lawrence|RYmL|10,13,15,20,25,30,40,50,60
-3|Jayden Daniels|RYmL|10,15,20,25,28,30,40,50,60,70,80,90
-3|Jacory Croskey-Merritt|RYmL|15,20,25,30,40,47,50,60,70,80,90,100,110,120,130
-3|Bhayshul Tuten|RYmL|20,25,30,40,49,50,60,70,80,90,100,110,120,130
-4|ATL|TTL|11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5
-4|NO|TTL|13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5,33.5
-4|Daniel Jones|PYmL|150,160,170,180,190,200,210,220,223,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400
-4|Spencer Rattler|PYmL|150,160,170,180,190,200,210,220,230,240,242,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420
-4|Juwan Johnson|CYmL|10,15,20,25,30,31,40,50,60,70,80,90,100,110
-4|Noah Fant|CYmL|8,10,15,20,25,30,40,50,60,70
-4|Travis Etienne Jr.|CYmL|10,12,15,20,25,30,40,50,60,70
-4|Kyle Pitts Sr.|CYmL|10,15,20,25,30,33,40,50,60,70,80,90,100,110,120
-4|Chris Olave|CYmL|20,25,30,40,50,60,70,72,80,90,100,110,120,130,140,150,160,170,180
-4|Drake London|CYmL|20,25,30,40,50,60,70,73,80,90,100,110,120,130,140,150,160,170,180
-4|Bijan Robinson|CYmL|10,15,20,22,25,30,40,50,60,70,80,90
-4|Devaughn Vele|CYmL|10,15,20,25,30,40,50,60,70,80,90,100,110
-4|Audric Estime|CYmL|9,10,15,20,25,30,40,50,60,70
-4|Jordyn Tyson|CYmL|10,15,20,25,30,40,42,50,60,70,80,90,100,110,120,130
-4|Daniel Jones|RYmL|8,10,15,20,25,30,40,50
-4|Travis Etienne Jr.|RYmL|15,20,25,30,40,44,50,60,70,80,90,100,110,120
-4|Spencer Rattler|RYmL|10,15,16,20,25,30,40,50,60,70
-4|Bijan Robinson|RYmL|30,40,50,60,70,73,80,90,100,110,120,130,140,150,160,170
-4|Audric Estime|RYmL|10,15,20,25,30,40,41,50,60,70,80,90,100,110,120,130
+0|Chase Brown|RYmL|15,20,25,30,40,48,50,60,70,80,90,100,110,120,130,140
+1|WAS|TTL|7.5,8.5,9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5
+1|JAX|TTL|15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5,33.5,34.5,35.5
+1|Trevor Lawrence|PYmL|150,160,170,180,190,200,210,220,230,235,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410
+1|Jayden Daniels|PYmL|150,160,170,180,190,200,205,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380
+1|Stefon Diggs|CYmL|10,15,20,25,30,40,42,50,60,70,80,90,100,110,120,130
+1|Jakobi Meyers|CYmL|10,15,20,25,30,40,47,50,60,70,80,90,100,110,120,130,140
+1|Chig Okonkwo|CYmL|10,15,20,25,30,31,40,50,60,70,80,90,100,110
+1|Brenton Strange|CYmL|10,15,20,25,30,37,40,50,60,70,80,90,100,110,120,130
+1|Parker Washington|CYmL|20,25,30,40,50,60,70,75,80,90,100,110,120,130,140,150,160,170,180,190
+1|Antonio Williams|CYmL|10,15,20,25,30,40,50,53,60,70,80,90,100,110,120,130,140,150
+1|Austin Ekeler|RYmL|10,15,20,25,30,40,50,60,70
+1|J.K. Dobbins|RYmL|10,15,20,25,30,37,40,50,60,70,80,90,100,110
+1|Trevor Lawrence|RYmL|10,13,15,20,25,30,40,50,60
+1|Jayden Daniels|RYmL|10,15,20,25,30,40,50,60,70,80,90
+1|Jacory Croskey-Merritt|RYmL|15,20,25,30,40,47,50,60,70,80,90,100,110,120,130
+1|Bhayshul Tuten|RYmL|20,25,30,40,49,50,60,70,80,90,100,110,120,130
+2|ATL|TTL|11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5
+2|NO|TTL|13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5,33.5
+2|Daniel Jones|PYmL|150,160,170,180,190,200,210,220,223,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400
+2|Spencer Rattler|PYmL|150,160,170,180,190,200,210,220,230,240,242,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420
+2|Juwan Johnson|CYmL|10,15,20,25,30,31,40,50,60,70,80,90,100,110
+2|Noah Fant|CYmL|8,10,15,20,25,30,40,50,60,70
+2|Travis Etienne Jr.|CYmL|10,12,15,20,25,30,40,50,60,70
+2|Kyle Pitts Sr.|CYmL|10,15,20,25,30,33,40,50,60,70,80,90,100,110,120
+2|Chris Olave|CYmL|20,25,30,40,50,60,70,72,80,90,100,110,120,130,140,150,160,170,180
+2|Drake London|CYmL|20,25,30,40,50,60,70,74,80,90,100,110,120,130,140,150,160,170,180
+2|Bijan Robinson|CYmL|10,15,20,22,25,30,40,50,60,70,80,90
+2|Devaughn Vele|CYmL|10,15,20,25,30,40,50,60,70,80,90,100,110
+2|Audric Estime|CYmL|9,10,15,20,25,30,40,50,60,70
+2|Jordyn Tyson|CYmL|10,15,20,25,30,40,42,50,60,70,80,90,100,110,120,130
+2|Daniel Jones|RYmL|8,10,15,20,25,30,40,50
+2|Travis Etienne Jr.|RYmL|15,20,25,30,40,44,50,60,70,80,90,100,110,120
+2|Spencer Rattler|RYmL|10,15,16,20,25,30,40,50,60,70
+2|Bijan Robinson|RYmL|30,40,50,60,70,73,80,90,100,110,120,130,140,150,160,170
+2|Audric Estime|RYmL|10,15,20,25,30,40,41,50,60,70,80,90,100,110,120,130
+3|KC|TTL|16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5,33.5,34.5,35.5,36.5
+3|LAC|TTL|7.5,8.5,9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5
+3|Patrick Mahomes|PYmL|160,170,180,190,200,210,220,230,240,241,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410
+3|Justin Herbert|PYmL|150,160,170,180,190,200,210,216,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390
+3|Travis Kelce|CYmL|15,20,25,30,40,50,58,60,70,80,90,100,110,120,130,140,150,160
+3|David Njoku|CYmL|10,15,20,24,25,30,40,50,60,70,80,90
+3|Noah Gray|CYmL|10,15,20,25,30,40,50,60,70,80
+3|Charlie Kolar|CYmL|10,15,20,25,30,40,50,60,70,80
+3|Rashee Rice|CYmL|10,15,20,25,30,40,46,50,60,70,80,90,100,110,120,130,140
+3|Quentin Johnston|CYmL|10,15,20,25,30,40,48,50,60,70,80,90,100,110,120,130,140
+3|Kenneth Walker III|CYmL|10,15,16,20,25,30,40,50,60,70,80
+3|Ladd McConkey|CYmL|15,20,25,30,40,50,57,60,70,80,90,100,110,120,130,140,150,160
+3|Xavier Worthy|CYmL|10,15,20,25,30,40,50,60,70
+3|Omarion Hampton|CYmL|10,11,15,20,25,30,40,50,60,70,80
+3|Josh Downs|CYmL|10,15,20,25,30,37,40,50,60,70,80,90,100,110,120
+3|Emmett Johnson|CYmL|10,11,15,20,25,30,40,50,60,70,80
+3|Cyrus Allen|CYmL|10,15,19,20,25,30,40,50,60,70,80,90
+3|Patrick Mahomes|RYmL|10,15,20,25,30,40,50,60
+3|Justin Herbert|RYmL|10,15,20,25,30,40,50,60,70,80,90
+3|Kenneth Walker III|RYmL|40,50,60,70,80,84,90,100,110,120,130,140,150,160,170,180,190
+3|Omarion Hampton|RYmL|25,30,40,50,60,70,80,90,100,110,120,130,140,150
+3|Emmett Johnson|RYmL|10,15,17,20,25,30,40,50,60,70,80,90
+4|CLE|TTL|13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5,33.5
+4|IND|TTL|7.5,8.5,9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5
+4|Anthony Richardson Sr.|PYmL|150,160,170,171,180,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330
+4|Shedeur Sanders|PYmL|150,160,170,180,190,200,210,218,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380
+4|Laquon Treadwell|CYmL|10,15,20,21,25,30,40,50,60,70,80,90
+4|Ashton Dulin|CYmL|10,15,16,20,25,30,40,50,60,70,80,90
+4|Jerry Jeudy|CYmL|10,15,20,25,30,40,50,60,70,80
+4|Jonathan Taylor|CYmL|10,15,19,20,25,30,40,50,60,70,80
+4|Anthony Gould|CYmL|10,15,20,25,30,33,40,50,60,70,80,90,100,110,120
+4|Tyler Warren|CYmL|10,15,20,25,30,40,48,50,60,70,80,90,100,110,120,130,140
+4|Quinshon Judkins|CYmL|8,10,15,20,25,30,40,50
+4|Denzel Boston|CYmL|10,15,20,25,30,40,50,60,70,80,90,100,110,120,130
+4|KC Concepcion|CYmL|10,15,20,25,30,40,41,50,60,70,80,90,100,110,120
+4|Dylan Sampson|CYmL|10,15,20,21,25,30,40,50,60,70,80
+4|Harold Fannin Jr.|CYmL|15,20,25,30,40,50,51,60,70,80,90,100,110,120,130,140
+4|Jonathan Taylor|RYmL|15,20,25,30,40,50,53,60,70,80,90,100,110,120,130,140,150
+4|Anthony Richardson Sr.|RYmL|15,20,25,30,40,46,50,60,70,80,90,100,110,120
+4|Shedeur Sanders|RYmL|10,15,20,22,25,30,40,50,60,70,80
+4|Quinshon Judkins|RYmL|20,25,30,40,50,60,70,80,90,100,110,120,130
+4|Seth McGowan|RYmL|10,15,20,25,30,40,50,60,70
+4|Dylan Sampson|RYmL|10,15,20,25,30,31,40,50,60,70,80,90,100
 5|DAL|TTL|17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5,33.5,34.5,35.5,36.5,37.5
 5|NYG|TTL|15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5,33.5,34.5,35.5
 5|Dak Prescott|PYmL|170,180,190,200,210,220,230,240,250,252,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420
-5|Jameis Winston|PYmL|150,160,170,180,190,200,210,220,230,231,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400
+5|Jameis Winston|PYmL|150,160,170,180,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400
 5|Tyrone Tracy Jr.|CYmL|10,12,15,20,25,30,40,50,60,70
 5|Isaiah Likely|CYmL|15,20,25,30,40,50,59,60,70,80,90,100,110,120,130,140,150,160
-5|Javonte Williams|CYmL|10,15,20,25,30,40,50,60,70
+5|Javonte Williams|CYmL|10,15,20,25,30,40,50,60
 5|Malik Nabers|CYmL|25,30,40,50,60,70,77,80,90,100,110,120,130,140,150,160,170,180,190
 5|Cam Skattebo|CYmL|8,10,15,20,25,30,40,50,60
-5|Dak Prescott|RYmL|10,15,20,25,30,40,50,60
+5|Dak Prescott|RYmL|9,10,15,20,25,30,40,50,60
 5|Jameis Winston|RYmL|9,10,15,20,25,30,40,50,60,70
-5|Tyrone Tracy Jr.|RYmL|15,20,25,30,40,44,50,60,70,80,90,100,110,120
+5|Tyrone Tracy Jr.|RYmL|15,20,25,30,40,45,50,60,70,80,90,100,110,120
 5|Javonte Williams|RYmL|20,25,30,40,50,57,60,70,80,90,100,110,120,130,140,150
 5|Tyler Goodson|RYmL|10,15,20,22,25,30,40,50,60,70,80,90
 5|Cam Skattebo|RYmL|20,25,30,40,50,60,70,80,90,100,110,120,130,140
 6|TEN|TTL|7.5,8.5,9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5
 6|PIT|TTL|9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5
-6|Cam Ward|PYmL|150,160,170,180,190,200,209,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370
+6|Cam Ward|PYmL|150,160,170,180,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370
 6|Drew Allar|PYmL|150,160,170,180,190,196,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350
 6|Tony Pollard|CYmL|10,15,19,20,25,30,40,50,60,70,80
 6|Michael Pittman Jr.|CYmL|7,10,15,20,25,30,40,50,60,70
-6|Rico Dowdle|CYmL|9,10,15,20,25,30,40,50,60
+6|Rico Dowdle|CYmL|9,10,15,20,25,30,40,50,60,70
 6|DK Metcalf|CYmL|10,15,20,25,30,40,50,60,70,80,90,100,110,120,130,140,150
 6|Roman Wilson|CYmL|8,10,15,20,25,30,40,50,60,70,80
 6|Jaylen Warren|CYmL|10,14,15,20,25,30,40,50,60,70
@@ -5845,6 +6016,27 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 6|Jaylen Warren|RYmL|25,30,40,50,58,60,70,80,90,100,110,120,130,140
 6|Cam Ward|RYmL|10,15,16,20,25,30,40,50,60,70
 6|Drew Allar|RYmL|10,15,20,25,30,40,50,60,70
+7|BUF|TTL|19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5,33.5,34.5,35.5,36.5,37.5,38.5,39.5
+7|MIA|TTL|7.5,8.5,9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5
+7|Josh Allen|PYmL|150,160,170,180,190,200,210,220,230,234,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400
+7|Kyle McCord|PYmL|150,160,170,180,182,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350
+7|Ty Johnson|CYmL|10,15,20,25,30,40,50,60,70
+7|DJ Moore|CYmL|10,15,20,25,30,40,50,55,60,70,80,90,100,110,120,130,140,150
+7|Dawson Knox|CYmL|10,11,15,20,25,30,40,50,60,70
+7|Greg Dulcich|CYmL|10,15,20,25,27,30,40,50,60,70,80,90,100
+7|Khalil Shakir|CYmL|15,20,25,30,40,50,56,60,70,80,90,100,110,120,130,140,150,160
+7|James Cook III|CYmL|10,12,15,20,25,30,40,50,60,70
+7|Dalton Kincaid|CYmL|10,15,20,25,30,40,50,60,70,80,90,100,110,120,130
+7|Keon Coleman|CYmL|10,15,20,25,28,30,40,50,60,70,80,90,100,110
+7|Kevin Coleman Jr.|CYmL|10,13,15,20,25,30,40,50,60,70,80
+7|Ollie Gordon II|CYmL|10,15,16,20,25,30,40,50,60,70
+7|Caleb Douglas|CYmL|10,15,20,25,30,40,50,53,60,70,80,90,100,110,120,130,140,150
+7|Chris Bell|CYmL|10,15,20,25,28,30,40,50,60,70,80,90,100,110
+7|Josh Allen|RYmL|10,15,20,24,25,30,40,50,60,70,80,90,100
+7|James Cook III|RYmL|40,50,60,70,80,88,90,100,110,120,130,140,150,160,170,180,190
+7|Ray Davis|RYmL|15,20,30,40,50,70
+7|Kyle McCord|RYmL|8,10,15,20,25,30,40
+7|Ollie Gordon II|RYmL|20,25,30,40,49,50,60,70,80,90,100,110,120,130
 8|MIN|TTL|11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5
 8|NYJ|TTL|7.5,8.5,9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5
 8|Kirk Cousins|PYmL|150,160,170,180,190,200,210,220,230,236,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400
@@ -5855,47 +6047,27 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 8|Jordan Addison|CYmL|10,15,20,25,30,40,43,50,60,70,80,90,100,110,120,130
 8|Garrett Wilson|CYmL|15,20,25,30,40,50,53,60,70,80,90,100,110,120,130,140,150
 8|Adonai Mitchell|CYmL|10,15,18,20,25,30,40,50,60,70,80,90
-8|Braelon Allen|CYmL|7,10,15,20,25,30,40,50,60
+8|Braelon Allen|CYmL|7,10,15,20,25,30,40,50
 8|Omar Cooper Jr.|CYmL|10,15,20,25,26,30,40,50,60,70,80,90,100
 8|Mason Taylor|CYmL|10,15,17,20,25,30,40,50,60,70,80
 8|Kenyon Sadiq|CYmL|10,15,20,25,30,40,50,60,70,80,90
 8|Aaron Jones Sr.|RYmL|15,20,25,30,37,40,50,60,70,80,90,100,110
-8|Jordan Mason|RYmL|15,20,25,30,40,44,50,60,70,80,90,100,110,120,130
+8|Jordan Mason|RYmL|15,20,25,30,40,46,50,60,70,80,90,100,110,120,130
 8|Breece Hall|RYmL|15,20,25,30,40,41,50,60,70,80,90,100,110,120
 8|Braelon Allen|RYmL|20,25,30,40,50,54,60,70,80,90,100,110,120,130,140
-7|BUF|TTL|19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5,33.5,34.5,35.5,36.5,37.5,38.5,39.5
-7|MIA|TTL|7.5,8.5,9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5
-7|Josh Allen|PYmL|150,160,170,180,190,200,210,220,230,234,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400
-7|Kyle McCord|PYmL|150,160,170,180,181,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340
-7|Ty Johnson|CYmL|10,14,15,20,25,30,40,50,60,70
-7|DJ Moore|CYmL|10,15,20,25,30,40,50,57,60,70,80,90,100,110,120,130,140,150
-7|Dawson Knox|CYmL|10,11,15,20,25,30,40,50,60,70
-7|Greg Dulcich|CYmL|10,15,20,25,26,30,40,50,60,70,80,90,100
-7|Khalil Shakir|CYmL|15,20,25,30,40,50,57,60,70,80,90,100,110,120,130,140,150,160
-7|James Cook III|CYmL|10,13,15,20,25,30,40,50,60,70
-7|Dalton Kincaid|CYmL|10,15,20,25,30,40,42,50,60,70,80,90,100,110,120,130
-7|Keon Coleman|CYmL|10,15,20,25,29,30,40,50,60,70,80,90,100,110
-7|Kevin Coleman Jr.|CYmL|10,12,15,20,25,30,40,50,60,70,80
-7|Ollie Gordon II|CYmL|10,15,16,20,25,30,40,50,60,70
-7|Caleb Douglas|CYmL|10,15,20,25,30,40,50,52,60,70,80,90,100,110,120,130,140,150
-7|Chris Bell|CYmL|10,15,20,25,28,30,40,50,60,70,80,90,100,110
-7|Josh Allen|RYmL|10,15,20,23,25,30,40,50,60,70,80,90
-7|James Cook III|RYmL|50,60,70,80,90,91,100,110,120,130,140,150,160,170,180,190
-7|Kyle McCord|RYmL|9,10,15,20,25,30,40
-7|Ollie Gordon II|RYmL|20,25,30,40,49,50,60,70,80,90,100,110,120,130
 9|LAR|TTL|12.5,13.5,15.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,28.5,29.5,30.5,31.5
 9|TB|TTL|9.5,10.5,11.5,12.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,25.5,26.5,27.5
 9|Matthew Stafford|PYmL|150,160,170,180,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390
 9|Baker Mayfield|PYmL|150,160,170,180,190,191,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350
 9|Tyler Higbee|CYmL|10,15,20,25,28,30,40,50,60,70,80,90,100
-9|Chris Godwin Jr.|CYmL|10,15,19,20,25,30,40,50,60,70,80
+9|Chris Godwin Jr.|CYmL|10,15,20,25,30,40,50,60,70,80
 9|Colby Parkinson|CYmL|10,15,20,25,30,33,40,50,60,70,80,90,100,110
 9|Cade Otton|CYmL|10,15,20,23,25,30,40,50,60,70,80,90
-9|Tutu Atwell|CYmL|10,14,15,20,25,30,40,50,60,70,80
+9|Tutu Atwell|CYmL|10,14,15,20,25,30,40,50,60,70,80,90
 9|Blake Corum|CYmL|9,10,15,20,25,30,40,50,60,70
 9|Kyren Williams|CYmL|10,15,20,24,25,30,40,50,60,70,80,90
 9|Jalen McMillan|CYmL|10,13,15,20,25,30,40,50,60,70
-9|Sean Tucker|CYmL|8,10,15,20,25,30,40,50,60,70,80
+9|Sean Tucker|CYmL|8,10,15,20,25,30,40,50,60,70
 9|Emeka Egbuka|CYmL|10,15,20,25,30,35,40,50,60,70,80,90,100,110,120
 9|Josh Williams|CYmL|10,14,15,20,25,30,40,50,60,70
 9|Konata Mumpfield|CYmL|15,20,25,30,40,50,52,60,70,80,90,100,110,120,130,140,150
@@ -5903,7 +6075,7 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 9|Baker Mayfield|RYmL|10,15,16,20,25,30,40,50,60
 9|Blake Corum|RYmL|40,50,60,70,80,82,90,100,110,120,130,140,150,160,170,180
 9|Kyren Williams|RYmL|10,15,20,21,25,30,40,50,60,70,80
-9|Sean Tucker|RYmL|40,50,60,70,77,80,90,100,110,120,130,140,150,160,170,180
+9|Sean Tucker|RYmL|40,50,60,70,79,80,90,100,110,120,130,140,150,160,170,180
 9|Josh Williams|RYmL|10,11,15,20,25,30,40,50,60
 10|SEA|TTL|14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5,33.5,34.5
 10|CAR|TTL|10.5,11.5,12.5,13.5,15.5,16.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,27.5,28.5,29.5
@@ -5911,44 +6083,44 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 10|Bryce Young|PYmL|150,160,170,180,190,200,210,220,230,237,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410
 10|Cooper Kupp|CYmL|10,15,17,20,25,30,40,50,60,70,80
 10|Rashid Shaheed|CYmL|10,15,17,20,25,30,40,50,60,70,80
-10|Chuba Hubbard|CYmL|10,15,18,20,25,30,40,50,60,70,80
+10|Chuba Hubbard|CYmL|10,15,19,20,25,30,40,50,60,70,80
 10|Zach Charbonnet|CYmL|10,12,15,20,25,30,40,50,60
 10|Jaxon Smith-Njigba|CYmL|50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200
 10|AJ Barner|CYmL|10,15,20,22,25,30,40,50,60,70,80,90,100
 10|Tetairoa McMillan|CYmL|20,25,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180
 10|Jalen Coker|CYmL|10,15,20,25,30,40,43,50,60,70,80,90,100,110,120,130
 10|Sam Darnold|RYmL|6,10,15,20,25,30,40
-10|Chuba Hubbard|RYmL|30,40,50,60,70,73,80,90,100,110,120,130,140,150,160,170,180
+10|Chuba Hubbard|RYmL|30,40,50,60,70,71,80,90,100,110,120,130,140,150,160,170,180
 10|Zach Charbonnet|RYmL|25,30,40,50,60,68,70,80,90,100,110,120,130,140,150,160
-10|Jonathon Brooks|RYmL|10,14,15,20,25,30,40,50,60,70
+10|Jonathon Brooks|RYmL|10,13,15,20,25,30,40,50,60,70
 10|Bryce Young|RYmL|5,10,15,20,25,30,40
 11|LV|TTL|16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,33.5,34.5,35.5,36.5
 11|ARI|TTL|10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,30.5
-11|Carson Beck|PYmL|150,160,170,180,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370
+11|Carson Beck|PYmL|150,160,170,180,190,200,209,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370
 11|Fernando Mendoza|PYmL|160,170,180,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400
-11|Trey McBride|CYmL|20,25,30,40,60,70,90,100,120,130
-11|Tre Tucker|CYmL|10,15,20,25,29,30,40,50,60,70,80,90,100,110
-11|Brock Bowers|CYmL|30,40,50,60,70,80,87,90,100,110,120,130,140,150,160,170,180,190,200
-11|Harrison Wallace III|CYmL|15,20,25,30,40,50,52,60,70,80,90,100,110,120,130,140
-11|Reggie Virgil|CYmL|10,15,20,25,30,31,40,50,60,70,80,90,100,110
+11|Trey McBride|CYmL|20,25,30,40,50,60,70,80,90,100,110,120,130
+11|Tre Tucker|CYmL|10,15,20,25,28,30,40,50,60,70,80,90,100,110
+11|Brock Bowers|CYmL|30,40,50,60,70,80,84,90,100,110,120,130,140,150,160,170,180,190,200
+11|Harrison Wallace III|CYmL|15,20,25,30,40,50,53,60,70,80,90,100,110,120,130,140
+11|Reggie Virgil|CYmL|10,15,20,25,30,33,40,50,60,70,80,90,100,110
 11|Jeremiyah Love|CYmL|10,11,15,20,25,30,40,50,60,70
-11|Ashton Jeanty|CYmL|10,15,20,25,30,33,40,50,60,70,80,90,100,110
+11|Ashton Jeanty|CYmL|10,15,20,25,30,40,41,50,60,70,80,90,100,110,120,130,140
 11|Tyler Allgeier|RYmL|10,15,20,25,30,37,40,50,60,70,80,90,100,110,120
 11|Fernando Mendoza|RYmL|10,15,18,20,25,30,40,50,60,70
 11|Jeremiyah Love|RYmL|15,20,25,30,40,50,59,60,70,80,90,100,110,120,130,140,150,160,170
 12|CHI|TTL|17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5,33.5,34.5,35.5,36.5,37.5
 12|DET|TTL|11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5
 12|Jared Goff|PYmL|160,170,180,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430
-12|Caleb Williams|PYmL|170,180,190,200,210,220,230,240,250,255,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430
-12|Kalif Raymond|CYmL|10,15,20,25,27,30,40,50,60,70,80,90,100,110
-12|D'Andre Swift|CYmL|10,15,20,23,25,30,40,50,60,70,80,90,100
+12|Caleb Williams|PYmL|170,180,190,200,210,220,230,240,250,256,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420,430
+12|Kalif Raymond|CYmL|10,15,20,25,28,30,40,50,60,70,80,90,100,110
+12|D'Andre Swift|CYmL|10,15,20,23,25,30,40,50,60,70,80,90
 12|Amon-Ra St. Brown|CYmL|25,30,40,50,60,70,78,80,90,100,110,120,130,140,150,160,170,180,190
 12|Jameson Williams|CYmL|15,20,25,30,40,50,60,67,70,80,90,100,110,120,130,140,150,160,170,180
 12|Jahmyr Gibbs|CYmL|10,15,20,25,30,31,40,50,60,70,80,90,100,110
-12|Sam LaPorta|CYmL|10,15,20,25,30,37,40,50,60,70,80,90,100,110,120
+12|Sam LaPorta|CYmL|10,15,20,25,30,38,40,50,60,70,80,90,100,110,120
 12|Rome Odunze|CYmL|10,15,20,25,30,40,50,53,60,70,80,90,100,110,120,130,140,150,160
 12|Luther Burden III|CYmL|10,15,20,25,30,40,48,50,60,70,80,90,100,110,120,130,140,150
-12|Sam Roush|CYmL|10,11,15,20,25,30,40,50,60,70
+12|Sam Roush|CYmL|10,11,15,20,25,30,40,50,60,70,80
 12|Colston Loveland|CYmL|10,15,20,25,30,40,50,60,70,80,90,100,110,120,130,140,150
 12|Isaac TeSlaa|CYmL|10,11,15,20,25,30,40,50,60,70
 12|Jared Goff|RYmL|2,10,15,20,25,30
@@ -5963,11 +6135,11 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 13|Dallas Goedert|CYmL|10,15,20,25,27,30,40,50,60,70,80,90,100
 13|DeVonta Smith|CYmL|10,15,20,25,30,40,50,60,70,80,90,100,110,120,130,140,150
 13|Makai Lemon|CYmL|10,15,20,25,30,40,50,60,70,80,90,100
-13|Christian McCaffrey|RYmL|25,30,40,50,60,63,70,80,90,100,110,120,130,140,150
+13|Christian McCaffrey|RYmL|25,30,40,50,60,64,70,80,90,100,110,120,130,140,150
 13|Brock Purdy|RYmL|10,13,15,20,25,30,40,50,60
 13|Kaelon Black|RYmL|15,20,25,30,37,40,50,60,70,80,90,100,110
 14|DEN|TTL|10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5
-14|NE|TTL|7.5,8.5,9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5
+14|NE|TTL|8.5,9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5
 14|Tommy DeVito|PYmL|150,160,170,177,180,190,200,210,220,230,240,250,260,270,280,290,300,310,320,330,340
 14|Bo Nix|PYmL|150,160,170,180,190,200,210,220,230,234,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400
 14|Mack Hollins|CYmL|10,15,20,25,30,32,40,50,60,70,80,90,100,110
@@ -5988,22 +6160,22 @@ window.FF_PROPS = `0|Jacoby Brissett|PY|234.5
 14|Rhamondre Stevenson|RYmL|25,30,40,50,60,64,70,80,90,100,110,120,130,140,150,160,170
 14|Jonah Coleman|RYmL|20,25,30,40,50,60,70,80,90,100,110,120,130
 15|GB|TTL|12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5,30.5,31.5,32.5
-15|HOU|TTL|9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5,29.5
-15|Jordan Love|PYmL|160,170,180,190,200,210,220,230,240,250,251,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420
-15|C.J. Stroud|PYmL|150,160,170,180,190,200,210,220,230,238,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420
+15|HOU|TTL|8.5,9.5,10.5,11.5,12.5,13.5,14.5,15.5,16.5,17.5,18.5,19.5,20.5,21.5,22.5,23.5,24.5,25.5,26.5,27.5,28.5
+15|Jordan Love|PYmL|160,170,180,190,200,210,220,230,240,248,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420
+15|C.J. Stroud|PYmL|150,160,170,180,190,200,210,220,230,236,240,250,260,270,280,290,300,310,320,330,340,350,360,370,380,390,400,410,420
 15|Jonnu Smith|CYmL|10,15,20,21,25,30,40,50,60,70,80
 15|Dalton Schultz|CYmL|10,15,20,21,25,30,40,50,60,70,80,90
 15|Josh Jacobs|CYmL|10,14,15,20,25,30,40,50,60,70
-15|Christian Watson|CYmL|20,25,30,40,50,60,69,70,80,90,100,110,120,130,140,150,160,170,180,190
+15|Christian Watson|CYmL|15,20,25,30,40,50,60,68,70,80,90,100,110,120,130,140,150,160,170,180
 15|Nico Collins|CYmL|10,15,20,25,30,40,50,60,70,80,90,100,110,120,130,140
-15|Tank Dell|CYmL|10,15,20,25,27,30,40,50,60,70,80,90,100
+15|Tank Dell|CYmL|10,15,20,25,26,30,40,50,60,70,80,90,100
 15|Woody Marks|CYmL|10,13,15,20,25,30,40,50,60,70
-15|Savion Williams|CYmL|10,15,20,25,30,40,42,50,60,70,80,90,100,110,120,130
+15|Savion Williams|CYmL|10,15,20,25,30,40,41,50,60,70,80,90,100,110,120,130
 15|Marvin Harrison Jr.|CYmL|10,15,20,25,30,38,40,50,60,70,80,90,100,110,120
-15|Xavier Hutchinson|CYmL|10,15,20,25,30,40,50,60,70,80,90,100,110
+15|Xavier Hutchinson|CYmL|10,15,20,25,29,30,40,50,60,70,80,90,100,110
 15|Matthew Golden|CYmL|15,20,25,30,40,50,57,60,70,80,90,100,110,120,130,140,150,160
 15|Chris Brooks|RYmL|7,10,15,20,25,30,40,50
 15|Jordan Love|RYmL|5,10,15,20,25,30,40,50
-15|Josh Jacobs|RYmL|30,40,50,60,65,70,80,90,100,110,120,130,140,150
+15|Josh Jacobs|RYmL|25,30,40,50,60,64,70,80,90,100,110,120,130,140,150,160
 15|Woody Marks|RYmL|15,20,25,30,40,42,50,60,70,80,90,100,110,120
 15|C.J. Stroud|RYmL|10,12,15,20,25,30,40,50,60`;
