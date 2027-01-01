@@ -295,6 +295,10 @@ input:focus,select:focus{border-color:var(--accent)}
  .dc-steps{margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.45}.dc-steps code{background:var(--bg);border:1px solid var(--line2);border-radius:4px;padding:0 4px;font-size:12px}
  .dc-sec{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:18px 0 8px}
  .dc-how{display:grid;gap:10px}.dc-how>div{display:flex;gap:10px}.dc-how .muted{font-size:12.5px;line-height:1.45;margin-top:2px}.dc-e{font-size:20px;line-height:1.2}
+ .dc-bar{display:flex;gap:6px;align-items:center;margin-bottom:14px}.dc-bar select{flex:1;min-width:0}.dc-bar .ds-ib{width:34px;height:34px;font-size:16px;border:1px solid var(--line2)}
+ .dc-add{display:flex;gap:6px}.dc-add input{flex:1;min-width:0}.dc-msg{font-size:12.5px;margin-top:6px;min-height:1em;color:var(--ink2)}.dc-msg.bad{color:var(--bad)}
+ .dc-need{margin-top:10px}.dc-need summary{cursor:pointer;color:var(--accent);font-size:13px;margin-bottom:8px}.dc-cancel{color:var(--ink2);margin-top:10px}
+ .dc-share{width:100%;margin-top:16px;justify-content:center}
  .dc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.dc-top .btn{background:#5865f2;color:#fff;text-decoration:none}
  .dc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:6px}
  .dc-ch{border:1px solid var(--line2);border-radius:10px;padding:9px 11px;margin-bottom:6px}.dc-ch.on{border-color:rgba(63,191,143,.5);background:rgba(63,191,143,.06)}
@@ -2954,11 +2958,17 @@ const DS_SHARE=$('#ds-share').innerHTML;
   inp.addEventListener('blur',()=>setTimeout(()=>box.hidden=true,120));
   document.addEventListener('keydown',e=>{if(e.key==='/'&&DS_MQ.matches&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector('.cbx:not([hidden]),#lw:not([hidden])')){e.preventDefault();inp.focus()}})}
 // ---------- Discord lounge ----------
-const DC={data:null,at:0,err:'',timer:0};
-const dcCfg=()=>{const c=window.FF_DISCORD||{};return {id:String(c.serverId||'').trim(),invite:String(c.invite||'').trim()}};
-async function dcFetch(force){const {id}=dcCfg();if(!id)return;if(!force&&Date.now()-DC.at<55000&&(DC.data||DC.err))return;
+// each visitor connects their own Discord servers; saved in this browser. The site's own server (discord.js) shows too, if set.
+const DC={data:null,at:0,err:'',timer:0,id:'',adding:false,msg:''};
+let DCS=store.get('dcServers',[]);
+const dcOfficial=()=>{const c=window.FF_DISCORD||{};const id=String(c.serverId||'').trim();return id?{id,name:'Command Center',invite:String(c.invite||'').trim(),official:1}:null};
+const dcList=()=>{const o=dcOfficial();return o&&!DCS.some(s=>s.id===o.id)?[o,...DCS]:DCS.slice()};
+const dcCfg=()=>{const L=dcList();const a=store.get('dcActive','');return L.find(s=>s.id===a)||L[0]||{id:'',invite:''}};
+const dcSave=()=>store.set('dcServers',DCS);
+async function dcFetch(force){const {id}=dcCfg();if(!id)return;if(DC.id!==id){DC.id=id;DC.data=null;DC.err='';DC.at=0}if(!force&&Date.now()-DC.at<55000&&(DC.data||DC.err))return;
   try{const r=await fetch(`https://discord.com/api/guilds/${encodeURIComponent(id)}/widget.json`);const j=await r.json().catch(()=>({}));
-    if(!r.ok){DC.err=j&&j.code===50004?'widget':'http';DC.data=null}else{DC.data=j;DC.err=''}}catch(e){DC.err='net';DC.data=null}DC.at=Date.now()}
+    if(DC.id!==id)return;if(!r.ok){DC.err=j&&j.code===50004?'widget':j&&(j.code===10004||r.status===404)?'nf':'http';DC.data=null}
+    else{DC.data=j;DC.err='';const s=DCS.find(x=>x.id===id);if(s&&j.name&&s.name!==j.name){s.name=j.name;dcSave()}}}catch(e){DC.err='net';DC.data=null}DC.at=Date.now()}
 const dcAv=(m,s)=>m.avatar_url?`<img src="${esc(m.avatar_url)}" alt="" width="${s}" height="${s}" loading="lazy" referrerpolicy="no-referrer">`:`<span class="dc-ini" style="width:${s}px;height:${s}px">${esc((m.username||'?')[0].toUpperCase())}</span>`;
 function dcFaces(){const box=$('#dc-faces');if(!box)return;const d=DC.data;if(!d||!d.members||!d.members.length){box.innerHTML='';box.hidden=true;return}
   const ms=d.members.slice(0,4),more=(d.presence_count||d.members.length)-ms.length;box.innerHTML=ms.map(m=>`<span class="dc-f" title="${esc(m.username)}">${dcAv(m,30)}</span>`).join('')+(more>0?`<span class="dc-more">+${more}</span>`:'');box.hidden=false}
@@ -2966,21 +2976,55 @@ const DC_HOW=[['🎥','Host a video call','Join any voice channel, then tap the 
   ['🖥️','Go Live (stream your screen)','In a voice channel, choose Share Screen (Go Live on desktop) and pick a window or a game. Everyone in the channel can click in to watch.'],
   ['📺','Watch a live stream','Voice channels with someone streaming show a red LIVE badge. Join the channel and click the stream to watch it full size.'],
   ['🏟️','Big watch parties','For game day or the draft, use a Stage channel: hosts talk and stream on stage while everyone else listens and watches.']];
-async function dcRender(){const body=$('#dc-body');const {id,invite}=dcCfg();
+// accept an invite link (discord.gg/abc, discord.com/invite/abc), a bare invite code, a server ID, or a widget link
+async function dcResolve(raw){raw=raw.trim();if(!raw)throw new Error('empty');
+  const idm=raw.match(/(?:guilds\/|widget\?id=|channels\/)?(\d{15,21})/);if(idm&&!/discord(?:app)?\.(?:gg|com\/invite)\//i.test(raw))return {id:idm[1],invite:''};
+  const cm=raw.match(/(?:discord(?:app)?\.(?:gg|com\/invite)\/)?([A-Za-z0-9-]{2,32})\/?$/);if(!cm)throw new Error('format');
+  const code=cm[1];let j;try{const r=await fetch(`https://discord.com/api/v10/invites/${encodeURIComponent(code)}`);j=await r.json()}catch(e){throw new Error('net')}
+  if(!j||!j.guild||!j.guild.id)throw new Error(j&&j.code===10006?'badinvite':'net');return {id:j.guild.id,name:j.guild.name,invite:'https://discord.gg/'+code}}
+async function dcAdd(raw){const msg=$('#dc-msg');const btn=$('#dc-add-go');if(btn)btn.disabled=true;if(msg){msg.className='dc-msg';msg.textContent='Connecting…'}
+  try{const s=await dcResolve(raw);const ex=DCS.find(x=>x.id===s.id);if(ex){if(s.invite)ex.invite=s.invite;if(s.name)ex.name=s.name}else DCS.push({id:s.id,name:s.name||'Discord server',invite:s.invite||''});
+    dcSave();store.set('dcActive',s.id);DC.adding=false;DC.msg='';await dcFetch(true);dcRender();
+    if(DC.err==='widget')DC.msg='';}
+  catch(e){if(btn)btn.disabled=false;if(msg){msg.className='dc-msg bad';msg.textContent=e.message==='badinvite'?"That invite link doesn't work anymore. Make a new one in Discord (Invite People → copy link)."
+      :e.message==='format'||e.message==='empty'?'Paste a Discord invite link (like discord.gg/abc123) or a Server ID.':"Couldn't read that invite. Paste the Server ID instead (Server Settings → Widget → Server ID)."}}}
+function dcAddForm(first){return `<div class="dc-card"><b>${first?'Connect your Discord':'Add another Discord server'}</b><div class="muted" style="margin:4px 0 10px">${first?'Bring your league\'s Discord server here to see who\'s online, who\'s on a call, and jump in. It\'s saved on this device only.':'Switch between servers any time from the menu at the top.'}</div>
+    <div class="dc-add"><input type="text" id="dc-add-in" placeholder="discord.gg/your-invite or Server ID" aria-label="Discord invite link or Server ID" autocomplete="off"><button class="btn" id="dc-add-go" type="button">Connect</button></div><div class="dc-msg" id="dc-msg" role="status"></div>
+    <details class="dc-need"><summary>What do I need?</summary><ol class="dc-steps">
+      <li><b>An invite link</b> to the server: in Discord, right-click the server → <b>Invite People</b> → copy the link. Set it to never expire so it keeps working.</li>
+      <li><b>The server's widget turned on</b>, done once by a server admin: <b>Server Settings → Widget → Enable Server Widget</b>, and pick an invite channel.</li>
+      <li>No server yet? Tap the <b>+</b> at the bottom of your Discord server list → <b>Create My Own</b>, and add voice channels like 🔊 Game Day Lounge, 🔊 Draft Room and 📺 Watch Party.</li></ol></details>
+    ${first?'':'<button class="lw-link dc-cancel" id="dc-add-x" type="button">Cancel</button>'}</div>`}
+async function dcRender(){const body=$('#dc-body');const L=dcList();const cur=dcCfg();const {id,invite}=cur;
   const how=`<div class="dc-sec">How it works on Discord</div><div class="dc-how">${DC_HOW.map(([e,t,d])=>`<div><span class="dc-e">${e}</span><div><b>${t}</b><div class="muted">${d}</div></div></div>`).join('')}</div>`;
-  if(!id){body.innerHTML=`<div class="dc-card"><b>Set up your lounge</b><div class="muted" style="margin:4px 0 10px">Give your visitors a place to hang out, hop on video calls and watch streams together. Calls and streams run in Discord, free, and show up here.</div>
-      <ol class="dc-steps"><li>In Discord, create a server (the <b>+</b> at the bottom of your server list → Create My Own). Add voice channels like <b>🔊 Game Day Lounge</b>, <b>🔊 Draft Room</b> and <b>📺 Watch Party</b>.</li>
-      <li>Open <b>Server Settings → Widget</b>, turn on <b>Enable Server Widget</b>, and pick an invite channel.</li><li>Copy the <b>Server ID</b> on that same page.</li>
-      <li>On GitHub, open <b>public/discord.js</b>, paste the ID between the quotes after <code>serverId</code>, and commit. The lounge goes live on the next deploy.</li></ol></div>${how}`;return}
-  if(!DC.data&&!DC.err)body.innerHTML='<div class="muted" style="padding:10px 0">Loading the lounge…</div>';await dcFetch();const d=DC.data;
-  if(!d){body.innerHTML=`<div class="dc-card"><b>${DC.err==='widget'?'The Discord widget is turned off':'Couldn\'t reach Discord'}</b><div class="muted" style="margin-top:4px">${DC.err==='widget'?'In Discord, open Server Settings → Widget and turn on Enable Server Widget.':'Check your connection and try again in a minute.'}</div>${invite?`<a class="btn" style="margin-top:10px;display:inline-block" href="${esc(invite)}" target="_blank" rel="noopener">Open the Discord</a>`:''}</div>${how}`;return}
+  if(!id){body.innerHTML=dcAddForm(true)+how;return}
+  const bar=`<div class="dc-bar"><select id="dc-sel" aria-label="Discord server">${L.map(s=>`<option value="${esc(s.id)}"${s.id===id?' selected':''}>${esc(s.name||'Discord server')}${s.official?' (official)':''}</option>`).join('')}</select>
+    <button type="button" class="ds-ib" id="dc-add" title="Add a server" aria-label="Add a Discord server">＋</button>${cur.official?'':`<button type="button" class="ds-ib" id="dc-rm" title="Remove this server from this device" aria-label="Remove this server">🗑</button>`}</div>`;
+  if(DC.adding){body.innerHTML=bar+dcAddForm(false)+how;setTimeout(()=>$('#dc-add-in')&&$('#dc-add-in').focus(),30);return}
+  if(!DC.data&&!DC.err)body.innerHTML=bar+'<div class="muted" style="padding:10px 0">Loading the lounge…</div>';await dcFetch();const d=DC.data;
+  const share=`<button type="button" class="btn ghost dc-share" id="dc-share">🔗 Invite your league to this lounge</button>`;
+  if(!d){body.innerHTML=bar+`<div class="dc-card"><b>${DC.err==='widget'?'This server\'s widget is turned off':DC.err==='nf'?'Server not found':'Couldn\'t reach Discord'}</b><div class="muted" style="margin-top:4px">${DC.err==='widget'?'A server admin needs to open Server Settings → Widget and turn on Enable Server Widget. Then reopen this panel.':DC.err==='nf'?'Double-check the Server ID or invite link. You can remove it with 🗑 and add it again.':'Check your connection and try again in a minute.'}</div>${invite?`<a class="btn" style="margin-top:10px;display:inline-block;text-decoration:none" href="${esc(invite)}" target="_blank" rel="noopener">Open the Discord</a>`:''}</div>${how}`;return}
   const join=d.instant_invite||invite;const ch=(d.channels||[]).slice().sort((a,b)=>(a.position||0)-(b.position||0));const mem=d.members||[];
   const inCh=c=>mem.filter(m=>m.channel_id===c.id);const active=ch.filter(c=>inCh(c).length),quiet=ch.filter(c=>!inCh(c).length);
   const chRow=c=>{const ms=inCh(c);return `<div class="dc-ch${ms.length?' on':''}"><div class="dc-chh"><span>🔊 ${esc(c.name)}</span>${ms.length?`<span class="dc-n">${ms.length} in call</span>`:''}<a href="https://discord.com/channels/${esc(id)}/${esc(c.id)}" target="_blank" rel="noopener">${ms.length?'Join':'Start a call'}</a></div>
     ${ms.length?`<div class="dc-ms">${ms.map(m=>`<span class="dc-m">${dcAv(m,22)}<span>${esc(m.username)}</span>${m.self_mute||m.mute?'<i title="Muted">🔇</i>':''}</span>`).join('')}</div>`:''}</div>`};
-  body.innerHTML=`<div class="dc-top"><div><b>${esc(d.name||'Discord')}</b><div class="muted"><span class="dc-dot"></span>${d.presence_count||mem.length} online</div></div>${join?`<a class="btn" href="${esc(join)}" target="_blank" rel="noopener">Join the Discord</a>`:''}</div>
+  body.innerHTML=bar+`<div class="dc-top"><div><b>${esc(d.name||'Discord')}</b><div class="muted"><span class="dc-dot"></span>${d.presence_count||mem.length} online</div></div>${join?`<a class="btn" href="${esc(join)}" target="_blank" rel="noopener">Join the Discord</a>`:''}</div>
     <div class="dc-sec">Voice &amp; video channels</div>${ch.length?active.concat(quiet).map(chRow).join(''):'<div class="muted">No voice channels are visible to the widget yet.</div>'}
-    ${mem.length?`<div class="dc-sec">Online now</div><div class="dc-on">${mem.slice(0,40).map(m=>`<span class="dc-m" title="${esc(m.username)}${m.game&&m.game.name?' · '+esc(m.game.name):''}">${dcAv(m,22)}<span>${esc(m.username)}</span></span>`).join('')}</div>`:''}${how}`;dcFaces()}
+    ${mem.length?`<div class="dc-sec">Online now</div><div class="dc-on">${mem.slice(0,40).map(m=>`<span class="dc-m" title="${esc(m.username)}${m.game&&m.game.name?' · '+esc(m.game.name):''}">${dcAv(m,22)}<span>${esc(m.username)}</span></span>`).join('')}</div>`:''}${share}${how}`;dcFaces()}
+$('#dc-body').addEventListener('click',async e=>{const t=e.target;
+  if(t.closest('#dc-add-go')){dcAdd($('#dc-add-in').value);return}
+  if(t.closest('#dc-add')){DC.adding=true;dcRender();return}
+  if(t.closest('#dc-add-x')){DC.adding=false;dcRender();return}
+  if(t.closest('#dc-rm')){const c=dcCfg();if(!confirmLite(t.closest('#dc-rm')))return;DCS=DCS.filter(s=>s.id!==c.id);dcSave();store.set('dcActive','');DC.id='';DC.data=null;DC.err='';dcFaces();dcRender();return}
+  if(t.closest('#dc-share')){const c=dcCfg();const u=new URL(location.href);u.hash='';u.search='';u.searchParams.set('lounge',c.id);if(c.invite)u.searchParams.set('inv',c.invite.replace(/^https?:\/\/discord\.gg\//,''));
+    try{await navigator.clipboard.writeText(u.toString());t.closest('#dc-share').textContent='✓ Link copied. Send it to your league'}catch(_){prompt('Copy this link and send it to your league:',u.toString())}return}});
+$('#dc-body').addEventListener('change',e=>{if(e.target.id==='dc-sel'){store.set('dcActive',e.target.value);DC.adding=false;dcFaces();DC.data=null;DC.err='';DC.id='';dcRender().then(dcFaces)}});
+$('#dc-body').addEventListener('keydown',e=>{if(e.target.id==='dc-add-in'&&e.key==='Enter')dcAdd(e.target.value)});
+// tap the trash twice to remove (no browser pop-up)
+function confirmLite(b){if(b.dataset.sure){return true}b.dataset.sure=1;b.textContent='✓?';b.title='Tap again to remove';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='🗑'}},2500);return false}
+// a shared lounge link (?lounge=ID&inv=code) adds that server for whoever opens it
+{const q=new URLSearchParams(location.search);const lid=(q.get('lounge')||'').replace(/\D/g,'');if(lid.length>=15){const inv=(q.get('inv')||'').replace(/[^A-Za-z0-9-]/g,'');if(!DCS.some(s=>s.id===lid)){DCS.push({id:lid,name:'Shared lounge',invite:inv?'https://discord.gg/'+inv:''});dcSave()}store.set('dcActive',lid);
+  try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}if(DS_MQ.matches)setTimeout(()=>dcOpen(),600)}}
 function dcOpen(){const p=$('#dc');p.hidden=false;requestAnimationFrame(()=>p.classList.add('on'));$('#dc-scrim').hidden=false;dcRender();clearInterval(DC.timer);DC.timer=setInterval(()=>{if(!$('#dc').hidden){dcFetch(true).then(dcRender)}},60000);setTimeout(()=>$('#dc-x').focus(),50)}
 function dcClose(){const p=$('#dc');p.classList.remove('on');$('#dc-scrim').hidden=true;clearInterval(DC.timer);setTimeout(()=>{if(!p.classList.contains('on'))p.hidden=true},260)}
 $('#rail-lounge').addEventListener('click',e=>{e.stopPropagation();dcOpen()});$('#ds-lounge').onclick=dcOpen;$('#dc-faces').onclick=dcOpen;$('#dc-x').onclick=dcClose;$('#dc-scrim').onclick=dcClose;
@@ -2994,6 +3038,7 @@ $('#ds-logo').onclick=()=>go('overview');
 const WN_DAYS=14;
 const WN_ITEMS=[
  ['change','New Desktop Layout','On computers, tabs now live in a sidebar on the left with icons, the top bar has player search (press / to jump to it), League Wrapped and What\'s New, and each page has a big header with links that jump to its sections. Star a page to make it your start page. ☰ hides the sidebar. Phones haven\'t changed.','2027-01-01T21:20:00Z'],
+ ['change','Connect Your Own Discord','The Game Day Lounge now works with any Discord server: open Lounge, paste your server\'s invite link, and you\'ll see who\'s online and on a call. Add as many servers as you want, switch between them, and share a link so your league mates get the same lounge in one click.','2027-01-01T23:55:00Z'],
  ['add','Game Day Lounge','Click Lounge in the sidebar or page header to see who\'s hanging out in the Command Center Discord, who\'s on a voice or video call, and to jump in. Host video calls, stream your screen with Go Live, or watch a stream together on game day.','2027-01-01T21:19:00Z'],
  ['change','League Wrapped Gets A Glow-Up','League Wrapped is now animated: drifting backgrounds that blend from slide to slide, particle effects picked for each slide (shooting stars, embers, rain, confetti, fireworks, gold glitter, spotlights), headlines that flip in word by word, numbers that count up and glow, charts that grow in, and a card that tilts as you move. It also plays on its own now; hold the screen to pause, or tap ❚❚ to turn autoplay off.','2027-01-01T19:55:00Z'],
  ['add','League Wrapped','Tap the League Wrapped button at the top for a story-style recap of your Sleeper league\'s season: your record and finish, MVP, best and worst weeks, points left on your bench, lineup IQ, luck, closest games, best waiver pickup, trades judged in hindsight, league awards and a shareable card. There\'s a sample if you haven\'t synced a league.','2026-12-31T02:50:00Z'],
