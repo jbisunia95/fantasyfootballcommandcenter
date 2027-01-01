@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fantasy Football Command Center</title>
+<title>Fantasy Football Command Center: Free Start/Sit, Trade & Waiver Tools</title>
+<meta name="description" content="Free fantasy football tools: start/sit advice, a trade analyzer with dynasty values and draft picks, waiver wire targets, rankings, mock drafts and a live draft assistant. Syncs with Sleeper.">
+<meta name="keywords" content="fantasy football, fantasy football tools, start sit, who should I start, fantasy football trade analyzer, trade calculator, dynasty trade calculator, waiver wire pickups, fantasy football rankings, dynasty rankings, rookie rankings, mock draft simulator, live draft assistant, Sleeper fantasy football, fantasy playoffs, strength of schedule, boom bust, target share, snap counts, handcuffs, keeper league, superflex, PPR, half PPR, league wrapped">
+<link rel="canonical" href="https://fantasyfootballcommandcenter.com/">
+<meta name="theme-color" content="#0c1117">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fantasy Football Command Center">
+<meta property="og:title" content="Fantasy Football Command Center: free start/sit, trade and waiver tools">
+<meta property="og:description" content="Free fantasy football tools: start/sit advice, a trade analyzer with dynasty values and draft picks, waiver wire targets, rankings, mock drafts and a live draft assistant. Syncs with Sleeper.">
+<meta property="og:url" content="https://fantasyfootballcommandcenter.com/">
+<meta property="og:image" content="https://fantasyfootballcommandcenter.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fantasy Football Command Center: Start / Sit, Trade Analyzer, Waiver Wire, Mock Drafts, Dynasty, Sleeper Sync">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fantasy Football Command Center">
+<meta name="twitter:description" content="Free fantasy football tools: start/sit advice, a trade analyzer with dynasty values and draft picks, waiver wire targets, rankings, mock drafts and a live draft assistant. Syncs with Sleeper.">
+<meta name="twitter:image" content="https://fantasyfootballcommandcenter.com/og-image.jpg">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Fantasy Football Command Center","url":"https://fantasyfootballcommandcenter.com/"},{"@context":"https://schema.org","@type":"WebApplication","name":"Fantasy Football Command Center","url":"https://fantasyfootballcommandcenter.com/","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","description":"Free fantasy football tools: start/sit advice, a trade analyzer with dynasty values and draft picks, waiver wire targets, rankings, mock drafts and a live draft assistant. Syncs with Sleeper.","image":"https://fantasyfootballcommandcenter.com/og-image.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Start/sit lineup advice with matchups, Vegas lines and weather","Trade analyzer with rest-of-season and dynasty values, including draft picks","Trade finder that scans your league","Waiver wire targets and drop candidates","Handcuff finder","Fantasy playoff strength of schedule","Player stats, opportunity, trends and boom/bust rates","Redraft, dynasty and rookie rankings","Mock draft simulator","Live draft assistant for Sleeper drafts","Dynasty team window","League Wrapped season recap","Sleeper league sync"]}]</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="14" fill="%230b1016"/%3E%3Cpath fill="%23fff" d="M8 13h21v7.5H16v6.5h11v7H16V51H8z"/%3E%3Cpath d="M54.5 22.5A12.5 12.5 0 1 0 54.5 41.5" fill="none" stroke="%235b9cf5" stroke-width="7.5" stroke-linecap="round"/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="shortcut icon" href="favicon.ico?v=2">
@@ -284,6 +302,10 @@ input:focus,select:focus{border-color:var(--accent)}
  .dc-ms,.dc-on{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.dc-m{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border-radius:999px;padding:2px 9px 2px 2px;font-size:12.5px}.dc-m img,.dc-ini{border-radius:50%}
  .dc-ini{display:grid;place-items:center;background:#5865f2;color:#fff;font-size:11px;font-weight:700}.dc-m i{font-style:normal;font-size:11px}
 }
+.about{margin-top:28px;border-top:1px solid var(--line);padding-top:22px;color:var(--ink2);font-size:13.5px;line-height:1.55}
+.about h2{font-size:17px;margin:0 0 8px;color:var(--ink)}.about h3{font-size:13.5px;margin:0 0 4px;color:var(--ink)}.about p{margin:0 0 10px}
+.about-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px 22px;margin:14px 0}
+.about-faq{border-top:1px solid var(--line);padding:9px 0}.about-faq summary{cursor:pointer;color:var(--ink);font-weight:600}.about-faq p{margin:6px 0 0}
 .chip .txb{font-size:10px;font-weight:700;letter-spacing:.04em;padding:0 5px;border-radius:4px;border:1px solid var(--line2);color:var(--ink2)}.chip.txc{border-style:dashed}
 .chip .mv{background:none;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);cursor:pointer;font-size:10.5px;padding:0 6px;line-height:16px}
 .x{background:none;border:0;color:var(--ink3);cursor:pointer;font-size:16px;padding:0 4px}
@@ -989,6 +1011,21 @@ input:focus,select:focus{border-color:var(--accent)}
   </section>
 
   <div class="foot" id="foot"></div>
+  <section class="about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">Free fantasy football tools, all in one place</h2>
+    <p>Fantasy Football Command Center is a free fantasy football hub for redraft, keeper and dynasty leagues. Sync your Sleeper league and get start/sit advice for every lineup spot, built from projections, recent form, matchups, Vegas lines, weather and injuries. It works in PPR, half PPR and standard scoring, including superflex.</p>
+    <div class="about-g">
+      <div><h3>Start / Sit &amp; lineups</h3><p>Who should I start this week? See a recommended lineup, head-to-head comparisons, your taxi squad and your fantasy playoff schedule with strength of schedule.</p></div>
+      <div><h3>Trade analyzer</h3><p>Grade any trade with rest-of-season or dynasty values, including future draft picks, and let the trade finder scan your league for deals that help both sides.</p></div>
+      <div><h3>Waiver wire</h3><p>Find the best available pickups for your roster's weak spots, handcuffs worth grabbing, and drop candidates, with a separate view for keeper and dynasty leagues.</p></div>
+      <div><h3>Stats &amp; trends</h3><p>Player stats, target share, snap counts, red-zone usage, boom/bust rates, and who's heating up or cooling off over the last three games.</p></div>
+      <div><h3>Draft prep</h3><p>Redraft and dynasty rankings, sleepers and bust risks, a top-100 college prospect board, a mock draft simulator, a live draft assistant for Sleeper drafts and a draft order organizer.</p></div>
+      <div><h3>League Wrapped</h3><p>A story-style recap of your league's season: your MVP, your best and worst weeks, points left on the bench, luck, and trades judged in hindsight.</p></div>
+    </div>
+    <details class="about-faq"><summary>Is it free? Do I need an account?</summary><p>Yes, it's free, and you don't need an account. To personalize it, enter your Sleeper username on the Start / Sit tab to load your leagues.</p></details>
+    <details class="about-faq"><summary>Which leagues does it work with?</summary><p>Any league for rankings, stats and trade grades. Lineup advice, trade finding, draft tools and League Wrapped sync directly with Sleeper leagues.</p></details>
+    <details class="about-faq"><summary>How often is the data updated?</summary><p>Stats, projections and odds refresh automatically several times a day during the NFL season.</p></details>
+  </section>
 </div>
 
 <div class="drawer" id="drawer"><div class="panel" id="dpanel"></div></div>
